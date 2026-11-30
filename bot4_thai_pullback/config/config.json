@@ -309,7 +309,13 @@
       "target_3r": 36.75,
       "target_5r": 40.25,
       "entry_date": "2026-11-30",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 31.5,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "dist_ema9_pct": 1.9,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     }
   },
   "trade_history": [
