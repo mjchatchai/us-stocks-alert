@@ -157,7 +157,13 @@
       "target_3r": 151.95,
       "target_5r": 177.99,
       "entry_date": "2026-11-28",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": -0.0,
+      "unrealized_pct": -0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 112.89,
+      "dist_ema9_pct": 2.2
     },
     "PANW": {
       "ticker": "PANW",
@@ -171,7 +177,13 @@
       "target_3r": 470.53,
       "target_5r": 539.71,
       "entry_date": "2026-11-28",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 366.76,
+      "dist_ema9_pct": 4.9
     },
     "TSLA": {
       "ticker": "TSLA",
@@ -185,7 +197,13 @@
       "target_3r": 543.16,
       "target_5r": 638.6,
       "entry_date": "2026-11-28",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 400.0,
+      "dist_ema9_pct": 4.5
     },
     "PLTR": {
       "ticker": "PLTR",
@@ -199,7 +217,13 @@
       "target_3r": 240.96,
       "target_5r": 286.82,
       "entry_date": "2026-11-28",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": -0.0,
+      "unrealized_pct": -0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 172.17,
+      "dist_ema9_pct": 5.9
     }
   },
   "trade_history": [
@@ -282,7 +306,7 @@
       "exit_reason": "Stop Loss Hit"
     }
   ],
-  "last_scan_date": "2026-11-28",
+  "last_scan_date": "2026-11-30",
   "last_telegram_update_id": 876479913,
   "be_ratchet_r_multiple": 1.5
 }
