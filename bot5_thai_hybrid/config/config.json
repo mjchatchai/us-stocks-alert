@@ -115,7 +115,12 @@
       "target_3r": 22.9,
       "target_5r": 24.3,
       "entry_date": "2026-11-30",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 20.7,
+      "unrealized_pnl": -709.99,
+      "bars_held": 1,
+      "current_r": -0.14,
+      "total_pnl": -709.99
     }
   },
   "trade_history": [
@@ -172,5 +177,5 @@
       "exit_reason": "Stop Loss Hit (-1R)"
     }
   ],
-  "last_scan_date": "2026-11-30"
+  "last_scan_date": "2026-12-02"
 }
