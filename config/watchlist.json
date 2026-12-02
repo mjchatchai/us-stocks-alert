@@ -28,10 +28,10 @@
       "entry_date": "2026-11-03",
       "buy_price": 1019.26,
       "auto_paper_trade": true,
-      "current_price": 1073.24,
-      "unrealized_pnl": 53.98,
-      "current_r": 1.11,
-      "total_pnl": 53.98
+      "current_price": 1090.29,
+      "unrealized_pnl": 71.03,
+      "current_r": 1.47,
+      "total_pnl": 71.03
     },
     "VKTX": {
       "ticker": "VKTX",
@@ -51,10 +51,10 @@
       "entry_date": "2026-11-25",
       "buy_price": 31.38,
       "auto_paper_trade": true,
-      "current_price": 33.1,
-      "unrealized_pnl": 32.68,
-      "current_r": 0.69,
-      "total_pnl": 32.68
+      "current_price": 34.63,
+      "unrealized_pnl": 61.75,
+      "current_r": 1.29,
+      "total_pnl": 61.75
     },
     "O": {
       "ticker": "O",
@@ -74,10 +74,10 @@
       "entry_date": "2026-11-27",
       "buy_price": 60.51,
       "auto_paper_trade": true,
-      "current_price": 58.88,
-      "unrealized_pnl": -21.25,
-      "current_r": -0.43,
-      "total_pnl": -21.25
+      "current_price": 59.34,
+      "unrealized_pnl": -15.21,
+      "current_r": -0.31,
+      "total_pnl": -15.21
     },
     "NVO": {
       "ticker": "NVO",
@@ -96,6 +96,48 @@
       "buy_date": "2026-12-01",
       "entry_date": "2026-12-01",
       "buy_price": 41.17,
+      "auto_paper_trade": true,
+      "current_price": 41.21,
+      "unrealized_pnl": 0.6,
+      "current_r": 0.01,
+      "total_pnl": 0.6
+    },
+    "ZETA": {
+      "ticker": "ZETA",
+      "entry_price": 37.05,
+      "current_sl": 34.09,
+      "stop_loss": 34.09,
+      "risk_per_share": 2.96,
+      "shares": 16,
+      "current_shares": 16,
+      "initial_shares": 16,
+      "target_3r": 45.93,
+      "target_5r": 51.85,
+      "position_capital": 592.8,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "buy_date": "2026-12-02",
+      "entry_date": "2026-12-02",
+      "buy_price": 37.05,
+      "auto_paper_trade": true
+    },
+    "UPS": {
+      "ticker": "UPS",
+      "entry_price": 117.76,
+      "current_sl": 108.34,
+      "stop_loss": 108.34,
+      "risk_per_share": 9.42,
+      "shares": 5,
+      "current_shares": 5,
+      "initial_shares": 5,
+      "target_3r": 146.02,
+      "target_5r": 164.86,
+      "position_capital": 588.8,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "buy_date": "2026-12-02",
+      "entry_date": "2026-12-02",
+      "buy_price": 117.76,
       "auto_paper_trade": true
     }
   },
@@ -291,7 +333,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-02",
+  "last_daily_scan_date": "2026-12-03",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
