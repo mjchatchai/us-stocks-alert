@@ -487,8 +487,8 @@
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">💼 หุ้นที่ถืออยู่ในพอร์ตทั้งหมด</div>
-                <div class="kpi-value text-green">32 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
-                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>17</b> | 🇺🇸 หุ้น US: <b>15</b></div>
+                <div class="kpi-value text-green">31 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
+                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>16</b> | 🇺🇸 หุ้น US: <b>15</b></div>
             </div>
 
             <div class="kpi-card">
@@ -501,8 +501,8 @@
 
             <div class="kpi-card">
                 <div class="kpi-title">🏆 WIN RATE (ไม้ที่ปิดออเดอร์แล้ว)</div>
-                <div class="kpi-value">0.0%</div>
-                <div class="kpi-sub">ปิดแล้ว: <b>32</b> ไม้ (ชนะ 0 / แพ้ 32)</div>
+                <div class="kpi-value">3.0%</div>
+                <div class="kpi-sub">ปิดแล้ว: <b>33</b> ไม้ (ชนะ 1 / แพ้ 32)</div>
             </div>
 
             <div class="kpi-card">
@@ -516,9 +516,9 @@
 
         <!-- Navigation Tabs -->
         <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (32)</button>
+            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (31)</button>
             <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 6 บอท</button>
-            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (32)</button>
+            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (33)</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
         </div>
 
@@ -526,8 +526,8 @@
         <div id="tab-portfolio" class="tab-section">
             <div class="filter-bar">
                 <div class="filter-pills">
-                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (32)</button>
-                    <button class="pill-btn" onclick="filterPositions('th', this)">🇹🇭 หุ้นไทย (17)</button>
+                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (31)</button>
+                    <button class="pill-btn" onclick="filterPositions('th', this)">🇹🇭 หุ้นไทย (16)</button>
                     <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (15)</button>
                     <button class="pill-btn" onclick="filterPositions('bot1', this)">Bot 1 (US 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot2', this)">Bot 2 (TH 6-Btn)</button>
@@ -1138,29 +1138,6 @@
         
         <tr class="bot-row bot4 mkt-th">
             <td>
-                <div class="ticker-badge" onclick="openTradingViewModal('SET:KBANK')">
-                    <span>🇹🇭</span>
-                    <b>KBANK</b>
-                </div>
-            </td>
-            <td><span class="bot-pill">Bot 4: TH Pullback</span></td>
-            <td><code>2026-11-10</code></td>
-            <td>243.00 ฿</td>
-            <td><b>243.00 ฿</b></td>
-            <td><b class="text-green">+0.00%</b></td>
-            <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">243.00 ฿</td>
-            <td class="text-gold">258.00 ฿</td>
-            <td class="text-green">268.00 ฿</td>
-            <td>400</td>
-            <td><span class="badge badge-green">3R สำเร็จ</span></td>
-            <td>
-                <button class="btn-action" onclick="openTradingViewModal('SET:KBANK')">📈 กราฟ</button>
-            </td>
-        </tr>
-        
-        <tr class="bot-row bot4 mkt-th">
-            <td>
                 <div class="ticker-badge" onclick="openTradingViewModal('SET:SCB')">
                     <span>🇹🇭</span>
                     <b>SCB</b>
@@ -1195,11 +1172,11 @@
             <td><b>18.80 ฿</b></td>
             <td><b class="text-green">+0.00%</b></td>
             <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">18.30 ฿</td>
+            <td class="text-red">18.80 ฿</td>
             <td class="text-gold">20.30 ฿</td>
             <td class="text-green">21.30 ฿</td>
             <td>10,000</td>
-            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td><span class="badge badge-red">⚠️ ใกล้จุด SL</span></td>
             <td>
                 <button class="btn-action" onclick="openTradingViewModal('SET:PR9')">📈 กราฟ</button>
             </td>
@@ -1409,10 +1386,10 @@
                 <div style="font-size: 11px; color: var(--text-muted);">SET Confluence Support & Retest</div>
             </td>
             <td><span class="badge badge-blue">TH</span></td>
-            <td><b>12 ไม้</b></td>
-            <td>9 ไม้</td>
-            <td><b>0.0%</b></td>
-            <td><b class="text-red">-11.04R</b></td>
+            <td><b>11 ไม้</b></td>
+            <td>10 ไม้</td>
+            <td><b>10.0%</b></td>
+            <td><b class="text-red">-8.94R</b></td>
             <td>
                 <a href="bot4.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
             </td>
@@ -1781,6 +1758,18 @@
             </tr>
             
             <tr>
+                <td><b>🇹🇭 KBANK</b></td>
+                <td><span class="bot-pill">Bot 4: TH Pullback</span></td>
+                <td><code>2026-11-10</code></td>
+                <td><code>2026-12-02</code></td>
+                <td>243.00 ฿</td>
+                <td>249.00 ฿</td>
+                <td><b class="text-green">+4.32%</b></td>
+                <td><b class="text-green">+2.10R</b></td>
+                <td><span class="badge badge-blue">Closed below EMA 9 (249.64)</span></td>
+            </tr>
+            
+            <tr>
                 <td><b>🇹🇭 COM7</b></td>
                 <td><span class="bot-pill">Bot 6: TH Hybrid</span></td>
                 <td><code>2026-11-04</code></td>
@@ -1920,7 +1909,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>6-Bot Forward Testing Engine • Data as of <code>2026-12-01 18:46:32</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>6-Bot Forward Testing Engine • Data as of <code>2026-12-02 08:06:17</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
