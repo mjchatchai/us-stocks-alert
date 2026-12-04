@@ -28,10 +28,10 @@
       "entry_date": "2026-11-03",
       "buy_price": 1019.26,
       "auto_paper_trade": true,
-      "current_price": 1090.29,
-      "unrealized_pnl": 71.03,
-      "current_r": 1.47,
-      "total_pnl": 71.03
+      "current_price": NaN,
+      "unrealized_pnl": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN
     },
     "VKTX": {
       "ticker": "VKTX",
@@ -51,10 +51,10 @@
       "entry_date": "2026-11-25",
       "buy_price": 31.38,
       "auto_paper_trade": true,
-      "current_price": 34.63,
-      "unrealized_pnl": 61.75,
-      "current_r": 1.29,
-      "total_pnl": 61.75
+      "current_price": NaN,
+      "unrealized_pnl": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN
     },
     "O": {
       "ticker": "O",
@@ -74,10 +74,10 @@
       "entry_date": "2026-11-27",
       "buy_price": 60.51,
       "auto_paper_trade": true,
-      "current_price": 59.34,
-      "unrealized_pnl": -15.21,
-      "current_r": -0.31,
-      "total_pnl": -15.21
+      "current_price": NaN,
+      "unrealized_pnl": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN
     },
     "NVO": {
       "ticker": "NVO",
@@ -97,10 +97,10 @@
       "entry_date": "2026-12-01",
       "buy_price": 41.17,
       "auto_paper_trade": true,
-      "current_price": 41.21,
-      "unrealized_pnl": 0.6,
-      "current_r": 0.01,
-      "total_pnl": 0.6
+      "current_price": NaN,
+      "unrealized_pnl": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN
     },
     "ZETA": {
       "ticker": "ZETA",
@@ -119,7 +119,11 @@
       "buy_date": "2026-12-02",
       "entry_date": "2026-12-02",
       "buy_price": 37.05,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": NaN,
+      "unrealized_pnl": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN
     },
     "UPS": {
       "ticker": "UPS",
@@ -138,7 +142,11 @@
       "buy_date": "2026-12-02",
       "entry_date": "2026-12-02",
       "buy_price": 117.76,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": NaN,
+      "unrealized_pnl": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN
     }
   },
   "trade_history": [
@@ -333,7 +341,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-03",
+  "last_daily_scan_date": "2026-12-04",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
