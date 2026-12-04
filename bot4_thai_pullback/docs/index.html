@@ -203,7 +203,7 @@
             <p>ระบบคัดกรองหุ้นนำตลาด + ย่อทดสอบแนวรับรอบแรก (First Retest) + บริหารความเสี่ยง Board Lot (100 หุ้น) และเป้า 3R/5R</p>
         </div>
         <div>
-            <span class="badge badge-blue">Last Scan: 2026-12-03</span>
+            <span class="badge badge-blue">Last Scan: 2026-12-04</span>
         </div>
     </div>
 
@@ -219,7 +219,7 @@
         </div>
         <div class="metric-card">
             <div class="label">🚀 สัญญาณซื้อวันนี้</div>
-            <div class="value text-green">1</div>
+            <div class="value text-green">0</div>
         </div>
         <div class="metric-card">
             <div class="label">📦 ออเดอร์ที่ถืออยู่ (Active)</div>
@@ -237,9 +237,9 @@
 
     <!-- Tabs -->
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tab-signals')">🚀 สัญญาณซื้อวันนี้ (1)</button>
+        <button class="tab-btn active" onclick="switchTab('tab-signals')">🚀 สัญญาณซื้อวันนี้ (0)</button>
         <button class="tab-btn" onclick="switchTab('tab-active')">💼 ออเดอร์ที่ถืออยู่ (12)</button>
-        <button class="tab-btn" onclick="switchTab('tab-pullback')">📍 หุ้นจ่อแนวรับ & Watchlist (11)</button>
+        <button class="tab-btn" onclick="switchTab('tab-pullback')">📍 หุ้นจ่อแนวรับ & Watchlist (0)</button>
         <button class="tab-btn" onclick="switchTab('tab-screener')">⭐ หุ้นแกร่ง VCP [1/4] (38)</button>
         <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการเทรด (10)</button>
     </div>
@@ -263,20 +263,7 @@
                     </tr>
                 </thead>
                 <tbody>
-
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('KTB')"><b>KTB</b></a></td>
-                        <td><b>43.40 ฿</b></td>
-                        <td class="text-red"><b>42.00 ฿</b> (-3.2%)</td>
-                        <td>1.40 ฿</td>
-                        <td class="text-gold"><b>47.50 ฿</b></td>
-                        <td class="text-green"><b>50.50 ฿</b></td>
-                        <td><b class="text-green">3,500 หุ้น</b></td>
-                        <td>151,900 ฿</td>
-                        <td>15.2%</td>
-                        <td><button class="btn-action" onclick="openChartModal('KTB')">📊 ดูกราฟ</button></td>
-                    </tr>
-            
+<tr><td colspan="10" style="text-align: center; color: var(--text-muted); padding: 30px;">วันนี้ยังไม่มีสัญญาณเข้าซื้อใหม่ที่ตรงเงื่อนไขครบทุกข้อ (รอแท่งยืนยันแนวรับ)</td></tr>
                 </tbody>
             </table>
         </div>
@@ -306,13 +293,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('CBG')"><b>CBG</b></a></td>
                         <td>53.50 ฿</td>
-                        <td><b>61.25 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>1,000</b> / 2,000</td>
                         <td class="text-red">53.50 ฿</td>
                         <td class="text-gold">61.00 ฿</td>
                         <td class="text-green">66.00 ฿</td>
-                        <td><b class="text-green">+3.05R</b></td>
-                        <td><b class="text-green">+7,750 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-gold">3R สำเร็จ (SL ทุน)</span></td>
                         <td><button class="btn-action" onclick="openChartModal('CBG')">📊 กราฟ</button></td>
                     </tr>
@@ -320,13 +307,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('TU')"><b>TU</b></a></td>
                         <td>13.10 ฿</td>
-                        <td><b>13.75 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>7,100</b> / 7,100</td>
                         <td class="text-red">12.40 ฿</td>
                         <td class="text-gold">15.20 ฿</td>
                         <td class="text-green">16.60 ฿</td>
-                        <td><b class="text-green">+0.93R</b></td>
-                        <td><b class="text-green">+4,615 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('TU')">📊 กราฟ</button></td>
                     </tr>
@@ -334,13 +321,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('ITC')"><b>ITC</b></a></td>
                         <td>17.10 ฿</td>
-                        <td><b>17.65 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>11,600</b> / 11,600</td>
                         <td class="text-red">17.10 ฿</td>
                         <td class="text-gold">18.00 ฿</td>
                         <td class="text-green">18.60 ฿</td>
-                        <td><b class="text-green">+1.83R</b></td>
-                        <td><b class="text-green">+6,380 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('ITC')">📊 กราฟ</button></td>
                     </tr>
@@ -348,13 +335,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('CENTEL')"><b>CENTEL</b></a></td>
                         <td>45.25 ฿</td>
-                        <td><b>46.90 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>1,800</b> / 1,800</td>
                         <td class="text-red">42.50 ฿</td>
                         <td class="text-gold">53.50 ฿</td>
                         <td class="text-green">59.00 ฿</td>
-                        <td><b class="text-green">+0.60R</b></td>
-                        <td><b class="text-green">+2,970 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('CENTEL')">📊 กราฟ</button></td>
                     </tr>
@@ -362,13 +349,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('BA')"><b>BA</b></a></td>
                         <td>19.00 ฿</td>
-                        <td><b>18.35 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>5,500</b> / 5,500</td>
                         <td class="text-red">18.10 ฿</td>
                         <td class="text-gold">21.70 ฿</td>
                         <td class="text-green">23.50 ฿</td>
-                        <td><b class="text-red">-0.72R</b></td>
-                        <td><b class="text-red">-3,575 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('BA')">📊 กราฟ</button></td>
                     </tr>
@@ -376,13 +363,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('BDMS')"><b>BDMS</b></a></td>
                         <td>20.10 ฿</td>
-                        <td><b>20.55 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>9,900</b> / 9,900</td>
                         <td class="text-red">20.10 ฿</td>
                         <td class="text-gold">21.60 ฿</td>
                         <td class="text-green">22.60 ฿</td>
-                        <td><b class="text-green">+0.90R</b></td>
-                        <td><b class="text-green">+4,455 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('BDMS')">📊 กราฟ</button></td>
                     </tr>
@@ -390,13 +377,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('SCB')"><b>SCB</b></a></td>
                         <td>151.00 ฿</td>
-                        <td><b>155.00 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>1,300</b> / 1,300</td>
                         <td class="text-red">151.00 ฿</td>
                         <td class="text-gold">160.00 ฿</td>
                         <td class="text-green">166.00 ฿</td>
-                        <td><b class="text-green">+1.33R</b></td>
-                        <td><b class="text-green">+5,200 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('SCB')">📊 กราฟ</button></td>
                     </tr>
@@ -404,13 +391,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('PR9')"><b>PR9</b></a></td>
                         <td>18.80 ฿</td>
-                        <td><b>19.40 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>10,000</b> / 10,000</td>
                         <td class="text-red">18.80 ฿</td>
                         <td class="text-gold">20.30 ฿</td>
                         <td class="text-green">21.30 ฿</td>
-                        <td><b class="text-green">+1.20R</b></td>
-                        <td><b class="text-green">+6,000 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('PR9')">📊 กราฟ</button></td>
                     </tr>
@@ -418,13 +405,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('TISCO')"><b>TISCO</b></a></td>
                         <td>127.50 ฿</td>
-                        <td><b>126.00 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>1,400</b> / 1,400</td>
                         <td class="text-red">124.00 ฿</td>
                         <td class="text-gold">138.00 ฿</td>
                         <td class="text-green">145.00 ฿</td>
-                        <td><b class="text-red">-0.43R</b></td>
-                        <td><b class="text-red">-2,100 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('TISCO')">📊 กราฟ</button></td>
                     </tr>
@@ -432,13 +419,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('HANA')"><b>HANA</b></a></td>
                         <td>45.50 ฿</td>
-                        <td><b>47.10 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>1,500</b> / 1,500</td>
                         <td class="text-red">42.25 ฿</td>
                         <td class="text-gold">55.25 ฿</td>
                         <td class="text-green">61.75 ฿</td>
-                        <td><b class="text-green">+0.49R</b></td>
-                        <td><b class="text-green">+2,400 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('HANA')">📊 กราฟ</button></td>
                     </tr>
@@ -446,13 +433,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('COM7')"><b>COM7</b></a></td>
                         <td>31.50 ฿</td>
-                        <td><b>31.10 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>2,800</b> / 2,800</td>
                         <td class="text-red">29.75 ฿</td>
                         <td class="text-gold">36.75 ฿</td>
                         <td class="text-green">40.25 ฿</td>
-                        <td><b class="text-red">-0.23R</b></td>
-                        <td><b class="text-red">-1,120 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('COM7')">📊 กราฟ</button></td>
                     </tr>
@@ -460,13 +447,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('KTB')"><b>KTB</b></a></td>
                         <td>43.40 ฿</td>
-                        <td><b>43.40 ฿</b></td>
+                        <td><b>nan ฿</b></td>
                         <td><b>3,500</b> / 3,500</td>
                         <td class="text-red">42.00 ฿</td>
                         <td class="text-gold">47.50 ฿</td>
                         <td class="text-green">50.50 ฿</td>
-                        <td><b class="text-green">+0.00R</b></td>
-                        <td><b class="text-green">+0 ฿</b></td>
+                        <td><b class="text-red">+nanR</b></td>
+                        <td><b class="text-red">+nan ฿</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('KTB')">📊 กราฟ</button></td>
                     </tr>
@@ -495,150 +482,7 @@
                     </tr>
                 </thead>
                 <tbody>
-
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('SPRC')"><b>SPRC</b></a></td>
-                        <td><b>13.15 ฿</b></td>
-                        <td><b>100.0%</b></td>
-                        <td class="text-green">12.70 - 13.03 ฿</td>
-                        <td>12.86</td>
-                        <td>13.03</td>
-                        <td>12.79</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">13.60 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('SPRC')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('CPALL')"><b>CPALL</b></a></td>
-                        <td><b>50.00 ฿</b></td>
-                        <td><b>89.5%</b></td>
-                        <td class="text-green">47.20 - 50.25 ฿</td>
-                        <td>50.29</td>
-                        <td>49.11</td>
-                        <td>47.20</td>
-                        <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">51.25 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('CPALL')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('BDMS')"><b>BDMS</b></a></td>
-                        <td><b>20.55 ฿</b></td>
-                        <td><b>86.8%</b></td>
-                        <td class="text-green">19.95 - 20.65 ฿</td>
-                        <td>20.65</td>
-                        <td>20.43</td>
-                        <td>19.95</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">20.85 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('BDMS')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('KCE')"><b>KCE</b></a></td>
-                        <td><b>58.00 ฿</b></td>
-                        <td><b>84.2%</b></td>
-                        <td class="text-green">54.96 - 57.77 ฿</td>
-                        <td>56.05</td>
-                        <td>57.77</td>
-                        <td>54.96</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">58.75 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('KCE')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('SCB')"><b>SCB</b></a></td>
-                        <td><b>155.00 ฿</b></td>
-                        <td><b>81.6%</b></td>
-                        <td class="text-green">151.84 - 154.23 ฿</td>
-                        <td>154.23</td>
-                        <td>153.29</td>
-                        <td>151.84</td>
-                        <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">156.00 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('SCB')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('KBANK')"><b>KBANK</b></a></td>
-                        <td><b>252.00 ฿</b></td>
-                        <td><b>73.7%</b></td>
-                        <td class="text-green">244.44 - 250.27 ฿</td>
-                        <td>250.27</td>
-                        <td>248.65</td>
-                        <td>244.44</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">253.00 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('KBANK')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('KTB')"><b>KTB</b></a></td>
-                        <td><b>43.40 ฿</b></td>
-                        <td><b>71.1%</b></td>
-                        <td class="text-green">42.64 - 42.80 ฿</td>
-                        <td>42.80</td>
-                        <td>42.73</td>
-                        <td>42.64</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">43.40 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('KTB')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('COM7')"><b>COM7</b></a></td>
-                        <td><b>31.10 ฿</b></td>
-                        <td><b>68.4%</b></td>
-                        <td class="text-green">31.00 - 31.32 ฿</td>
-                        <td>31.10</td>
-                        <td>31.32</td>
-                        <td>31.50</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">31.50 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('COM7')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TOP')"><b>TOP</b></a></td>
-                        <td><b>58.50 ฿</b></td>
-                        <td><b>63.2%</b></td>
-                        <td class="text-green">56.44 - 58.27 ฿</td>
-                        <td>57.22</td>
-                        <td>58.27</td>
-                        <td>56.44</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">59.25 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('TOP')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TTB')"><b>TTB</b></a></td>
-                        <td><b>2.64 ฿</b></td>
-                        <td><b>55.3%</b></td>
-                        <td class="text-green">2.64 - 2.68 ฿</td>
-                        <td>2.66</td>
-                        <td>2.68</td>
-                        <td>2.64</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">2.68 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('TTB')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('PR9')"><b>PR9</b></a></td>
-                        <td><b>19.40 ฿</b></td>
-                        <td><b>44.7%</b></td>
-                        <td class="text-green">18.90 - 19.01 ฿</td>
-                        <td>19.01</td>
-                        <td>18.90</td>
-                        <td>18.91</td>
-                        <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">19.65 ฿</b></td>
-                        <td><button class="btn-action" onclick="openChartModal('PR9')">📊 กราฟ</button></td>
-                    </tr>
-            
+<tr><td colspan="10" style="text-align: center; color: var(--text-muted); padding: 30px;">ไม่มีหุ้นในโซนแนวรับขณะนี้</td></tr>
                 </tbody>
             </table>
         </div>
@@ -665,392 +509,392 @@
                 <tbody>
 
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('SPRC')"><b>SPRC</b></a></td>
-                        <td>13.15 ฿</td>
-                        <td><b>100.0%</b></td>
-                        <td class="text-red">-3.3%</td>
-                        <td class="text-green"><b>+0.4%</b></td>
-                        <td class="text-green"><b>+84.9%</b></td>
-                        <td>290.7 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.97x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('CENTEL')"><b>CENTEL</b></a></td>
-                        <td>46.90 ฿</td>
-                        <td><b>97.4%</b></td>
-                        <td class="text-green">+4.8%</td>
-                        <td class="text-green"><b>+12.3%</b></td>
-                        <td class="text-green"><b>+39.0%</b></td>
-                        <td>163.2 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.89x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('CBG')"><b>CBG</b></a></td>
-                        <td>61.25 ฿</td>
-                        <td><b>94.7%</b></td>
-                        <td class="text-green">+11.4%</td>
-                        <td class="text-green"><b>+13.9%</b></td>
-                        <td class="text-green"><b>+54.9%</b></td>
-                        <td>277.7 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>⚪ ปกติ</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('HANA')"><b>HANA</b></a></td>
-                        <td>47.10 ฿</td>
-                        <td><b>92.1%</b></td>
-                        <td class="text-green">+7.0%</td>
-                        <td class="text-green"><b>+5.3%</b></td>
-                        <td class="text-green"><b>+27.2%</b></td>
-                        <td>1894.8 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.67x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('CPALL')"><b>CPALL</b></a></td>
-                        <td>50.00 ฿</td>
-                        <td><b>89.5%</b></td>
-                        <td class="text-green">+13.6%</td>
-                        <td class="text-green"><b>+9.9%</b></td>
-                        <td class="text-green"><b>+5.8%</b></td>
-                        <td>2669.2 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (1.06x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('BDMS')"><b>BDMS</b></a></td>
-                        <td>20.55 ฿</td>
-                        <td><b>86.8%</b></td>
-                        <td class="text-green">+3.8%</td>
-                        <td class="text-green"><b>+5.6%</b></td>
-                        <td class="text-green"><b>+14.9%</b></td>
-                        <td>1587.7 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.78x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('KCE')"><b>KCE</b></a></td>
-                        <td>58.00 ฿</td>
-                        <td><b>84.2%</b></td>
-                        <td class="text-red">-17.4%</td>
-                        <td class="text-red"><b>-0.8%</b></td>
-                        <td class="text-green"><b>+56.4%</b></td>
-                        <td>2130.0 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.82x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
                         <td><a class="ticker-link" onclick="openChartModal('SCB')"><b>SCB</b></a></td>
-                        <td>155.00 ฿</td>
-                        <td><b>81.6%</b></td>
-                        <td class="text-green">+2.3%</td>
-                        <td class="text-green"><b>+3.7%</b></td>
-                        <td class="text-green"><b>+16.8%</b></td>
-                        <td>1657.9 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (1.2x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('BANPU')"><b>BANPU</b></a></td>
-                        <td>13.15 ฿</td>
-                        <td><b>78.9%</b></td>
-                        <td class="text-green">+11.4%</td>
-                        <td class="text-green"><b>+13.4%</b></td>
-                        <td class="text-green"><b>+19.8%</b></td>
-                        <td>91.4 ล้านบาท/วัน</td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1679.8 ล้านบาท/วัน</td>
                         <td>🟢 ยก Low</td>
                         <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TU')"><b>TU</b></a></td>
-                        <td>13.75 ฿</td>
-                        <td><b>76.3%</b></td>
-                        <td class="text-green">+4.2%</td>
-                        <td class="text-green"><b>+6.6%</b></td>
-                        <td class="text-green"><b>+26.6%</b></td>
-                        <td>178.4 ล้านบาท/วัน</td>
+                        <td><a class="ticker-link" onclick="openChartModal('KTB')"><b>KTB</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>2368.4 ล้านบาท/วัน</td>
                         <td>🟢 ยก Low</td>
-                        <td>⚪ ปกติ</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('GULF')"><b>GULF</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>2779.9 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('AOT')"><b>AOT</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1514.2 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🔴 ชี้ลง</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('BDMS')"><b>BDMS</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1588.7 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('CPALL')"><b>CPALL</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>2676.6 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('KBANK')"><b>KBANK</b></a></td>
-                        <td>252.00 ฿</td>
-                        <td><b>73.7%</b></td>
-                        <td class="text-green">+3.3%</td>
-                        <td class="text-green"><b>+2.4%</b></td>
-                        <td class="text-green"><b>+26.4%</b></td>
-                        <td>2948.0 ล้านบาท/วัน</td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>2973.0 ล้านบาท/วัน</td>
                         <td>⚪</td>
-                        <td>🟢 บีบแคบ (1.05x)</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('KTB')"><b>KTB</b></a></td>
-                        <td>43.40 ฿</td>
-                        <td><b>71.1%</b></td>
-                        <td class="text-green">+0.3%</td>
-                        <td class="text-green"><b>+0.3%</b></td>
-                        <td class="text-green"><b>+26.2%</b></td>
-                        <td>2370.0 ล้านบาท/วัน</td>
+                        <td><a class="ticker-link" onclick="openChartModal('ADVANC')"><b>ADVANC</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1749.0 ล้านบาท/วัน</td>
                         <td>⚪</td>
-                        <td>🟢 บีบแคบ (1.19x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('COM7')"><b>COM7</b></a></td>
-                        <td>31.10 ฿</td>
-                        <td><b>68.4%</b></td>
-                        <td class="text-red">-6.5%</td>
-                        <td class="text-green"><b>+9.1%</b></td>
-                        <td class="text-green"><b>+19.6%</b></td>
-                        <td>323.6 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.87x)</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('PTTEP')"><b>PTTEP</b></a></td>
-                        <td>143.50 ฿</td>
-                        <td><b>65.8%</b></td>
-                        <td class="text-red">-4.3%</td>
-                        <td class="text-red"><b>-4.0%</b></td>
-                        <td class="text-green"><b>+4.5%</b></td>
-                        <td>1529.0 ล้านบาท/วัน</td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1496.1 ล้านบาท/วัน</td>
                         <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (1.28x)</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TOP')"><b>TOP</b></a></td>
-                        <td>58.50 ฿</td>
-                        <td><b>63.2%</b></td>
-                        <td class="text-red">-3.3%</td>
-                        <td class="text-red"><b>-7.7%</b></td>
-                        <td class="text-green"><b>+29.2%</b></td>
-                        <td>1021.7 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.83x)</td>
+                        <td><a class="ticker-link" onclick="openChartModal('DELTA')"><b>DELTA</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>4242.7 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('RCL')"><b>RCL</b></a></td>
-                        <td>39.20 ฿</td>
-                        <td><b>60.5%</b></td>
-                        <td class="text-red">-15.1%</td>
-                        <td class="text-red"><b>-3.1%</b></td>
-                        <td class="text-green"><b>+27.5%</b></td>
-                        <td>155.1 ล้านบาท/วัน</td>
+                        <td><a class="ticker-link" onclick="openChartModal('CBG')"><b>CBG</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>279.1 ล้านบาท/วัน</td>
                         <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.64x)</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('ITC')"><b>ITC</b></a></td>
-                        <td>17.65 ฿</td>
-                        <td><b>57.9%</b></td>
-                        <td class="text-green">+3.2%</td>
-                        <td class="text-green"><b>+2.0%</b></td>
-                        <td class="text-green"><b>+13.2%</b></td>
-                        <td>69.2 ล้านบาท/วัน</td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>68.4 ล้านบาท/วัน</td>
                         <td>🟢 ยก Low</td>
-                        <td>⚪ ปกติ</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TTB')"><b>TTB</b></a></td>
-                        <td>2.64 ฿</td>
-                        <td><b>55.3%</b></td>
-                        <td class="text-red">-2.2%</td>
-                        <td class="text-red"><b>-9.5%</b></td>
-                        <td class="text-green"><b>+19.0%</b></td>
-                        <td>1080.9 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (1.31x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('PTTGC')"><b>PTTGC</b></a></td>
-                        <td>39.80 ฿</td>
-                        <td><b>52.6%</b></td>
-                        <td class="text-red">-11.1%</td>
-                        <td class="text-red"><b>-8.8%</b></td>
-                        <td class="text-green"><b>+20.4%</b></td>
-                        <td>1053.2 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.83x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TFG')"><b>TFG</b></a></td>
-                        <td>9.70 ฿</td>
-                        <td><b>50.0%</b></td>
-                        <td class="text-green">+1.6%</td>
-                        <td class="text-green"><b>+0.6%</b></td>
-                        <td class="text-green"><b>+2.9%</b></td>
-                        <td>121.9 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>⚪ ปกติ</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('BBL')"><b>BBL</b></a></td>
-                        <td>181.50 ฿</td>
-                        <td><b>47.4%</b></td>
-                        <td class="text-red">-0.8%</td>
-                        <td class="text-red"><b>-4.5%</b></td>
-                        <td class="text-green"><b>+6.0%</b></td>
-                        <td>1291.7 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>⚪ ปกติ</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('PR9')"><b>PR9</b></a></td>
-                        <td>19.40 ฿</td>
-                        <td><b>44.7%</b></td>
-                        <td class="text-green">+5.4%</td>
-                        <td class="text-green"><b>+4.3%</b></td>
-                        <td class="text-green"><b>+18.9%</b></td>
-                        <td>38.1 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>⚪ ปกติ</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('CPN')"><b>CPN</b></a></td>
-                        <td>64.75 ฿</td>
-                        <td><b>42.1%</b></td>
-                        <td class="text-red">-0.4%</td>
-                        <td class="text-green"><b>+0.0%</b></td>
-                        <td class="text-green"><b>+0.4%</b></td>
-                        <td>511.6 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (1.11x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('BA')"><b>BA</b></a></td>
-                        <td>18.35 ฿</td>
-                        <td><b>39.5%</b></td>
-                        <td class="text-red">-1.3%</td>
-                        <td class="text-green"><b>+0.5%</b></td>
-                        <td class="text-green"><b>+21.1%</b></td>
-                        <td>132.4 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.69x)</td>
-                        <td>🔴 ชี้ลง</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('GULF')"><b>GULF</b></a></td>
-                        <td>60.00 ฿</td>
-                        <td><b>36.8%</b></td>
-                        <td class="text-red">-1.6%</td>
-                        <td class="text-red"><b>-2.0%</b></td>
-                        <td class="text-red"><b>-3.2%</b></td>
-                        <td>2795.3 ล้านบาท/วัน</td>
-                        <td>🟢 ยก Low</td>
-                        <td>⚪ ปกติ</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TISCO')"><b>TISCO</b></a></td>
-                        <td>126.00 ฿</td>
-                        <td><b>34.2%</b></td>
-                        <td class="text-green">+1.2%</td>
-                        <td class="text-green"><b>+1.2%</b></td>
-                        <td class="text-green"><b>+13.3%</b></td>
-                        <td>349.7 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>⚪ ปกติ</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('BH')"><b>BH</b></a></td>
-                        <td>185.50 ฿</td>
-                        <td><b>31.6%</b></td>
-                        <td class="text-red">-6.5%</td>
-                        <td class="text-red"><b>-2.6%</b></td>
-                        <td class="text-green"><b>+5.5%</b></td>
-                        <td>1115.4 ล้านบาท/วัน</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.68x)</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('TRUE')"><b>TRUE</b></a></td>
-                        <td>12.60 ฿</td>
-                        <td><b>28.9%</b></td>
-                        <td class="text-red">-1.9%</td>
-                        <td class="text-red"><b>-0.3%</b></td>
-                        <td class="text-red"><b>-6.5%</b></td>
-                        <td>1499.8 ล้านบาท/วัน</td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1412.4 ล้านบาท/วัน</td>
                         <td>⚪</td>
-                        <td>⚪ ปกติ</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('MTC')"><b>MTC</b></a></td>
-                        <td>28.40 ฿</td>
-                        <td><b>26.3%</b></td>
-                        <td class="text-red">-3.7%</td>
-                        <td class="text-red"><b>-5.3%</b></td>
-                        <td class="text-red"><b>-1.2%</b></td>
-                        <td>306.5 ล้านบาท/วัน</td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>294.3 ล้านบาท/วัน</td>
                         <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.69x)</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🔴 ชี้ลง</td>
                     </tr>
         
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('ADVANC')"><b>ADVANC</b></a></td>
-                        <td>333.00 ฿</td>
-                        <td><b>23.7%</b></td>
-                        <td class="text-red">-1.5%</td>
-                        <td class="text-red"><b>-4.6%</b></td>
-                        <td class="text-red"><b>-3.4%</b></td>
-                        <td>1766.8 ล้านบาท/วัน</td>
+                        <td><a class="ticker-link" onclick="openChartModal('SAWAD')"><b>SAWAD</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>193.5 ล้านบาท/วัน</td>
                         <td>⚪</td>
-                        <td>⚪ ปกติ</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🔴 ชี้ลง</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('PR9')"><b>PR9</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>39.0 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('HANA')"><b>HANA</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1892.9 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('KCE')"><b>KCE</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1927.4 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('BA')"><b>BA</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>134.3 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🔴 ชี้ลง</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TFG')"><b>TFG</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>120.7 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('PTTGC')"><b>PTTGC</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1025.9 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('WHA')"><b>WHA</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>751.7 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🔴 ชี้ลง</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TTB')"><b>TTB</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1098.7 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('CENTEL')"><b>CENTEL</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>166.1 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('AMATA')"><b>AMATA</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>531.5 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🔴 ชี้ลง</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TOP')"><b>TOP</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>1010.0 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('COM7')"><b>COM7</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>320.0 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TU')"><b>TU</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>175.2 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('SPRC')"><b>SPRC</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>287.8 ล้านบาท/วัน</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('BANPU')"><b>BANPU</b></a></td>
+                        <td>nan ฿</td>
+                        <td><b>nan%</b></td>
+                        <td class="text-red">+nan%</td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td class="text-red"><b>+nan%</b></td>
+                        <td>88.0 ล้านบาท/วัน</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
