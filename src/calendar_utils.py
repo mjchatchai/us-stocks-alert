@@ -42,10 +42,11 @@ def is_us_market_holiday(dt: datetime = None) -> bool:
 
 def passes_us_liquidity_filter(df: pd.DataFrame, min_volume: float = 500000, min_price: float = 5.0) -> bool:
     """Checks if a stock meets 20-day liquidity and penny stock threshold."""
-    if len(df) < 20:
+    df_clean = df.dropna(subset=["Close", "Volume"])
+    if len(df_clean) < 20:
         return False
-    curr_close = float(df["Close"].iloc[-1])
+    curr_close = float(df_clean["Close"].iloc[-1])
     if curr_close < min_price:
         return False
-    avg_vol_20 = float(df["Volume"].iloc[-20:].mean())
+    avg_vol_20 = float(df_clean["Volume"].iloc[-20:].mean())
     return avg_vol_20 >= min_volume
