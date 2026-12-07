@@ -139,3 +139,76 @@ class ThepTelegramNotifier:
                     f"• <b>{html.escape(tk)}</b> ({s_badge}) Entry <code>${float(p.get('entry_price', 0)):.2f}</code> | SL <code>${float(p.get('current_sl', 0)):.2f}</code> | Sh <code>{p.get('current_shares')}</code>"
                 )
         return "\n".join(lines)
+
+    @staticmethod
+    def format_scan_summary_report(
+        config: Dict,
+        scan_items: List[Dict],
+        entered_count: int,
+        spy_regime: str,
+        scanned_at_str: str,
+    ) -> tuple[str, Dict]:
+        tf = html.escape(str(config.get("timeframe", "1d")).upper())
+        mode = html.escape(str(config.get("filter_mode", "SNIPER_ELITE")))
+        equity = float(config.get("account_equity", 5000.0))
+        active = config.get("active_positions", {})
+        max_open = int(config.get("max_open_positions", 5))
+
+        if spy_regime == "BULL":
+            reg_str = "🟢 BULL (เน้นดักช้อน LONG หุ้นนำตลาด)"
+        elif spy_regime == "BEAR":
+            reg_str = "🔴 BEAR (ชะลอฝั่งซื้อ • เฝ้าระวังดัก SHORT)"
+        else:
+            reg_str = "🟡 NEUTRAL (ตลาดพักฐานรอเลือกทาง)"
+
+        lines = [
+            f"⚡ <b>THEP TRADER V2 SCAN (Bot 7)</b>",
+            f"🕒 <code>{html.escape(scanned_at_str)}</code> • TF <code>{tf}</code> • <code>{mode}</code>",
+            "━━━━━━━━━━━━━━━━━━",
+            f"• <b>ภาวะตลาด (SPY):</b> {reg_str}",
+            f"• <b>สแกนครบ:</b> <code>{len(scan_items)} หุ้นผู้นำ</code> | <b>ถืออยู่:</b> <code>{len(active)}/{max_open} ตัว</code>",
+            f"• <b>พอร์ตจำลอง:</b> <code>${equity:,.2f}</code>",
+            "━━━━━━━━━━━━━━━━━━",
+        ]
+
+        if entered_count > 0:
+            lines.append(f"✅ <b>เปิดสถานะใหม่อัตโนมัติรอบนี้: {entered_count} ตัว</b>")
+        else:
+            lines.append("⚪ <b>ไม่มีสัญญาณเข้าใหม่ในรอบนี้</b>")
+            # Show Top 3 closest candidates so user sees live market watchlist
+            if spy_regime == "BEAR":
+                watch = [
+                    x for x in scan_items
+                    if float(x.get("close", 0)) < float(x.get("ema_200", 0))
+                ]
+                watch.sort(key=lambda x: float(x.get("cum_rsi2", 50.0)), reverse=True)
+                target_note = "เป้า SHORT ≥ 90"
+            else:
+                watch = [
+                    x for x in scan_items
+                    if float(x.get("close", 0)) > float(x.get("ema_200", 0))
+                    and float(x.get("roc_63", 0)) >= 8.0
+                ]
+                watch.sort(key=lambda x: float(x.get("cum_rsi2", 50.0)))
+                target_note = "เป้าช้อน ≤ 10"
+
+            if watch[:3]:
+                lines.append(f"\n👀 <b>3 อันดับเข้าใกล้โซนสไนเปอร์ ({target_note}):</b>")
+                for w in watch[:3]:
+                    tk = html.escape(str(w.get("ticker", "-")))
+                    cl = float(w.get("close", 0.0))
+                    crsi = float(w.get("cum_rsi2", 50.0))
+                    rs3 = float(w.get("roc_63", 0.0))
+                    lines.append(
+                        f"• <b>${tk}</b> <code>${cl:.2f}</code> | CumRSI(2): <code>{crsi:.1f}</code> | 3M: <code>{rs3:+.1f}%</code>"
+                    )
+
+        markup = {
+            "inline_keyboard": [
+                [
+                    {"text": "📊 แดชบอร์ด Bot 7", "url": "https://mjchatchai.github.io/us-stocks-alert/bot7.html"},
+                    {"text": "🏠 รวม 7 บอท", "url": "https://mjchatchai.github.io/us-stocks-alert/"},
+                ]
+            ]
+        }
+        return "\n".join(lines), markup
