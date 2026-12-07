@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6-BOT FORWARD TEST MASTER DASHBOARD (2026)</title>
+    <title>7-BOT FORWARD TEST MASTER DASHBOARD (2026)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -471,8 +471,8 @@
         <!-- Header -->
         <header class="header">
             <div class="header-title">
-                <h1>🚀 6-BOT FORWARD TEST MASTER DASHBOARD</h1>
-                <p>ระบบติดตามและประเมินผลการเทรดแบบ Forward Test รวม 6 บอท (ตลาดสหรัฐฯ & ตลาดหุ้นไทย) ตลอดปี 2026</p>
+                <h1>🚀 7-BOT FORWARD TEST MASTER DASHBOARD</h1>
+                <p>ระบบติดตามและประเมินผลการเทรดแบบ Forward Test รวม 7 บอท (ตลาดสหรัฐฯ & ตลาดหุ้นไทย) ตลอดปี 2026</p>
             </div>
             <div class="header-actions">
                 <div class="live-badge">
@@ -501,14 +501,14 @@
 
             <div class="kpi-card">
                 <div class="kpi-title">🏆 WIN RATE (ไม้ที่ปิดออเดอร์แล้ว)</div>
-                <div class="kpi-value">5.7%</div>
-                <div class="kpi-sub">ปิดแล้ว: <b>35</b> ไม้ (ชนะ 2 / แพ้ 33)</div>
+                <div class="kpi-value">5.9%</div>
+                <div class="kpi-sub">ปิดแล้ว: <b>34</b> ไม้ (ชนะ 2 / แพ้ 32)</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-title">🛡️ REALIZED NET PROFIT</div>
                 <div class="kpi-value text-red">
-                    +nanR
+                    -28.77R
                 </div>
                 <div class="kpi-sub">ผลกำไรสุทธิสะสมจากออเดอร์ที่ปิดจริง (R-Multiples)</div>
             </div>
@@ -517,8 +517,8 @@
         <!-- Navigation Tabs -->
         <div class="tab-nav">
             <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (39)</button>
-            <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 6 บอท</button>
-            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (35)</button>
+            <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 7 บอท</button>
+            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (34)</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
         </div>
 
@@ -535,6 +535,7 @@
                     <button class="pill-btn" onclick="filterPositions('bot4', this)">Bot 4 (TH Pullback)</button>
                     <button class="pill-btn" onclick="filterPositions('bot5', this)">Bot 5 (US Hybrid)</button>
                     <button class="pill-btn" onclick="filterPositions('bot6', this)">Bot 6 (TH Hybrid)</button>
+                    <button class="pill-btn" onclick="filterPositions('bot7', this)">Bot 7 (Thep Trader)</button>
                 </div>
                 <input type="text" class="search-box" id="search-input" placeholder="🔍 ค้นหาชื่อหุ้น..." onkeyup="searchPositions()">
             </div>
@@ -1486,22 +1487,6 @@
         <tr>
             <td><b>#1</b></td>
             <td>
-                <b>🇹🇭 Bot 2: TH 6-Button</b>
-                <div style="font-size: 11px; color: var(--text-muted);">SET 6-Button Multi-Layer Momentum</div>
-            </td>
-            <td><span class="badge badge-blue">TH</span></td>
-            <td><b>5 ไม้</b></td>
-            <td>6 ไม้</td>
-            <td><b>0.0%</b></td>
-            <td><b class="text-red">+nanR</b></td>
-            <td>
-                <a href="https://mjchatchai.github.io/thai-stocks-alert/" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
-            </td>
-        </tr>
-        
-        <tr>
-            <td><b>#2</b></td>
-            <td>
                 <b>🇺🇸 Bot 5: US Hybrid</b>
                 <div style="font-size: 11px; color: var(--text-muted);">Multi-Factor Hybrid Master</div>
             </td>
@@ -1512,6 +1497,22 @@
             <td><b class="text-green">+0.00R</b></td>
             <td>
                 <a href="bot5.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><b>#2</b></td>
+            <td>
+                <b>🇺🇸 Bot 7: Thep Trader</b>
+                <div style="font-size: 11px; color: var(--text-muted);">Sniper CumRSI(2) Dip + THEP 4/9/4 Runner (80%+ WR)</div>
+            </td>
+            <td><span class="badge badge-blue">US</span></td>
+            <td><b>0 ไม้</b></td>
+            <td>0 ไม้</td>
+            <td><b>0.0%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td>
+                <a href="bot7.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
             </td>
         </tr>
         
@@ -1534,6 +1535,22 @@
         <tr>
             <td><b>#4</b></td>
             <td>
+                <b>🇹🇭 Bot 2: TH 6-Button</b>
+                <div style="font-size: 11px; color: var(--text-muted);">SET 6-Button Multi-Layer Momentum</div>
+            </td>
+            <td><span class="badge badge-blue">TH</span></td>
+            <td><b>5 ไม้</b></td>
+            <td>6 ไม้</td>
+            <td><b>0.0%</b></td>
+            <td><b class="text-red">-4.62R</b></td>
+            <td>
+                <a href="https://mjchatchai.github.io/thai-stocks-alert/" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><b>#5</b></td>
+            <td>
                 <b>🇺🇸 Bot 3: US Pullback</b>
                 <div style="font-size: 11px; color: var(--text-muted);">Trend Confluence Support & Retest</div>
             </td>
@@ -1548,23 +1565,23 @@
         </tr>
         
         <tr>
-            <td><b>#5</b></td>
+            <td><b>#6</b></td>
             <td>
                 <b>🇺🇸 Bot 1: US 6-Button</b>
                 <div style="font-size: 11px; color: var(--text-muted);">6-Button Multi-Layer Momentum</div>
             </td>
             <td><span class="badge badge-blue">US</span></td>
             <td><b>9 ไม้</b></td>
-            <td>7 ไม้</td>
+            <td>6 ไม้</td>
             <td><b>0.0%</b></td>
-            <td><b class="text-red">-7.18R</b></td>
+            <td><b class="text-red">-6.18R</b></td>
             <td>
                 <a href="bot1.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
             </td>
         </tr>
         
         <tr>
-            <td><b>#6</b></td>
+            <td><b>#7</b></td>
             <td>
                 <b>🇹🇭 Bot 4: TH Pullback</b>
                 <div style="font-size: 11px; color: var(--text-muted);">SET Confluence Support & Retest</div>
@@ -1678,18 +1695,6 @@
             </tr>
             
             <tr>
-                <td><b>🇺🇸 VKTX</b></td>
-                <td><span class="bot-pill">Bot 1: US 6-Button</span></td>
-                <td><code>2026-11-25</code></td>
-                <td><code>2026-11-25</code></td>
-                <td>31.38 $</td>
-                <td>28.87 $</td>
-                <td><b class="text-red">-8.00%</b></td>
-                <td><b class="text-red">-1.00R</b></td>
-                <td><span class="badge badge-blue">Stop Loss Hit (-1R)</span></td>
-            </tr>
-            
-            <tr>
                 <td><b>🇹🇭 TISCO</b></td>
                 <td><span class="bot-pill">Bot 2: TH 6-Button</span></td>
                 <td><code>2026-10-29</code></td>
@@ -1707,9 +1712,9 @@
                 <td><code>2026-11-02</code></td>
                 <td><code>2026-11-19</code></td>
                 <td>9.75 ฿</td>
-                <td>nan ฿</td>
-                <td><b class="text-red">+nan%</b></td>
-                <td><b class="text-red">+nanR</b></td>
+                <td>8.95 ฿</td>
+                <td><b class="text-red">-8.21%</b></td>
+                <td><b class="text-red">-1.00R</b></td>
                 <td><span class="badge badge-blue">Stop Loss Hit (-1R)</span></td>
             </tr>
             
@@ -1731,9 +1736,9 @@
                 <td><code>2026-11-05</code></td>
                 <td><code>2026-11-24</code></td>
                 <td>61.25 ฿</td>
-                <td>nan ฿</td>
-                <td><b class="text-red">+nan%</b></td>
-                <td><b class="text-red">+nanR</b></td>
+                <td>57.50 ฿</td>
+                <td><b class="text-red">-6.12%</b></td>
+                <td><b class="text-red">-1.15R</b></td>
                 <td><span class="badge badge-blue">Stop Loss Hit (-1R)</span></td>
             </tr>
             
@@ -1743,9 +1748,9 @@
                 <td><code>2026-11-11</code></td>
                 <td><code>2026-11-26</code></td>
                 <td>19.90 ฿</td>
-                <td>nan ฿</td>
-                <td><b class="text-red">+nan%</b></td>
-                <td><b class="text-red">+nanR</b></td>
+                <td>18.30 ฿</td>
+                <td><b class="text-red">-8.04%</b></td>
+                <td><b class="text-red">-1.00R</b></td>
                 <td><span class="badge badge-blue">Stop Loss Hit (-1R)</span></td>
             </tr>
             
@@ -2099,6 +2104,17 @@
                     </div>
                     <span class="btn-action">เปิดแดชบอร์ด Bot 6 ↗</span>
                 </a>
+
+                <a href="bot7.html" class="launcher-card" target="_blank">
+                    <div>
+                        <div class="launcher-header">
+                            <span class="launcher-title">🇺🇸 Bot 7: Thep Trader</span>
+                            <span class="badge badge-blue">THEP MACD 4/9/4</span>
+                        </div>
+                        <div class="launcher-sub">กลยุทธ์ความแม่นสูง 80%+ จับจังหวะ Panic Dip (CumRSI2 ≤ 10) ล็อกกำไร 70% + รันเทรนด์ 30% ด้วย THEP 4/9/4</div>
+                    </div>
+                    <span class="btn-action">เปิดแดชบอร์ด Bot 7 ↗</span>
+                </a>
             </div>
         </div>
 
@@ -2117,7 +2133,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>6-Bot Forward Testing Engine • Data as of <code>2026-12-05 10:18:25</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-07 02:37:09</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
