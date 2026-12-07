@@ -241,6 +241,16 @@ def run_single_scan(
     config["last_acted_bars"] = last_acted_bars
     save_config(config)
 
+    if notify_telegram:
+        summary_txt, summary_markup = notifier.format_scan_summary_report(
+            config=config,
+            scan_items=scan_items,
+            entered_count=entered_count,
+            spy_regime=spy_regime,
+            scanned_at_str=format_ny_timestamp(cur_ny),
+        )
+        notifier.send_message(summary_txt, reply_markup=summary_markup)
+
     dash_path = build_thep_dashboard(config)
     print(
         f"[Thep Trader V2] Scan finished: {len(scan_items)} tickers | "
