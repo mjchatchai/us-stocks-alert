@@ -281,7 +281,13 @@
       "target_3r": 177.97,
       "target_5r": 214.85,
       "entry_date": "2026-12-05",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 122.65,
+      "dist_ema9_pct": 8.8
     },
     "TMDX": {
       "ticker": "TMDX",
@@ -295,7 +301,13 @@
       "target_3r": 120.75,
       "target_5r": 135.67,
       "entry_date": "2026-12-05",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 98.37,
+      "dist_ema9_pct": 3.1
     }
   },
   "trade_history": [
@@ -404,7 +416,7 @@
       "exit_reason": "Target 3R Hit (100% Exit for 1 Share)"
     }
   ],
-  "last_scan_date": "2026-12-05",
+  "last_scan_date": "2026-12-07",
   "last_telegram_update_id": 876479913,
   "be_ratchet_r_multiple": 1.5
 }
