@@ -76,6 +76,16 @@ BOT_CONFIGS = [
         "raw_url": "https://raw.githubusercontent.com/mjchatchai/us-stocks-alert/main/bot5_thai_hybrid/config/config.json",
         "is_thai": True,
         "sub_url": "bot6.html"
+    },
+    {
+        "id": "bot7",
+        "name": "Bot 7: Thep Trader",
+        "market": "US",
+        "strategy": "Sniper CumRSI(2) Dip + THEP 4/9/4 Runner (80%+ WR)",
+        "local_path": os.path.join(BASE_DIR, "thep_trader", "config", "config.json"),
+        "raw_url": "https://raw.githubusercontent.com/mjchatchai/us-stocks-alert/main/thep_trader/config/config.json",
+        "is_thai": False,
+        "sub_url": "bot7.html"
     }
 ]
 
@@ -102,7 +112,7 @@ def load_json_data(local_path, raw_url):
     return data
 
 def build_master_dashboard():
-    print("=== Building 6-Bot Forward Test Master Dashboard ===")
+    print("=== Building 7-Bot Forward Test Master Dashboard ===")
     
     all_positions = []
     all_closed_trades = []
@@ -145,14 +155,21 @@ def build_master_dashboard():
             yf_sym = f"{clean_tk}.BK" if is_th else clean_tk
             yf_tickers.add(yf_sym)
             
+            side = str(pdata.get("side") or "LONG").upper()
             entry = float(pdata.get("entry_price") or pdata.get("buy_price") or 0.0)
-            sl = float(pdata.get("current_sl") or pdata.get("stop_loss") or (entry * 0.95))
-            r_per_sh = float(pdata.get("risk_per_share") or (entry - sl))
+            default_sl = (entry * 1.05) if side == "SHORT" else (entry * 0.95)
+            sl = float(pdata.get("current_sl") or pdata.get("stop_loss") or default_sl)
+            raw_r = (sl - entry) if side == "SHORT" else (entry - sl)
+            r_per_sh = float(pdata.get("risk_per_share") or abs(raw_r))
             if r_per_sh <= 0:
                 r_per_sh = entry * 0.03
                 
-            t3r = float(pdata.get("target_3r") or (entry + 3.0 * r_per_sh))
-            t5r = float(pdata.get("target_5r") or (entry + 5.0 * r_per_sh))
+            if side == "SHORT":
+                t3r = float(pdata.get("target_tp1") or pdata.get("target_3r") or (entry - 2.0 * r_per_sh))
+                t5r = float(pdata.get("target_tp2") or pdata.get("target_5r") or (entry - 3.5 * r_per_sh))
+            else:
+                t3r = float(pdata.get("target_3r") or pdata.get("target_tp1") or (entry + 3.0 * r_per_sh))
+                t5r = float(pdata.get("target_5r") or pdata.get("target_tp2") or (entry + 5.0 * r_per_sh))
             shares = pdata.get("current_shares") or pdata.get("shares") or "-"
             entry_date = pdata.get("entry_date") or pdata.get("buy_date") or "-"
             
@@ -161,6 +178,7 @@ def build_master_dashboard():
                 "bot_name": bot["name"],
                 "market": bot["market"],
                 "is_thai": is_th,
+                "side": side,
                 "ticker": clean_tk,
                 "yf_sym": yf_sym,
                 "entry_price": entry,
@@ -180,6 +198,7 @@ def build_master_dashboard():
                 "bot_name": bot["name"],
                 "market": bot["market"],
                 "is_thai": is_th,
+                "side": str(t.get("side") or "LONG").upper(),
                 "ticker": t.get("ticker", "-"),
                 "entry_date": t.get("entry_date", "-"),
                 "exit_date": t.get("exit_date", "-"),
@@ -190,8 +209,8 @@ def build_master_dashboard():
                 "exit_reason": t.get("exit_reason", "SELL Signal")
             })
 
-    print(f"Total Active Positions across 6 Bots: {len(all_positions)}")
-    print(f"Total Closed Trades across 6 Bots: {len(all_closed_trades)}")
+    print(f"Total Active Positions across 7 Bots: {len(all_positions)}")
+    print(f"Total Closed Trades across 7 Bots: {len(all_closed_trades)}")
 
     # 2. Batch download latest quotes
     price_map = {}
@@ -214,28 +233,33 @@ def build_master_dashboard():
         except Exception as e:
             print(f"Warning: Failed batch download: {e}")
 
-    # 3. Calculate unrealized metrics for each position
+    # 3. Calculate unrealized metrics for each position (LONG & SHORT aware)
     total_unrealized_r = 0.0
     for p in all_positions:
         cur_price = price_map.get(p["yf_sym"], p["entry_price"])
         p["current_price"] = cur_price
+        is_short = p.get("side") == "SHORT"
+        price_diff = (p["entry_price"] - cur_price) if is_short else (cur_price - p["entry_price"])
         
         if p["entry_price"] > 0:
-            pnl_pct = ((cur_price - p["entry_price"]) / p["entry_price"]) * 100.0
+            pnl_pct = (price_diff / p["entry_price"]) * 100.0
         else:
             pnl_pct = 0.0
         p["pnl_pct"] = pnl_pct
         
         if p["risk_per_share"] > 0:
-            u_r = (cur_price - p["entry_price"]) / p["risk_per_share"]
+            u_r = price_diff / p["risk_per_share"]
         else:
             u_r = 0.0
         p["unrealized_r"] = u_r
         total_unrealized_r += u_r
         
-        # Distance to SL
+        # Distance to SL (positive means safe distance before hitting SL)
         if cur_price > 0:
-            dist_sl = ((cur_price - p["current_sl"]) / cur_price) * 100.0
+            if is_short:
+                dist_sl = ((p["current_sl"] - cur_price) / cur_price) * 100.0
+            else:
+                dist_sl = ((cur_price - p["current_sl"]) / cur_price) * 100.0
         else:
             dist_sl = 0.0
         p["dist_sl"] = dist_sl
@@ -273,13 +297,14 @@ def build_master_dashboard():
         
         # TradingView symbol
         tv_sym = f"SET:{p['ticker']}" if p["is_thai"] else p["ticker"]
+        side_tag = ' <span class="badge badge-purple" style="font-size:10px;padding:1px 6px;">SHORT</span>' if p.get("side") == "SHORT" else ""
         
         active_rows_html += f"""
         <tr class="bot-row {p['bot_id']} {'mkt-th' if p['is_thai'] else 'mkt-us'}">
             <td>
                 <div class="ticker-badge" onclick="openTradingViewModal('{tv_sym}')">
                     <span>{flag}</span>
-                    <b>{p['ticker']}</b>
+                    <b>{p['ticker']}</b>{side_tag}
                 </div>
             </td>
             <td><span class="bot-pill">{p['bot_name']}</span></td>
@@ -331,9 +356,10 @@ def build_master_dashboard():
             flag = "🇹🇭" if t["is_thai"] else "🇺🇸"
             cur_sym = "฿" if t["is_thai"] else "$"
             r_cls = "text-green" if t["pnl_r"] >= 0 else "text-red"
+            c_side_tag = ' <span class="badge badge-purple" style="font-size:10px;padding:1px 6px;">SHORT</span>' if t.get("side") == "SHORT" else ""
             closed_rows_html += f"""
             <tr>
-                <td><b>{flag} {t['ticker']}</b></td>
+                <td><b>{flag} {t['ticker']}</b>{c_side_tag}</td>
                 <td><span class="bot-pill">{t['bot_name']}</span></td>
                 <td><code>{t['entry_date']}</code></td>
                 <td><code>{t['exit_date']}</code></td>
@@ -351,7 +377,7 @@ def build_master_dashboard():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6-BOT FORWARD TEST MASTER DASHBOARD (2026)</title>
+    <title>7-BOT FORWARD TEST MASTER DASHBOARD (2026)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -819,8 +845,8 @@ def build_master_dashboard():
         <!-- Header -->
         <header class="header">
             <div class="header-title">
-                <h1>🚀 6-BOT FORWARD TEST MASTER DASHBOARD</h1>
-                <p>ระบบติดตามและประเมินผลการเทรดแบบ Forward Test รวม 6 บอท (ตลาดสหรัฐฯ & ตลาดหุ้นไทย) ตลอดปี 2026</p>
+                <h1>🚀 7-BOT FORWARD TEST MASTER DASHBOARD</h1>
+                <p>ระบบติดตามและประเมินผลการเทรดแบบ Forward Test รวม 7 บอท (ตลาดสหรัฐฯ & ตลาดหุ้นไทย) ตลอดปี 2026</p>
             </div>
             <div class="header-actions">
                 <div class="live-badge">
@@ -865,7 +891,7 @@ def build_master_dashboard():
         <!-- Navigation Tabs -->
         <div class="tab-nav">
             <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม ({total_open})</button>
-            <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 6 บอท</button>
+            <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 7 บอท</button>
             <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ ({total_closed})</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
         </div>
@@ -883,6 +909,7 @@ def build_master_dashboard():
                     <button class="pill-btn" onclick="filterPositions('bot4', this)">Bot 4 (TH Pullback)</button>
                     <button class="pill-btn" onclick="filterPositions('bot5', this)">Bot 5 (US Hybrid)</button>
                     <button class="pill-btn" onclick="filterPositions('bot6', this)">Bot 6 (TH Hybrid)</button>
+                    <button class="pill-btn" onclick="filterPositions('bot7', this)">Bot 7 (Thep Trader)</button>
                 </div>
                 <input type="text" class="search-box" id="search-input" placeholder="🔍 ค้นหาชื่อหุ้น..." onkeyup="searchPositions()">
             </div>
@@ -1034,6 +1061,17 @@ def build_master_dashboard():
                     </div>
                     <span class="btn-action">เปิดแดชบอร์ด Bot 6 ↗</span>
                 </a>
+
+                <a href="bot7.html" class="launcher-card" target="_blank">
+                    <div>
+                        <div class="launcher-header">
+                            <span class="launcher-title">🇺🇸 Bot 7: Thep Trader</span>
+                            <span class="badge badge-blue">THEP MACD 4/9/4</span>
+                        </div>
+                        <div class="launcher-sub">กลยุทธ์ความแม่นสูง 80%+ จับจังหวะ Panic Dip (CumRSI2 ≤ 10) ล็อกกำไร 70% + รันเทรนด์ 30% ด้วย THEP 4/9/4</div>
+                    </div>
+                    <span class="btn-action">เปิดแดชบอร์ด Bot 7 ↗</span>
+                </a>
             </div>
         </div>
 
@@ -1052,7 +1090,7 @@ def build_master_dashboard():
 
         <!-- Footer -->
         <footer class="footer">
-            <p>6-Bot Forward Testing Engine • Data as of <code>{now_str}</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>7-Bot Forward Testing Engine • Data as of <code>{now_str}</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
