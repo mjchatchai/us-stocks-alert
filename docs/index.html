@@ -487,8 +487,8 @@
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">💼 หุ้นที่ถืออยู่ในพอร์ตทั้งหมด</div>
-                <div class="kpi-value text-green">41 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
-                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>19</b> | 🇺🇸 หุ้น US: <b>22</b></div>
+                <div class="kpi-value text-green">42 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
+                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>19</b> | 🇺🇸 หุ้น US: <b>23</b></div>
             </div>
 
             <div class="kpi-card">
@@ -516,7 +516,7 @@
 
         <!-- Navigation Tabs -->
         <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (41)</button>
+            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (42)</button>
             <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 7 บอท</button>
             <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (36)</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
@@ -526,9 +526,9 @@
         <div id="tab-portfolio" class="tab-section">
             <div class="filter-bar">
                 <div class="filter-pills">
-                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (41)</button>
+                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (42)</button>
                     <button class="pill-btn" onclick="filterPositions('th', this)">🇹🇭 หุ้นไทย (19)</button>
-                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (22)</button>
+                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (23)</button>
                     <button class="pill-btn" onclick="filterPositions('bot1', this)">Bot 1 (US 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot2', this)">Bot 2 (TH 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot3', this)">Bot 3 (US Pullback)</button>
@@ -1505,6 +1505,29 @@
             </td>
         </tr>
         
+        <tr class="bot-row bot7 mkt-us">
+            <td>
+                <div class="ticker-badge" onclick="openTradingViewModal('AXON')">
+                    <span>🇺🇸</span>
+                    <b>AXON</b> <span class="badge badge-purple" style="font-size:10px;padding:1px 6px;">SHORT</span>
+                </div>
+            </td>
+            <td><span class="bot-pill">Bot 7: Thep Trader</span></td>
+            <td><code>2026-12-07</code></td>
+            <td>380.47 $</td>
+            <td><b>380.47 $</b></td>
+            <td><b class="text-green">+0.00%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td class="text-red">456.06 $</td>
+            <td class="text-gold">362.91 $</td>
+            <td class="text-green">267.09 $</td>
+            <td>2</td>
+            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td>
+                <button class="btn-action" onclick="openTradingViewModal('AXON')">📈 กราฟ</button>
+            </td>
+        </tr>
+        
                         </tbody>
                     </table>
                 </div>
@@ -1553,7 +1576,7 @@
                 <div style="font-size: 11px; color: var(--text-muted);">Sniper CumRSI(2) Dip + THEP 4/9/4 Runner (80%+ WR)</div>
             </td>
             <td><span class="badge badge-blue">US</span></td>
-            <td><b>0 ไม้</b></td>
+            <td><b>1 ไม้</b></td>
             <td>0 ไม้</td>
             <td><b>0.0%</b></td>
             <td><b class="text-green">+0.00R</b></td>
@@ -2203,7 +2226,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-08 12:24:34</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-08 12:27:05</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
