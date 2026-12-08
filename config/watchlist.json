@@ -28,10 +28,10 @@
       "entry_date": "2026-11-03",
       "buy_price": 1019.26,
       "auto_paper_trade": true,
-      "current_price": 1105.04,
-      "unrealized_pnl": 85.78,
-      "current_r": 1.77,
-      "total_pnl": 85.78
+      "current_price": 1096.73,
+      "unrealized_pnl": 77.47,
+      "current_r": 1.6,
+      "total_pnl": 77.47
     },
     "VKTX": {
       "ticker": "VKTX",
@@ -51,10 +51,10 @@
       "entry_date": "2026-11-25",
       "buy_price": 31.38,
       "auto_paper_trade": true,
-      "current_price": 34.42,
-      "unrealized_pnl": 57.76,
-      "current_r": 1.21,
-      "total_pnl": 57.76
+      "current_price": 32.03,
+      "unrealized_pnl": 12.35,
+      "current_r": 0.26,
+      "total_pnl": 12.35
     },
     "O": {
       "ticker": "O",
@@ -74,10 +74,10 @@
       "entry_date": "2026-11-27",
       "buy_price": 60.51,
       "auto_paper_trade": true,
-      "current_price": 60.25,
-      "unrealized_pnl": -3.38,
-      "current_r": -0.07,
-      "total_pnl": -3.38
+      "current_price": 59.83,
+      "unrealized_pnl": -8.84,
+      "current_r": -0.18,
+      "total_pnl": -8.84
     },
     "NVO": {
       "ticker": "NVO",
@@ -97,33 +97,10 @@
       "entry_date": "2026-12-01",
       "buy_price": 41.17,
       "auto_paper_trade": true,
-      "current_price": 41.23,
-      "unrealized_pnl": 0.9,
-      "current_r": 0.02,
-      "total_pnl": 0.9
-    },
-    "ZETA": {
-      "ticker": "ZETA",
-      "entry_price": 37.05,
-      "current_sl": 34.09,
-      "stop_loss": 34.09,
-      "risk_per_share": 2.96,
-      "shares": 16,
-      "current_shares": 16,
-      "initial_shares": 16,
-      "target_3r": 45.93,
-      "target_5r": 51.85,
-      "position_capital": 592.8,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "buy_date": "2026-12-02",
-      "entry_date": "2026-12-02",
-      "buy_price": 37.05,
-      "auto_paper_trade": true,
-      "current_price": 35.54,
-      "unrealized_pnl": -24.16,
-      "current_r": -0.51,
-      "total_pnl": -24.16
+      "current_price": 40.91,
+      "unrealized_pnl": -3.9,
+      "current_r": -0.08,
+      "total_pnl": -3.9
     },
     "UPS": {
       "ticker": "UPS",
@@ -143,10 +120,10 @@
       "entry_date": "2026-12-02",
       "buy_price": 117.76,
       "auto_paper_trade": true,
-      "current_price": 119.1,
-      "unrealized_pnl": 6.7,
-      "current_r": 0.14,
-      "total_pnl": 6.7
+      "current_price": 116.07,
+      "unrealized_pnl": -8.45,
+      "current_r": -0.18,
+      "total_pnl": -8.45
     },
     "PRCT": {
       "ticker": "PRCT",
@@ -166,33 +143,10 @@
       "entry_date": "2026-12-04",
       "buy_price": 27.64,
       "auto_paper_trade": true,
-      "current_price": 27.64,
-      "unrealized_pnl": -0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0
-    },
-    "CRWD": {
-      "ticker": "CRWD",
-      "entry_price": 267.31,
-      "current_sl": 245.93,
-      "stop_loss": 245.93,
-      "risk_per_share": 21.38,
-      "shares": 2,
-      "current_shares": 2,
-      "initial_shares": 2,
-      "target_3r": 331.45,
-      "target_5r": 374.21,
-      "position_capital": 534.62,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "buy_date": "2026-12-04",
-      "entry_date": "2026-12-04",
-      "buy_price": 267.31,
-      "auto_paper_trade": true,
-      "current_price": 267.31,
-      "unrealized_pnl": -0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0
+      "current_price": 26.81,
+      "unrealized_pnl": -18.26,
+      "current_r": -0.38,
+      "total_pnl": -18.26
     },
     "RKLB": {
       "ticker": "RKLB",
@@ -212,10 +166,48 @@
       "entry_date": "2026-12-04",
       "buy_price": 55.93,
       "auto_paper_trade": true,
-      "current_price": 55.93,
-      "unrealized_pnl": 0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0
+      "current_price": 54.49,
+      "unrealized_pnl": -15.84,
+      "current_r": -0.32,
+      "total_pnl": -15.84
+    },
+    "IONQ": {
+      "ticker": "IONQ",
+      "entry_price": 31.21,
+      "current_sl": 28.71,
+      "stop_loss": 28.71,
+      "risk_per_share": 2.5,
+      "shares": 20,
+      "current_shares": 20,
+      "initial_shares": 20,
+      "target_3r": 38.71,
+      "target_5r": 43.71,
+      "position_capital": 624.2,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "buy_date": "2026-12-07",
+      "entry_date": "2026-12-07",
+      "buy_price": 31.21,
+      "auto_paper_trade": true
+    },
+    "TMO": {
+      "ticker": "TMO",
+      "entry_price": 709.34,
+      "current_sl": 660.84,
+      "stop_loss": 660.84,
+      "risk_per_share": 48.5,
+      "shares": 1,
+      "current_shares": 1,
+      "initial_shares": 1,
+      "target_3r": 854.84,
+      "target_5r": 951.84,
+      "position_capital": 709.34,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "buy_date": "2026-12-07",
+      "entry_date": "2026-12-07",
+      "buy_price": 709.34,
+      "auto_paper_trade": true
     }
   },
   "trade_history": [
@@ -326,6 +318,42 @@
       "exit_date": "2026-11-24",
       "days_held": 19,
       "exit_reason": "6 Red Buttons SELL_NOW Exit"
+    },
+    {
+      "ticker": "ZETA",
+      "entry_price": 37.05,
+      "exit_price": 33.54,
+      "buy_price": 37.05,
+      "sell_price": 33.54,
+      "shares": 16,
+      "realized_pnl": -56.16,
+      "r_multiple": -1.19,
+      "pnl_r": -1.19,
+      "pnl_pct": -9.47,
+      "buy_date": "2026-12-02",
+      "sell_date": "2026-12-07",
+      "entry_date": "2026-12-02",
+      "exit_date": "2026-12-07",
+      "days_held": 5,
+      "exit_reason": "Stop Loss Hit (-1R)"
+    },
+    {
+      "ticker": "CRWD",
+      "entry_price": 267.31,
+      "exit_price": 245.47,
+      "buy_price": 267.31,
+      "sell_price": 245.47,
+      "shares": 2,
+      "realized_pnl": -43.68,
+      "r_multiple": -1.02,
+      "pnl_r": -1.02,
+      "pnl_pct": -8.17,
+      "buy_date": "2026-12-04",
+      "sell_date": "2026-12-07",
+      "entry_date": "2026-12-04",
+      "exit_date": "2026-12-07",
+      "days_held": 3,
+      "exit_reason": "Stop Loss Hit (-1R)"
     }
   ],
   "tickers": [
@@ -392,7 +420,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-07",
+  "last_daily_scan_date": "2026-12-08",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
