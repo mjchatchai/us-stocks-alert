@@ -487,8 +487,8 @@
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">💼 หุ้นที่ถืออยู่ในพอร์ตทั้งหมด</div>
-                <div class="kpi-value text-green">46 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
-                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>23</b> | 🇺🇸 หุ้น US: <b>23</b></div>
+                <div class="kpi-value text-green">48 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
+                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>23</b> | 🇺🇸 หุ้น US: <b>25</b></div>
             </div>
 
             <div class="kpi-card">
@@ -516,7 +516,7 @@
 
         <!-- Navigation Tabs -->
         <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (46)</button>
+            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (48)</button>
             <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 7 บอท</button>
             <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (36)</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
@@ -526,9 +526,9 @@
         <div id="tab-portfolio" class="tab-section">
             <div class="filter-bar">
                 <div class="filter-pills">
-                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (46)</button>
+                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (48)</button>
                     <button class="pill-btn" onclick="filterPositions('th', this)">🇹🇭 หุ้นไทย (23)</button>
-                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (23)</button>
+                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (25)</button>
                     <button class="pill-btn" onclick="filterPositions('bot1', this)">Bot 1 (US 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot2', this)">Bot 2 (TH 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot3', this)">Bot 3 (US Pullback)</button>
@@ -766,6 +766,52 @@
             <td><span class="badge badge-blue">รันเทรนด์</span></td>
             <td>
                 <button class="btn-action" onclick="openTradingViewModal('TMO')">📈 กราฟ</button>
+            </td>
+        </tr>
+        
+        <tr class="bot-row bot1 mkt-us">
+            <td>
+                <div class="ticker-badge" onclick="openTradingViewModal('META')">
+                    <span>🇺🇸</span>
+                    <b>META</b>
+                </div>
+            </td>
+            <td><span class="bot-pill">Bot 1: US 6-Button</span></td>
+            <td><code>2026-12-08</code></td>
+            <td>660.62 $</td>
+            <td><b>660.62 $</b></td>
+            <td><b class="text-green">+0.00%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td class="text-red">607.77 $</td>
+            <td class="text-gold">819.17 $</td>
+            <td class="text-green">924.87 $</td>
+            <td>1</td>
+            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td>
+                <button class="btn-action" onclick="openTradingViewModal('META')">📈 กราฟ</button>
+            </td>
+        </tr>
+        
+        <tr class="bot-row bot1 mkt-us">
+            <td>
+                <div class="ticker-badge" onclick="openTradingViewModal('RBRK')">
+                    <span>🇺🇸</span>
+                    <b>RBRK</b>
+                </div>
+            </td>
+            <td><span class="bot-pill">Bot 1: US 6-Button</span></td>
+            <td><code>2026-12-08</code></td>
+            <td>119.79 $</td>
+            <td><b>119.79 $</b></td>
+            <td><b class="text-green">+0.00%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td class="text-red">110.21 $</td>
+            <td class="text-gold">148.53 $</td>
+            <td class="text-green">167.69 $</td>
+            <td>5</td>
+            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td>
+                <button class="btn-action" onclick="openTradingViewModal('RBRK')">📈 กราฟ</button>
             </td>
         </tr>
         
@@ -1732,7 +1778,7 @@
                 <div style="font-size: 11px; color: var(--text-muted);">6-Button Multi-Layer Momentum</div>
             </td>
             <td><span class="badge badge-blue">US</span></td>
-            <td><b>9 ไม้</b></td>
+            <td><b>11 ไม้</b></td>
             <td>8 ไม้</td>
             <td><b>0.0%</b></td>
             <td><b class="text-red">-8.39R</b></td>
@@ -2318,7 +2364,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-09 01:17:30</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-09 13:36:45</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
