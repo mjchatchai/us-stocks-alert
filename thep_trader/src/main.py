@@ -185,6 +185,7 @@ def run_single_scan(
     actionable_signals.sort(key=lambda s: s.priority_score, reverse=True)
 
     entered_count = 0
+    new_entries: List[Dict] = []
     for sig in actionable_signals:
         if len(active_positions) >= max_open:
             break
@@ -231,9 +232,8 @@ def run_single_scan(
         }
         last_acted_bars[sig.ticker] = sig.bar_time
         entered_count += 1
+        new_entries.append({"sig": sig, "plan": plan})
         print(f"[NEW {plan.side}] {sig.ticker} @ ${plan.entry_price:.2f} | SL ${plan.stop_loss:.2f} | Sh {plan.shares}")
-        if notify_telegram:
-            notifier.send_message(notifier.format_entry_alert(sig, plan, tf, spy_regime=spy_regime))
 
     config["account_equity"] = round(equity, 2)
     config["active_positions"] = active_positions
@@ -244,10 +244,8 @@ def run_single_scan(
     if notify_telegram:
         summary_txt, summary_markup = notifier.format_scan_summary_report(
             config=config,
-            scan_items=scan_items,
-            entered_count=entered_count,
-            spy_regime=spy_regime,
-            scanned_at_str=format_ny_timestamp(cur_ny),
+            new_entries=new_entries,
+            date_str=cur_ny.strftime("%Y-%m-%d"),
         )
         notifier.send_message(summary_txt, reply_markup=summary_markup)
 
