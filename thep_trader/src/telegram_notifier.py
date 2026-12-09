@@ -1,5 +1,6 @@
 """
-Telegram Notifier for Bot 7: Thep Trader V2 (Sniper Elite + THEP MACD 4/9/4 Runner).
+Concise Telegram Notifier for Bot 7: Thep Trader.
+Shows only clear, actionable trade info: Ticker, Buy/Sell Entry, Shares, TP, and SL.
 """
 
 import html
@@ -53,162 +54,143 @@ class ThepTelegramNotifier:
             return None
 
     @staticmethod
-    def format_entry_alert(sig, plan, timeframe: str, spy_regime: str = "BULL") -> str:
+    def _format_signal_block(ticker: str, plan) -> str:
+        tk = html.escape(str(ticker))
         is_long = plan.side == "LONG"
-        arrow_icon = "🔵" if is_long else "⚪"
-        thep_label = "SNIPER BUY (LONG)" if is_long else "SNIPER SELL (SHORT)"
-        tk = html.escape(str(sig.ticker))
-        mode = html.escape(str(sig.filter_mode))
-        tf = html.escape(str(timeframe).upper())
-        notional = plan.shares * plan.entry_price
+        icon = "🟢" if is_long else "🔴"
+        action_lbl = "ซื้อ (LONG)" if is_long else "ขายชอร์ต (SHORT)"
+        entry_lbl = "จุดซื้อ" if is_long else "จุดเปิดขาย"
+        sl_pct = abs(plan.entry_price - plan.stop_loss) / plan.entry_price * 100.0 if plan.entry_price > 0 else 0.0
 
-        lines = [
-            f"{arrow_icon} <b>THEP TRADER V2 • {thep_label}</b>",
-            f"🇺🇸 <b>{tk}</b>  |  TF: <code>{tf}</code>  |  <code>{html.escape(sig.bar_time)}</code>",
-            "━━━━━━━━━━━━━━━━━━",
-            f"• <b>Entry:</b> <code>${plan.entry_price:.2f}</code> ({plan.shares} sh • <code>${notional:,.2f}</code>)",
-            f"• <b>Stage 1 (70% Lock):</b> ดีดแตะ <code>SMA(5) ~${plan.snap_target_est:.2f}</code> หรือ <code>RSI(2)≥70</code>",
-            f"• <b>Stage 2 (30% Runner):</b> รันกำไรไร้ความเสี่ยงจนเกิด <code>THEP 4/9/4</code> ตัดกลับ",
-            f"• <b>Catastrophe SL:</b> <code>${plan.stop_loss:.2f}</code>",
-            "━━━━━━━━━━━━━━━━━━",
-            f"🎯 <b>CumRSI(2):</b> <code>{sig.cum_rsi2:.1f}</code> (RSI2: <code>{sig.rsi_2:.1f}</code>) | <b>3M RS:</b> <code>{sig.roc_63:+.1f}%</code>",
-            f"📈 <b>EMA200:</b> <code>${sig.ema_200:.2f}</code> | <b>SPY Regime:</b> <code>{html.escape(spy_regime)}</code> | <b>Mode:</b> <code>{mode}</code>",
-        ]
-        return "\n".join(lines)
+        return "\n".join([
+            f"{icon} <b>{action_lbl} ${tk}</b> ({plan.shares} หุ้น)",
+            f"├ {entry_lbl}: <code>${plan.entry_price:.2f}</code>",
+            f"├ TP1 (แบ่งปิด 70%): <code>${plan.snap_target_est:.2f}</code> | TP2: <code>${plan.runner_target_est:.2f}</code>",
+            f"└ SL (ตัดขาดทุน): <code>${plan.stop_loss:.2f}</code> (-{sl_pct:.1f}%)",
+        ])
+
+    @classmethod
+    def format_entry_alert(cls, sig, plan, timeframe: str = "1d", spy_regime: str = "BULL") -> str:
+        return "\n".join([
+            f"⚡ <b>สัญญาณใหม่ • THEP TRADER (Bot 7)</b>",
+            "━━━━━━━━━━━━━━━━",
+            cls._format_signal_block(sig.ticker, plan),
+        ])
 
     @staticmethod
     def format_exit_action(act: Dict, pos: Dict) -> str:
         atype = act.get("type", "")
         tk = html.escape(str(act.get("ticker", "-")))
-        side = html.escape(str(act.get("side", "LONG")))
+        is_long = str(act.get("side", "LONG")).upper() == "LONG"
         price = float(act.get("price", 0.0))
         sh = int(act.get("shares", 0))
-        reason = html.escape(str(act.get("reason", "-")))
-        btime = html.escape(str(act.get("bar_time", "-")))
+        exit_lbl = "จุดขาย" if is_long else "จุดซื้อคืน"
 
         if atype == "PARTIAL_TP1":
-            icon = "💰"
-            title = "STAGE 1 SNAPBACK LOCK (70%)"
-        elif atype in {"EXIT_TP1_FULL", "EXIT_TP2"}:
-            icon = "🎯"
-            title = "THEP RUNNER / TARGET CLOSED"
-        elif atype == "EXIT_TIME":
-            icon = "⏱️"
-            title = "TIME STOP RECYCLE"
-        else:
-            icon = "🛑"
-            title = "STOP LOSS — CLOSED"
+            rem_sh = int(act.get("remaining_shares", pos.get("current_shares", 0)))
+            entry_p = float(pos.get("entry_price", price))
+            return "\n".join([
+                f"💰 <b>ถึงเป้า TP1 (แบ่งทำกำไร 70%) • ${tk}</b>",
+                f"├ {exit_lbl}: <code>${price:.2f}</code> ({sh} หุ้น)",
+                f"└ คงเหลือ: <b>{rem_sh} หุ้น</b> (เลื่อน SL บังทุน <code>${entry_p:.2f}</code>)",
+            ])
 
-        lines = [
-            f"{icon} <b>THEP TRADER V2 • {title}</b>",
-            f"🇺🇸 <b>{tk}</b> (<code>{side}</code>) • <code>{btime}</code>",
-            f"• <b>Price:</b> <code>${price:.2f}</code> | <b>Shares:</b> <code>{sh}</code>",
-            f"• <b>Detail:</b> {reason}",
-        ]
-        if str(pos.get("status", "")).startswith("CLOSED"):
-            tot_pnl = float(pos.get("total_realized_pnl", 0.0))
-            init_sh = int(pos.get("initial_shares", pos.get("shares", 1)))
-            init_entry = float(pos.get("entry_price", 1.0))
-            pct = (tot_pnl / (init_sh * init_entry) * 100.0) if (init_sh * init_entry) > 0 else 0.0
-            lines.append(f"• <b>Net Realized:</b> <code>${tot_pnl:+.2f}</code> (<code>{pct:+.2f}%</code>)")
-        return "\n".join(lines)
+        if atype in {"EXIT_TP1_FULL", "EXIT_TP2"}:
+            icon, title = "🎯", "ปิดทำกำไรครบ (TP)"
+        elif atype == "EXIT_TIME":
+            icon, title = "⏱️", "ครบกำหนดเวลาถือ — ปิดสถานะ"
+        else:
+            icon, title = "🛑", "ตัดขาดทุน (SL) — ปิดสถานะ"
+
+        tot_pnl = float(pos.get("total_realized_pnl", 0.0))
+        init_sh = int(pos.get("initial_shares", pos.get("shares", 1)))
+        init_entry = float(pos.get("entry_price", 1.0))
+        pct = (tot_pnl / (init_sh * init_entry) * 100.0) if (init_sh * init_entry) > 0 else 0.0
+        pnl_lbl = "กำไรสุทธิ" if tot_pnl >= 0 else "ขาดทุนสุทธิ"
+
+        return "\n".join([
+            f"{icon} <b>{title} • ${tk}</b>",
+            f"├ {exit_lbl}: <code>${price:.2f}</code> ({sh} หุ้น)",
+            f"└ {pnl_lbl}: <code>${tot_pnl:+.2f}</code> (<code>{pct:+.2f}%</code>)",
+        ])
 
     @staticmethod
     def format_status_summary(config: Dict) -> str:
         active = config.get("active_positions", {})
         history: List[Dict] = config.get("trade_history", [])
         equity = float(config.get("account_equity", 5000.0))
-        start_eq = float(config.get("starting_equity", 5000.0))
-        net_usd = equity - start_eq
         wins = sum(1 for t in history if float(t.get("realized_pnl", 0.0)) > 0)
         wr = (wins / len(history) * 100.0) if history else 0.0
-        net_r = sum(float(t.get("pnl_r", 0.0)) for t in history)
 
         lines = [
-            "⚡ <b>BOT 7: THEP TRADER V2 (SNIPER ELITE)</b>",
-            f"• <b>Timeframe:</b> <code>{html.escape(str(config.get('timeframe', '1d')).upper())}</code> | <b>Mode:</b> <code>{html.escape(str(config.get('filter_mode', 'SNIPER_ELITE')))}</code>",
-            f"• <b>Equity:</b> <code>${equity:,.2f}</code> (<code>${net_usd:+,.2f}</code>)",
-            f"• <b>Active Positions:</b> <code>{len(active)}/{config.get('max_open_positions', 5)}</code>",
-            f"• <b>Closed Trades:</b> <code>{len(history)}</code> | <b>Win Rate:</b> <code>{wr:.1f}%</code> | <b>Net R:</b> <code>{net_r:+.2f}R</code>",
+            "📊 <b>สรุปพอร์ต THEP TRADER (Bot 7)</b>",
+            "━━━━━━━━━━━━━━━━",
+            f"• ทุนปัจจุบัน: <code>${equity:,.2f}</code>",
+            f"• ถืออยู่: <code>{len(active)}/{config.get('max_open_positions', 5)} ตัว</code>",
+            f"• ปิดแล้ว: <code>{len(history)} ไม้</code> (Win Rate <code>{wr:.1f}%</code>)",
         ]
         if active:
-            lines.append("━━━━━━━━━━━━━━━━━━")
+            lines.append("")
             for tk, p in active.items():
-                s_badge = "🔵 LONG" if p.get("side") == "LONG" else "⚪ SHORT"
+                is_long = str(p.get("side", "LONG")).upper() == "LONG"
+                s_lbl = "ซื้อ" if is_long else "ชอร์ต"
                 lines.append(
-                    f"• <b>{html.escape(tk)}</b> ({s_badge}) Entry <code>${float(p.get('entry_price', 0)):.2f}</code> | SL <code>${float(p.get('current_sl', 0)):.2f}</code> | Sh <code>{p.get('current_shares')}</code>"
+                    f"• <b>${html.escape(tk)}</b> ({s_lbl} {p.get('current_shares')} หุ้น)\n"
+                    f"  ทุน <code>${float(p.get('entry_price', 0)):.2f}</code> | "
+                    f"TP1 <code>${float(p.get('target_tp1', 0)):.2f}</code> | "
+                    f"SL <code>${float(p.get('current_sl', 0)):.2f}</code>"
                 )
         return "\n".join(lines)
 
-    @staticmethod
+    @classmethod
     def format_scan_summary_report(
+        cls,
         config: Dict,
-        scan_items: List[Dict],
-        entered_count: int,
-        spy_regime: str,
-        scanned_at_str: str,
+        new_entries: List[Dict],
+        date_str: str,
     ) -> tuple[str, Dict]:
-        tf = html.escape(str(config.get("timeframe", "1d")).upper())
-        mode = html.escape(str(config.get("filter_mode", "SNIPER_ELITE")))
-        equity = float(config.get("account_equity", 5000.0))
         active = config.get("active_positions", {})
         max_open = int(config.get("max_open_positions", 5))
 
-        if spy_regime == "BULL":
-            reg_str = "🟢 BULL (เน้นดักช้อน LONG หุ้นนำตลาด)"
-        elif spy_regime == "BEAR":
-            reg_str = "🔴 BEAR (ชะลอฝั่งซื้อ • เฝ้าระวังดัก SHORT)"
-        else:
-            reg_str = "🟡 NEUTRAL (ตลาดพักฐานรอเลือกทาง)"
-
         lines = [
-            f"⚡ <b>THEP TRADER V2 SCAN (Bot 7)</b>",
-            f"🕒 <code>{html.escape(scanned_at_str)}</code> • TF <code>{tf}</code> • <code>{mode}</code>",
-            "━━━━━━━━━━━━━━━━━━",
-            f"• <b>ภาวะตลาด (SPY):</b> {reg_str}",
-            f"• <b>สแกนครบ:</b> <code>{len(scan_items)} หุ้นผู้นำ</code> | <b>ถืออยู่:</b> <code>{len(active)}/{max_open} ตัว</code>",
-            f"• <b>พอร์ตจำลอง:</b> <code>${equity:,.2f}</code>",
-            "━━━━━━━━━━━━━━━━━━",
+            f"⚡ <b>ผลสแกน THEP TRADER (Bot 7)</b> • <code>{html.escape(date_str)}</code>",
+            "━━━━━━━━━━━━━━━━",
         ]
 
-        if entered_count > 0:
-            lines.append(f"✅ <b>เปิดสถานะใหม่อัตโนมัติรอบนี้: {entered_count} ตัว</b>")
+        buttons = []
+        if new_entries:
+            for item in new_entries:
+                sig = item["sig"]
+                plan = item["plan"]
+                lines.append(cls._format_signal_block(sig.ticker, plan))
+                lines.append("")
+                buttons.append([
+                    {"text": f"📈 ดูกราฟ ${sig.ticker}", "url": f"https://www.tradingview.com/chart/?symbol={sig.ticker}"}
+                ])
         else:
-            lines.append("⚪ <b>ไม่มีสัญญาณเข้าใหม่ในรอบนี้</b>")
-            # Show Top 3 closest candidates so user sees live market watchlist
-            if spy_regime == "BEAR":
-                watch = [
-                    x for x in scan_items
-                    if float(x.get("close", 0)) < float(x.get("ema_200", 0))
-                ]
-                watch.sort(key=lambda x: float(x.get("cum_rsi2", 50.0)), reverse=True)
-                target_note = "เป้า SHORT ≥ 90"
-            else:
-                watch = [
-                    x for x in scan_items
-                    if float(x.get("close", 0)) > float(x.get("ema_200", 0))
-                    and float(x.get("roc_63", 0)) >= 8.0
-                ]
-                watch.sort(key=lambda x: float(x.get("cum_rsi2", 50.0)))
-                target_note = "เป้าช้อน ≤ 10"
+            lines.append("⚪ <b>วันนี้ไม่มีสัญญาณซื้อ/ขายใหม่</b>")
 
-            if watch[:3]:
-                lines.append(f"\n👀 <b>3 อันดับเข้าใกล้โซนสไนเปอร์ ({target_note}):</b>")
-                for w in watch[:3]:
-                    tk = html.escape(str(w.get("ticker", "-")))
-                    cl = float(w.get("close", 0.0))
-                    crsi = float(w.get("cum_rsi2", 50.0))
-                    rs3 = float(w.get("roc_63", 0.0))
-                    lines.append(
-                        f"• <b>${tk}</b> <code>${cl:.2f}</code> | CumRSI(2): <code>{crsi:.1f}</code> | 3M: <code>{rs3:+.1f}%</code>"
-                    )
+        if active:
+            lines.append(f"\n💼 <b>หุ้นที่ถืออยู่ในพอร์ต ({len(active)}/{max_open} ตัว):</b>")
+            for tk, p in active.items():
+                is_long = str(p.get("side", "LONG")).upper() == "LONG"
+                entry_lbl = "จุดซื้อ" if is_long else "จุดขายชอร์ต"
+                ep = float(p.get("entry_price", 0.0))
+                tp1 = float(p.get("target_tp1", 0.0))
+                tp2 = float(p.get("target_tp2", 0.0))
+                sl = float(p.get("current_sl", 0.0))
+                sh = p.get("current_shares", p.get("shares", 0))
+                lines.append(
+                    f"• <b>${html.escape(tk)}</b> ({sh} หุ้น)\n"
+                    f"  ├ {entry_lbl}: <code>${ep:.2f}</code>\n"
+                    f"  ├ TP1: <code>${tp1:.2f}</code> | TP2: <code>${tp2:.2f}</code>\n"
+                    f"  └ SL: <code>${sl:.2f}</code>"
+                )
+        else:
+            lines.append(f"💼 <b>พอร์ตปัจจุบัน:</b> ว่าง (0/{max_open} ตัว)")
 
-        markup = {
-            "inline_keyboard": [
-                [
-                    {"text": "📊 แดชบอร์ด Bot 7", "url": "https://mjchatchai.github.io/us-stocks-alert/bot7.html"},
-                    {"text": "🏠 รวม 7 บอท", "url": "https://mjchatchai.github.io/us-stocks-alert/"},
-                ]
-            ]
-        }
-        return "\n".join(lines), markup
+        buttons.append([
+            {"text": "📊 แดชบอร์ด Bot 7", "url": "https://mjchatchai.github.io/us-stocks-alert/bot7.html"},
+            {"text": "🏠 รวม 7 บอท", "url": "https://mjchatchai.github.io/us-stocks-alert/"},
+        ])
+        return "\n".join(lines).strip(), {"inline_keyboard": buttons}
