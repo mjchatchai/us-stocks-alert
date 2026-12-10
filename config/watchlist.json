@@ -28,10 +28,10 @@
       "entry_date": "2026-11-03",
       "buy_price": 1019.26,
       "auto_paper_trade": true,
-      "current_price": 1085.86,
-      "unrealized_pnl": 66.6,
-      "current_r": 1.37,
-      "total_pnl": 66.6
+      "current_price": 1072.62,
+      "unrealized_pnl": 53.36,
+      "current_r": 1.1,
+      "total_pnl": 53.36
     },
     "VKTX": {
       "ticker": "VKTX",
@@ -51,10 +51,10 @@
       "entry_date": "2026-11-25",
       "buy_price": 31.38,
       "auto_paper_trade": true,
-      "current_price": 30.91,
-      "unrealized_pnl": -8.93,
-      "current_r": -0.19,
-      "total_pnl": -8.93
+      "current_price": 35.04,
+      "unrealized_pnl": 69.54,
+      "current_r": 1.46,
+      "total_pnl": 69.54
     },
     "O": {
       "ticker": "O",
@@ -74,10 +74,10 @@
       "entry_date": "2026-11-27",
       "buy_price": 60.51,
       "auto_paper_trade": true,
-      "current_price": 59.26,
-      "unrealized_pnl": -16.25,
-      "current_r": -0.33,
-      "total_pnl": -16.25
+      "current_price": 58.77,
+      "unrealized_pnl": -22.62,
+      "current_r": -0.46,
+      "total_pnl": -22.62
     },
     "NVO": {
       "ticker": "NVO",
@@ -97,10 +97,10 @@
       "entry_date": "2026-12-01",
       "buy_price": 41.17,
       "auto_paper_trade": true,
-      "current_price": 40.74,
-      "unrealized_pnl": -6.45,
-      "current_r": -0.13,
-      "total_pnl": -6.45
+      "current_price": 41.24,
+      "unrealized_pnl": 1.05,
+      "current_r": 0.02,
+      "total_pnl": 1.05
     },
     "UPS": {
       "ticker": "UPS",
@@ -120,33 +120,10 @@
       "entry_date": "2026-12-02",
       "buy_price": 117.76,
       "auto_paper_trade": true,
-      "current_price": 114.55,
-      "unrealized_pnl": -16.05,
-      "current_r": -0.34,
-      "total_pnl": -16.05
-    },
-    "PRCT": {
-      "ticker": "PRCT",
-      "entry_price": 27.64,
-      "current_sl": 25.43,
-      "stop_loss": 25.43,
-      "risk_per_share": 2.21,
-      "shares": 22,
-      "current_shares": 22,
-      "initial_shares": 22,
-      "target_3r": 34.27,
-      "target_5r": 38.69,
-      "position_capital": 608.08,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "buy_date": "2026-12-04",
-      "entry_date": "2026-12-04",
-      "buy_price": 27.64,
-      "auto_paper_trade": true,
-      "current_price": 26.82,
-      "unrealized_pnl": -18.04,
-      "current_r": -0.37,
-      "total_pnl": -18.04
+      "current_price": 109.43,
+      "unrealized_pnl": -41.65,
+      "current_r": -0.88,
+      "total_pnl": -41.65
     },
     "RKLB": {
       "ticker": "RKLB",
@@ -166,10 +143,10 @@
       "entry_date": "2026-12-04",
       "buy_price": 55.93,
       "auto_paper_trade": true,
-      "current_price": 57.14,
-      "unrealized_pnl": 13.31,
-      "current_r": 0.27,
-      "total_pnl": 13.31
+      "current_price": 57.64,
+      "unrealized_pnl": 18.81,
+      "current_r": 0.38,
+      "total_pnl": 18.81
     },
     "IONQ": {
       "ticker": "IONQ",
@@ -189,10 +166,10 @@
       "entry_date": "2026-12-07",
       "buy_price": 31.21,
       "auto_paper_trade": true,
-      "current_price": 31.05,
-      "unrealized_pnl": -3.2,
-      "current_r": -0.06,
-      "total_pnl": -3.2
+      "current_price": 31.26,
+      "unrealized_pnl": 1.0,
+      "current_r": 0.02,
+      "total_pnl": 1.0
     },
     "TMO": {
       "ticker": "TMO",
@@ -212,10 +189,10 @@
       "entry_date": "2026-12-07",
       "buy_price": 709.34,
       "auto_paper_trade": true,
-      "current_price": 714.15,
-      "unrealized_pnl": 4.81,
-      "current_r": 0.1,
-      "total_pnl": 4.81
+      "current_price": 679.34,
+      "unrealized_pnl": -30.0,
+      "current_r": -0.62,
+      "total_pnl": -30.0
     },
     "META": {
       "ticker": "META",
@@ -234,26 +211,11 @@
       "buy_date": "2026-12-08",
       "entry_date": "2026-12-08",
       "buy_price": 660.62,
-      "auto_paper_trade": true
-    },
-    "RBRK": {
-      "ticker": "RBRK",
-      "entry_price": 119.79,
-      "current_sl": 110.21,
-      "stop_loss": 110.21,
-      "risk_per_share": 9.58,
-      "shares": 5,
-      "current_shares": 5,
-      "initial_shares": 5,
-      "target_3r": 148.53,
-      "target_5r": 167.69,
-      "position_capital": 598.95,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "buy_date": "2026-12-08",
-      "entry_date": "2026-12-08",
-      "buy_price": 119.79,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 655.06,
+      "unrealized_pnl": -5.56,
+      "current_r": -0.11,
+      "total_pnl": -5.56
     }
   },
   "trade_history": [
@@ -400,6 +362,42 @@
       "exit_date": "2026-12-07",
       "days_held": 3,
       "exit_reason": "Stop Loss Hit (-1R)"
+    },
+    {
+      "ticker": "PRCT",
+      "entry_price": 27.64,
+      "exit_price": 25.43,
+      "buy_price": 27.64,
+      "sell_price": 25.43,
+      "shares": 22,
+      "realized_pnl": -48.62,
+      "r_multiple": -1.0,
+      "pnl_r": -1.0,
+      "pnl_pct": -8.0,
+      "buy_date": "2026-12-04",
+      "sell_date": "2026-12-10",
+      "entry_date": "2026-12-04",
+      "exit_date": "2026-12-10",
+      "days_held": 6,
+      "exit_reason": "Stop Loss Hit (-1R)"
+    },
+    {
+      "ticker": "RBRK",
+      "entry_price": 119.79,
+      "exit_price": 107.08,
+      "buy_price": 119.79,
+      "sell_price": 107.08,
+      "shares": 5,
+      "realized_pnl": -63.53,
+      "r_multiple": -1.33,
+      "pnl_r": -1.33,
+      "pnl_pct": -10.61,
+      "buy_date": "2026-12-08",
+      "sell_date": "2026-12-10",
+      "entry_date": "2026-12-08",
+      "exit_date": "2026-12-10",
+      "days_held": 2,
+      "exit_reason": "Stop Loss Hit (-1R)"
     }
   ],
   "tickers": [
@@ -466,7 +464,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-09",
+  "last_daily_scan_date": "2026-12-10",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
