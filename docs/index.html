@@ -487,8 +487,8 @@
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">💼 หุ้นที่ถืออยู่ในพอร์ตทั้งหมด</div>
-                <div class="kpi-value text-green">41 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
-                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>22</b> | 🇺🇸 หุ้น US: <b>19</b></div>
+                <div class="kpi-value text-green">42 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
+                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>22</b> | 🇺🇸 หุ้น US: <b>20</b></div>
             </div>
 
             <div class="kpi-card">
@@ -501,14 +501,14 @@
 
             <div class="kpi-card">
                 <div class="kpi-title">🏆 WIN RATE (ไม้ที่ปิดออเดอร์แล้ว)</div>
-                <div class="kpi-value">4.3%</div>
-                <div class="kpi-sub">ปิดแล้ว: <b>46</b> ไม้ (ชนะ 2 / แพ้ 44)</div>
+                <div class="kpi-value">4.2%</div>
+                <div class="kpi-sub">ปิดแล้ว: <b>48</b> ไม้ (ชนะ 2 / แพ้ 46)</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-title">🛡️ REALIZED NET PROFIT</div>
                 <div class="kpi-value text-red">
-                    -40.42R
+                    -41.42R
                 </div>
                 <div class="kpi-sub">ผลกำไรสุทธิสะสมจากออเดอร์ที่ปิดจริง (R-Multiples)</div>
             </div>
@@ -516,9 +516,9 @@
 
         <!-- Navigation Tabs -->
         <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (41)</button>
+            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (42)</button>
             <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 7 บอท</button>
-            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (46)</button>
+            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (48)</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
         </div>
 
@@ -526,9 +526,9 @@
         <div id="tab-portfolio" class="tab-section">
             <div class="filter-bar">
                 <div class="filter-pills">
-                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (41)</button>
+                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (42)</button>
                     <button class="pill-btn" onclick="filterPositions('th', this)">🇹🇭 หุ้นไทย (22)</button>
-                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (19)</button>
+                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (20)</button>
                     <button class="pill-btn" onclick="filterPositions('bot1', this)">Bot 1 (US 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot2', this)">Bot 2 (TH 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot3', this)">Bot 3 (US Pullback)</button>
@@ -966,11 +966,11 @@
             <td><b>29.48 $</b></td>
             <td><b class="text-green">+0.00%</b></td>
             <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">25.28 $</td>
+            <td class="text-red">29.48 $</td>
             <td class="text-gold">42.08 $</td>
             <td class="text-green">50.48 $</td>
             <td>11</td>
-            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td><span class="badge badge-red">⚠️ ใกล้จุด SL</span></td>
             <td>
                 <button class="btn-action" onclick="openTradingViewModal('VKTX')">📈 กราฟ</button>
             </td>
@@ -1070,52 +1070,6 @@
         
         <tr class="bot-row bot3 mkt-us">
             <td>
-                <div class="ticker-badge" onclick="openTradingViewModal('CRWD')">
-                    <span>🇺🇸</span>
-                    <b>CRWD</b>
-                </div>
-            </td>
-            <td><span class="bot-pill">Bot 3: US Pullback</span></td>
-            <td><code>2026-12-01</code></td>
-            <td>233.07 $</td>
-            <td><b>233.07 $</b></td>
-            <td><b class="text-green">+0.00%</b></td>
-            <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">233.07 $</td>
-            <td class="text-gold">279.21 $</td>
-            <td class="text-green">309.97 $</td>
-            <td>3</td>
-            <td><span class="badge badge-red">⚠️ ใกล้จุด SL</span></td>
-            <td>
-                <button class="btn-action" onclick="openTradingViewModal('CRWD')">📈 กราฟ</button>
-            </td>
-        </tr>
-        
-        <tr class="bot-row bot3 mkt-us">
-            <td>
-                <div class="ticker-badge" onclick="openTradingViewModal('RBRK')">
-                    <span>🇺🇸</span>
-                    <b>RBRK</b>
-                </div>
-            </td>
-            <td><span class="bot-pill">Bot 3: US Pullback</span></td>
-            <td><code>2026-12-05</code></td>
-            <td>122.65 $</td>
-            <td><b>122.65 $</b></td>
-            <td><b class="text-green">+0.00%</b></td>
-            <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">104.21 $</td>
-            <td class="text-gold">177.97 $</td>
-            <td class="text-green">214.85 $</td>
-            <td>2</td>
-            <td><span class="badge badge-blue">รันเทรนด์</span></td>
-            <td>
-                <button class="btn-action" onclick="openTradingViewModal('RBRK')">📈 กราฟ</button>
-            </td>
-        </tr>
-        
-        <tr class="bot-row bot3 mkt-us">
-            <td>
                 <div class="ticker-badge" onclick="openTradingViewModal('AMZN')">
                     <span>🇺🇸</span>
                     <b>AMZN</b>
@@ -1134,6 +1088,75 @@
             <td><span class="badge badge-blue">รันเทรนด์</span></td>
             <td>
                 <button class="btn-action" onclick="openTradingViewModal('AMZN')">📈 กราฟ</button>
+            </td>
+        </tr>
+        
+        <tr class="bot-row bot3 mkt-us">
+            <td>
+                <div class="ticker-badge" onclick="openTradingViewModal('PRCT')">
+                    <span>🇺🇸</span>
+                    <b>PRCT</b>
+                </div>
+            </td>
+            <td><span class="bot-pill">Bot 3: US Pullback</span></td>
+            <td><code>2026-12-11</code></td>
+            <td>27.39 $</td>
+            <td><b>27.39 $</b></td>
+            <td><b class="text-green">+0.00%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td class="text-red">24.31 $</td>
+            <td class="text-gold">36.63 $</td>
+            <td class="text-green">42.79 $</td>
+            <td>16</td>
+            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td>
+                <button class="btn-action" onclick="openTradingViewModal('PRCT')">📈 กราฟ</button>
+            </td>
+        </tr>
+        
+        <tr class="bot-row bot3 mkt-us">
+            <td>
+                <div class="ticker-badge" onclick="openTradingViewModal('DASH')">
+                    <span>🇺🇸</span>
+                    <b>DASH</b>
+                </div>
+            </td>
+            <td><span class="bot-pill">Bot 3: US Pullback</span></td>
+            <td><code>2026-12-11</code></td>
+            <td>173.52 $</td>
+            <td><b>173.52 $</b></td>
+            <td><b class="text-green">+0.00%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td class="text-red">161.76 $</td>
+            <td class="text-gold">208.80 $</td>
+            <td class="text-green">232.32 $</td>
+            <td>4</td>
+            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td>
+                <button class="btn-action" onclick="openTradingViewModal('DASH')">📈 กราฟ</button>
+            </td>
+        </tr>
+        
+        <tr class="bot-row bot3 mkt-us">
+            <td>
+                <div class="ticker-badge" onclick="openTradingViewModal('AVGO')">
+                    <span>🇺🇸</span>
+                    <b>AVGO</b>
+                </div>
+            </td>
+            <td><span class="bot-pill">Bot 3: US Pullback</span></td>
+            <td><code>2026-12-11</code></td>
+            <td>346.38 $</td>
+            <td><b>346.38 $</b></td>
+            <td><b class="text-green">+0.00%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td class="text-red">317.20 $</td>
+            <td class="text-gold">433.92 $</td>
+            <td class="text-green">492.28 $</td>
+            <td>1</td>
+            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td>
+                <button class="btn-action" onclick="openTradingViewModal('AVGO')">📈 กราฟ</button>
             </td>
         </tr>
         
@@ -1601,10 +1624,10 @@
                 <div style="font-size: 11px; color: var(--text-muted);">Trend Confluence Support & Retest</div>
             </td>
             <td><span class="badge badge-blue">US</span></td>
-            <td><b>10 ไม้</b></td>
-            <td>12 ไม้</td>
-            <td><b>8.3%</b></td>
-            <td><b class="text-red">-8.14R</b></td>
+            <td><b>11 ไม้</b></td>
+            <td>14 ไม้</td>
+            <td><b>7.1%</b></td>
+            <td><b class="text-red">-9.14R</b></td>
             <td>
                 <a href="bot3.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
             </td>
@@ -2017,6 +2040,30 @@
             </tr>
             
             <tr>
+                <td><b>🇺🇸 CRWD</b></td>
+                <td><span class="bot-pill">Bot 3: US Pullback</span></td>
+                <td><code>2026-12-01</code></td>
+                <td><code>2026-12-11</code></td>
+                <td>233.07 $</td>
+                <td>233.07 $</td>
+                <td><b class="text-green">+0.00%</b></td>
+                <td><b class="text-green">+0.00R</b></td>
+                <td><span class="badge badge-blue">Breakeven Stop Loss Hit</span></td>
+            </tr>
+            
+            <tr>
+                <td><b>🇺🇸 RBRK</b></td>
+                <td><span class="bot-pill">Bot 3: US Pullback</span></td>
+                <td><code>2026-12-05</code></td>
+                <td><code>2026-12-11</code></td>
+                <td>122.65 $</td>
+                <td>104.21 $</td>
+                <td><b class="text-red">-15.03%</b></td>
+                <td><b class="text-red">-1.00R</b></td>
+                <td><span class="badge badge-blue">Stop Loss Hit</span></td>
+            </tr>
+            
+            <tr>
                 <td><b>🇹🇭 KBANK</b></td>
                 <td><span class="bot-pill">Bot 4: TH Pullback</span></td>
                 <td><code>2026-11-05</code></td>
@@ -2323,7 +2370,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-11 17:10:14</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-11 17:11:30</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
