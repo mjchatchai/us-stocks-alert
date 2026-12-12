@@ -28,10 +28,10 @@
       "entry_date": "2026-11-03",
       "buy_price": 1019.26,
       "auto_paper_trade": true,
-      "current_price": 1061.15,
-      "unrealized_pnl": 41.89,
-      "current_r": 0.86,
-      "total_pnl": 41.89
+      "current_price": 1048.88,
+      "unrealized_pnl": 29.62,
+      "current_r": 0.61,
+      "total_pnl": 29.62
     },
     "VKTX": {
       "ticker": "VKTX",
@@ -51,10 +51,10 @@
       "entry_date": "2026-11-25",
       "buy_price": 31.38,
       "auto_paper_trade": true,
-      "current_price": 40.01,
-      "unrealized_pnl": 86.25,
-      "current_r": 3.23,
-      "total_pnl": 154.02,
+      "current_price": 38.15,
+      "unrealized_pnl": 67.7,
+      "current_r": 2.84,
+      "total_pnl": 135.47,
       "total_realized_pnl": 67.77
     },
     "O": {
@@ -75,10 +75,10 @@
       "entry_date": "2026-11-27",
       "buy_price": 60.51,
       "auto_paper_trade": true,
-      "current_price": 59.42,
-      "unrealized_pnl": -14.23,
-      "current_r": -0.29,
-      "total_pnl": -14.23
+      "current_price": 58.79,
+      "unrealized_pnl": -22.36,
+      "current_r": -0.46,
+      "total_pnl": -22.36
     },
     "NVO": {
       "ticker": "NVO",
@@ -98,10 +98,10 @@
       "entry_date": "2026-12-01",
       "buy_price": 41.17,
       "auto_paper_trade": true,
-      "current_price": 41.27,
-      "unrealized_pnl": 1.5,
-      "current_r": 0.03,
-      "total_pnl": 1.5
+      "current_price": 40.67,
+      "unrealized_pnl": -7.5,
+      "current_r": -0.15,
+      "total_pnl": -7.5
     },
     "UPS": {
       "ticker": "UPS",
@@ -121,10 +121,10 @@
       "entry_date": "2026-12-02",
       "buy_price": 117.76,
       "auto_paper_trade": true,
-      "current_price": 111.35,
-      "unrealized_pnl": -32.05,
-      "current_r": -0.68,
-      "total_pnl": -32.05
+      "current_price": 109.63,
+      "unrealized_pnl": -40.65,
+      "current_r": -0.86,
+      "total_pnl": -40.65
     },
     "RKLB": {
       "ticker": "RKLB",
@@ -144,10 +144,10 @@
       "entry_date": "2026-12-04",
       "buy_price": 55.93,
       "auto_paper_trade": true,
-      "current_price": 56.19,
-      "unrealized_pnl": 2.81,
-      "current_r": 0.06,
-      "total_pnl": 2.81
+      "current_price": 55.84,
+      "unrealized_pnl": -0.99,
+      "current_r": -0.02,
+      "total_pnl": -0.99
     },
     "TMO": {
       "ticker": "TMO",
@@ -167,10 +167,10 @@
       "entry_date": "2026-12-07",
       "buy_price": 709.34,
       "auto_paper_trade": true,
-      "current_price": 671.99,
-      "unrealized_pnl": -37.35,
-      "current_r": -0.77,
-      "total_pnl": -37.35
+      "current_price": 671.34,
+      "unrealized_pnl": -38.0,
+      "current_r": -0.78,
+      "total_pnl": -38.0
     },
     "META": {
       "ticker": "META",
@@ -190,10 +190,10 @@
       "entry_date": "2026-12-08",
       "buy_price": 660.62,
       "auto_paper_trade": true,
-      "current_price": 682.92,
-      "unrealized_pnl": 22.3,
-      "current_r": 0.42,
-      "total_pnl": 22.3
+      "current_price": 687.34,
+      "unrealized_pnl": 26.72,
+      "current_r": 0.51,
+      "total_pnl": 26.72
     }
   },
   "trade_history": [
