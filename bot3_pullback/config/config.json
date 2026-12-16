@@ -76,12 +76,12 @@
       "target_5r": 494.81,
       "entry_date": "2026-11-05",
       "auto_paper_trade": true,
-      "unrealized_pnl": -21.1,
-      "unrealized_pct": -6.04,
-      "current_r": -0.73,
-      "total_pnl": -21.1,
-      "current_price": 328.41,
-      "dist_ema9_pct": -3.7
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     },
     "VKTX": {
       "ticker": "VKTX",
@@ -96,12 +96,12 @@
       "target_5r": 50.48,
       "entry_date": "2026-11-25",
       "auto_paper_trade": true,
-      "unrealized_pnl": 117.81,
-      "unrealized_pct": 36.33,
-      "current_r": 2.55,
-      "total_pnl": 117.81,
-      "current_price": 40.19,
-      "dist_ema9_pct": 9.4,
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN,
       "be_ratchet_hit": true,
       "be_ratcheted": true
     },
@@ -118,12 +118,12 @@
       "target_5r": 286.82,
       "entry_date": "2026-11-28",
       "auto_paper_trade": true,
-      "unrealized_pnl": 12.58,
-      "unrealized_pct": 3.65,
-      "current_r": 0.27,
-      "total_pnl": 12.58,
-      "current_price": 178.46,
-      "dist_ema9_pct": -0.1
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     },
     "ZETA": {
       "ticker": "ZETA",
@@ -138,12 +138,12 @@
       "target_5r": 59.38,
       "entry_date": "2026-12-01",
       "auto_paper_trade": true,
-      "unrealized_pnl": -36.63,
-      "unrealized_pct": -9.04,
-      "current_r": -0.74,
-      "total_pnl": -36.63,
-      "current_price": 33.5,
-      "dist_ema9_pct": -1.9
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     },
     "META": {
       "ticker": "META",
@@ -158,12 +158,12 @@
       "target_5r": 845.81,
       "entry_date": "2026-12-01",
       "auto_paper_trade": true,
-      "unrealized_pnl": 8.6,
-      "unrealized_pct": 1.32,
-      "current_r": 0.22,
-      "total_pnl": 8.6,
-      "current_price": 659.96,
-      "dist_ema9_pct": 1.0
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     },
     "AMZN": {
       "ticker": "AMZN",
@@ -178,12 +178,12 @@
       "target_5r": 304.88,
       "entry_date": "2026-12-09",
       "auto_paper_trade": true,
-      "unrealized_pnl": -41.25,
-      "unrealized_pct": -3.18,
-      "current_r": -0.91,
-      "total_pnl": -41.25,
-      "current_price": 251.18,
-      "dist_ema9_pct": -1.1
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     },
     "PRCT": {
       "ticker": "PRCT",
@@ -198,12 +198,12 @@
       "target_5r": 42.79,
       "entry_date": "2026-12-11",
       "auto_paper_trade": true,
-      "unrealized_pnl": 33.92,
-      "unrealized_pct": 7.74,
-      "current_r": 0.69,
-      "total_pnl": 33.92,
-      "current_price": 29.51,
-      "dist_ema9_pct": 7.2
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     },
     "DASH": {
       "ticker": "DASH",
@@ -218,12 +218,12 @@
       "target_5r": 232.32,
       "entry_date": "2026-12-11",
       "auto_paper_trade": true,
-      "unrealized_pnl": -22.48,
-      "unrealized_pct": -3.24,
-      "current_r": -0.48,
-      "total_pnl": -22.48,
-      "current_price": 167.9,
-      "dist_ema9_pct": -1.8
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     },
     "AVGO": {
       "ticker": "AVGO",
@@ -238,12 +238,12 @@
       "target_5r": 492.28,
       "entry_date": "2026-12-11",
       "auto_paper_trade": true,
-      "unrealized_pnl": 7.05,
-      "unrealized_pct": 2.04,
-      "current_r": 0.24,
-      "total_pnl": 7.05,
-      "current_price": 353.43,
-      "dist_ema9_pct": 5.3
+      "unrealized_pnl": NaN,
+      "unrealized_pct": NaN,
+      "current_r": NaN,
+      "total_pnl": NaN,
+      "current_price": NaN,
+      "dist_ema9_pct": NaN
     }
   },
   "trade_history": [
@@ -456,7 +456,7 @@
       "exit_reason": "Stop Loss Hit"
     }
   ],
-  "last_scan_date": "2026-12-15",
+  "last_scan_date": "2026-12-16",
   "last_telegram_update_id": 876479913,
   "be_ratchet_r_multiple": 1.5
 }
