@@ -80,12 +80,12 @@
       "target_5r": 66.0,
       "entry_date": "2026-11-03",
       "auto_paper_trade": true,
-      "current_price": 63.75,
-      "unrealized_pnl": 10250.0,
-      "unrealized_pct": 19.16,
-      "dist_ema9_pct": 1.6,
-      "current_r": 3.55,
-      "total_pnl": 17750.0,
+      "current_price": 64.25,
+      "unrealized_pnl": 10750.0,
+      "unrealized_pct": 20.09,
+      "dist_ema9_pct": 2.2,
+      "current_r": 3.65,
+      "total_pnl": 18250.0,
       "be_ratchet_hit": true,
       "be_ratcheted": true,
       "tp1_hit": true,
@@ -126,12 +126,12 @@
       "target_5r": 18.6,
       "entry_date": "2026-11-04",
       "auto_paper_trade": true,
-      "current_price": 18.0,
-      "unrealized_pnl": 5220.0,
-      "unrealized_pct": 5.26,
-      "dist_ema9_pct": 1.0,
-      "current_r": 3.0,
-      "total_pnl": 10440.0,
+      "current_price": 17.95,
+      "unrealized_pnl": 4930.0,
+      "unrealized_pct": 4.97,
+      "dist_ema9_pct": 0.7,
+      "current_r": 2.92,
+      "total_pnl": 10150.0,
       "be_ratchet_hit": true,
       "be_ratcheted": true,
       "tp1_hit": true,
@@ -150,12 +150,12 @@
       "target_5r": 59.0,
       "entry_date": "2026-11-05",
       "auto_paper_trade": true,
-      "current_price": 44.6,
-      "unrealized_pnl": -1170.0,
-      "unrealized_pct": -1.44,
-      "dist_ema9_pct": -2.0,
-      "current_r": -0.24,
-      "total_pnl": -1170.0
+      "current_price": 44.7,
+      "unrealized_pnl": -990.0,
+      "unrealized_pct": -1.22,
+      "dist_ema9_pct": -1.9,
+      "current_r": -0.2,
+      "total_pnl": -990.0
     },
     "BA": {
       "ticker": "BA",
@@ -170,12 +170,12 @@
       "target_5r": 23.5,
       "entry_date": "2026-11-05",
       "auto_paper_trade": true,
-      "current_price": 18.95,
-      "unrealized_pnl": -275.0,
-      "unrealized_pct": -0.26,
-      "dist_ema9_pct": 1.1,
-      "current_r": -0.06,
-      "total_pnl": -275.0
+      "current_price": 19.15,
+      "unrealized_pnl": 825.0,
+      "unrealized_pct": 0.79,
+      "dist_ema9_pct": 1.9,
+      "current_r": 0.17,
+      "total_pnl": 825.0
     },
     "BDMS": {
       "ticker": "BDMS",
@@ -254,12 +254,12 @@
       "target_5r": 50.5,
       "entry_date": "2026-12-03",
       "auto_paper_trade": true,
-      "current_price": 42.8,
-      "unrealized_pnl": -2100.0,
-      "unrealized_pct": -1.38,
-      "dist_ema9_pct": -0.5,
-      "current_r": -0.43,
-      "total_pnl": -2100.0
+      "current_price": 42.6,
+      "unrealized_pnl": -2800.01,
+      "unrealized_pct": -1.84,
+      "dist_ema9_pct": -0.8,
+      "current_r": -0.57,
+      "total_pnl": -2800.01
     },
     "CPALL": {
       "ticker": "CPALL",
@@ -274,12 +274,12 @@
       "target_5r": 60.0,
       "entry_date": "2026-12-08",
       "auto_paper_trade": true,
-      "current_price": 50.75,
-      "unrealized_pnl": -1400.0,
-      "unrealized_pct": -0.98,
-      "dist_ema9_pct": -0.1,
-      "current_r": -0.29,
-      "total_pnl": -1400.0
+      "current_price": 51.0,
+      "unrealized_pnl": -700.0,
+      "unrealized_pct": -0.49,
+      "dist_ema9_pct": 0.3,
+      "current_r": -0.14,
+      "total_pnl": -700.0
     },
     "TFG": {
       "ticker": "TFG",
@@ -294,12 +294,12 @@
       "target_5r": 11.8,
       "entry_date": "2026-12-11",
       "auto_paper_trade": true,
-      "current_price": 9.68,
-      "unrealized_pnl": -2048.0,
-      "unrealized_pct": -1.63,
-      "dist_ema9_pct": 0.5,
-      "current_r": -0.41,
-      "total_pnl": -2048.0
+      "current_price": 9.58,
+      "unrealized_pnl": -3328.0,
+      "unrealized_pct": -2.64,
+      "dist_ema9_pct": -0.4,
+      "current_r": -0.67,
+      "total_pnl": -3328.0
     }
   },
   "trade_history": [
@@ -512,6 +512,6 @@
       "exit_reason": "Stop Loss Hit (-1R)"
     }
   ],
-  "last_scan_date": "2026-12-15",
+  "last_scan_date": "2026-12-16",
   "be_ratchet_r_multiple": 1.5
 }
