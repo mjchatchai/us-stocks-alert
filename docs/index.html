@@ -487,8 +487,8 @@
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">💼 หุ้นที่ถืออยู่ในพอร์ตทั้งหมด</div>
-                <div class="kpi-value text-green">36 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
-                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>19</b> | 🇺🇸 หุ้น US: <b>17</b></div>
+                <div class="kpi-value text-green">34 <span style="font-size: 14px; color: var(--text-muted);">ตัว</span></div>
+                <div class="kpi-sub">🇹🇭 หุ้นไทย: <b>19</b> | 🇺🇸 หุ้น US: <b>15</b></div>
             </div>
 
             <div class="kpi-card">
@@ -501,14 +501,14 @@
 
             <div class="kpi-card">
                 <div class="kpi-title">🏆 WIN RATE (ไม้ที่ปิดออเดอร์แล้ว)</div>
-                <div class="kpi-value">3.6%</div>
-                <div class="kpi-sub">ปิดแล้ว: <b>55</b> ไม้ (ชนะ 2 / แพ้ 53)</div>
+                <div class="kpi-value">3.5%</div>
+                <div class="kpi-sub">ปิดแล้ว: <b>57</b> ไม้ (ชนะ 2 / แพ้ 55)</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-title">🛡️ REALIZED NET PROFIT</div>
                 <div class="kpi-value text-red">
-                    -47.15R
+                    -48.62R
                 </div>
                 <div class="kpi-sub">ผลกำไรสุทธิสะสมจากออเดอร์ที่ปิดจริง (R-Multiples)</div>
             </div>
@@ -516,9 +516,9 @@
 
         <!-- Navigation Tabs -->
         <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (36)</button>
+            <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (34)</button>
             <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 7 บอท</button>
-            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (55)</button>
+            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (57)</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
         </div>
 
@@ -526,9 +526,9 @@
         <div id="tab-portfolio" class="tab-section">
             <div class="filter-bar">
                 <div class="filter-pills">
-                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (36)</button>
+                    <button class="pill-btn active" onclick="filterPositions('all', this)">ทั้งหมด (34)</button>
                     <button class="pill-btn" onclick="filterPositions('th', this)">🇹🇭 หุ้นไทย (19)</button>
-                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (17)</button>
+                    <button class="pill-btn" onclick="filterPositions('us', this)">🇺🇸 สหรัฐฯ (15)</button>
                     <button class="pill-btn" onclick="filterPositions('bot1', this)">Bot 1 (US 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot2', this)">Bot 2 (TH 6-Btn)</button>
                     <button class="pill-btn" onclick="filterPositions('bot3', this)">Bot 3 (US Pullback)</button>
@@ -628,52 +628,6 @@
             <td><span class="badge badge-blue">รันเทรนด์</span></td>
             <td>
                 <button class="btn-action" onclick="openTradingViewModal('O')">📈 กราฟ</button>
-            </td>
-        </tr>
-        
-        <tr class="bot-row bot1 mkt-us">
-            <td>
-                <div class="ticker-badge" onclick="openTradingViewModal('NVO')">
-                    <span>🇺🇸</span>
-                    <b>NVO</b>
-                </div>
-            </td>
-            <td><span class="bot-pill">Bot 1: US 6-Button</span></td>
-            <td><code>2026-12-01</code></td>
-            <td>41.17 $</td>
-            <td><b>41.17 $</b></td>
-            <td><b class="text-green">+0.00%</b></td>
-            <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">37.88 $</td>
-            <td class="text-gold">51.04 $</td>
-            <td class="text-green">57.62 $</td>
-            <td>15</td>
-            <td><span class="badge badge-blue">รันเทรนด์</span></td>
-            <td>
-                <button class="btn-action" onclick="openTradingViewModal('NVO')">📈 กราฟ</button>
-            </td>
-        </tr>
-        
-        <tr class="bot-row bot1 mkt-us">
-            <td>
-                <div class="ticker-badge" onclick="openTradingViewModal('RKLB')">
-                    <span>🇺🇸</span>
-                    <b>RKLB</b>
-                </div>
-            </td>
-            <td><span class="bot-pill">Bot 1: US 6-Button</span></td>
-            <td><code>2026-12-04</code></td>
-            <td>55.93 $</td>
-            <td><b>55.93 $</b></td>
-            <td><b class="text-green">+0.00%</b></td>
-            <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">51.46 $</td>
-            <td class="text-gold">69.34 $</td>
-            <td class="text-green">78.28 $</td>
-            <td>11</td>
-            <td><span class="badge badge-blue">รันเทรนด์</span></td>
-            <td>
-                <button class="btn-action" onclick="openTradingViewModal('RKLB')">📈 กราฟ</button>
             </td>
         </tr>
         
@@ -1498,22 +1452,6 @@
         <tr>
             <td><b>#6</b></td>
             <td>
-                <b>🇺🇸 Bot 1: US 6-Button</b>
-                <div style="font-size: 11px; color: var(--text-muted);">6-Button Multi-Layer Momentum</div>
-            </td>
-            <td><span class="badge badge-blue">US</span></td>
-            <td><b>7 ไม้</b></td>
-            <td>13 ไม้</td>
-            <td><b>0.0%</b></td>
-            <td><b class="text-red">-13.47R</b></td>
-            <td>
-                <a href="bot1.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
-            </td>
-        </tr>
-        
-        <tr>
-            <td><b>#7</b></td>
-            <td>
                 <b>🇹🇭 Bot 4: TH Pullback</b>
                 <div style="font-size: 11px; color: var(--text-muted);">SET Confluence Support & Retest</div>
             </td>
@@ -1524,6 +1462,22 @@
             <td><b class="text-red">-14.84R</b></td>
             <td>
                 <a href="bot4.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><b>#7</b></td>
+            <td>
+                <b>🇺🇸 Bot 1: US 6-Button</b>
+                <div style="font-size: 11px; color: var(--text-muted);">6-Button Multi-Layer Momentum</div>
+            </td>
+            <td><span class="badge badge-blue">US</span></td>
+            <td><b>5 ไม้</b></td>
+            <td>15 ไม้</td>
+            <td><b>0.0%</b></td>
+            <td><b class="text-red">-14.94R</b></td>
+            <td>
+                <a href="bot1.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
             </td>
         </tr>
         
@@ -1706,6 +1660,30 @@
                 <td>107.36 $</td>
                 <td><b class="text-red">-8.83%</b></td>
                 <td><b class="text-red">-1.10R</b></td>
+                <td><span class="badge badge-blue">Stop Loss Hit (-1R)</span></td>
+            </tr>
+            
+            <tr>
+                <td><b>🇺🇸 NVO</b></td>
+                <td><span class="bot-pill">Bot 1: US 6-Button</span></td>
+                <td><code>2026-12-01</code></td>
+                <td><code>2026-12-16</code></td>
+                <td>41.17 $</td>
+                <td>39.61 $</td>
+                <td><b class="text-red">-3.79%</b></td>
+                <td><b class="text-red">-0.47R</b></td>
+                <td><span class="badge badge-blue">6 Red Buttons SELL_NOW Exit</span></td>
+            </tr>
+            
+            <tr>
+                <td><b>🇺🇸 RKLB</b></td>
+                <td><span class="bot-pill">Bot 1: US 6-Button</span></td>
+                <td><code>2026-12-04</code></td>
+                <td><code>2026-12-16</code></td>
+                <td>55.93 $</td>
+                <td>51.46 $</td>
+                <td><b class="text-red">-7.99%</b></td>
+                <td><b class="text-red">-1.00R</b></td>
                 <td><span class="badge badge-blue">Stop Loss Hit (-1R)</span></td>
             </tr>
             
@@ -2316,7 +2294,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-16 20:02:48</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-17 07:45:20</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
