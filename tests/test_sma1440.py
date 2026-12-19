@@ -43,6 +43,9 @@ def test_compute_indicators_columns_and_mtf_no_lookahead():
     cfg = _make_config()
     df = _make_synthetic_ohlcv(1550, freq="h", start_date="2024-01-01")
     mtf_df = _make_synthetic_ohlcv(1600, freq="D", seed=7, start_date="2020-01-01")
+    # Simulate yfinance + pandas 3.x mixed datetime resolutions (us vs s)
+    df.index = df.index.as_unit("us").tz_localize("UTC")
+    mtf_df.index = mtf_df.index.as_unit("s")
 
     out = compute_indicators(df, cfg, mtf_df=mtf_df)
     for col in [
