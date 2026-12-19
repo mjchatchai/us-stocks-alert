@@ -1,0 +1,87 @@
+{
+  "bot_name": "SMA1440",
+  "strategy_name": "SMA 1440-720-55-20 + Fib 1.618 + LQ + D&S (200)",
+  "market": "US",
+  "timeframe": "1h",
+  "period": "730d",
+  "mtf_enabled": true,
+  "mtf_timeframe": "1d",
+  "mtf_period": "10y",
+  "account_equity": 10000.0,
+  "risk_per_trade_pct": 0.5,
+  "max_allocation_per_trade_pct": 20.0,
+  "max_open_positions": 8,
+  "allow_short": true,
+  "sma_settings": {
+    "sma20_len": 20,
+    "sma55_len": 55,
+    "sma200_len": 200,
+    "sma720_len": 720,
+    "sma1440_len": 1440,
+    "show_sma200": true
+  },
+  "fib_settings": {
+    "fib_len": 50,
+    "ext_multiplier": 1.618
+  },
+  "signal_settings": {
+    "swing_sl_len": 10,
+    "near_sma200_pct": 0.005,
+    "near_major_sma_pct": 0.015,
+    "min_risk_pct": 0.001,
+    "max_stop_distance_pct": 0.15,
+    "max_holding_bars": 200
+  },
+  "lq_settings": {
+    "pivot_len": 5,
+    "tolerance_pct": 0.15
+  },
+  "ds_settings": {
+    "lookback": 200,
+    "atr_period": 14,
+    "impulse_k": 1.8,
+    "max_zones_to_draw": 12
+  },
+  "charts": {
+    "enabled": true,
+    "max_charts_per_run": 10,
+    "lookback_bars": 220
+  },
+  "universe": [
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "TSLA",
+    "AMD",
+    "AVGO",
+    "NFLX",
+    "PLTR",
+    "ORCL",
+    "CRM",
+    "QCOM",
+    "MU",
+    "SPY",
+    "QQQ",
+    "JPM",
+    "GS",
+    "V",
+    "MA",
+    "COST",
+    "WMT",
+    "HD",
+    "CAT",
+    "LLY",
+    "UNH",
+    "XOM",
+    "CRWD",
+    "PANW"
+  ],
+  "active_positions": {},
+  "trade_history": [],
+  "last_signals": [],
+  "last_alerts": [],
+  "last_scan_date": ""
+}
