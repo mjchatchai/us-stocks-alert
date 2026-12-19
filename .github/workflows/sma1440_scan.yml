@@ -1,0 +1,45 @@
+name: SMA1440 US Stocks Scanner
+
+on:
+  schedule:
+    # รันทุกชั่วโมงช่วงตลาดหุ้นสหรัฐฯ เปิด (จันทร์-ศุกร์ 14:05-21:05 UTC / 21:05-04:05 เวลาไทย)
+    - cron: "5 14-21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan_and_notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run SMA1440 Scanner
+        env:
+          SMA1440_TELEGRAM_TOKEN: ${{ secrets.SMA1440_TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          SMA1440_TELEGRAM_CHAT_ID: ${{ secrets.SMA1440_TELEGRAM_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+        run: python -m SMA1440.src.main
+
+      - name: Commit Dashboard & Config State
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add SMA1440/config/
+          git add SMA1440/docs/
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-update SMA1440 dashboard & state [skip ci]"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && break || sleep $((RANDOM % 5 + 2))
+            done
+          fi
