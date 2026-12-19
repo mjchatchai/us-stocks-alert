@@ -106,7 +106,36 @@
     "MALEE",
     "KAMART"
   ],
-  "active_positions": {},
+  "active_positions": {
+    "ITC": {
+      "ticker": "ITC",
+      "entry_price": 17.7,
+      "current_sl": 17.3,
+      "stop_loss": 17.3,
+      "risk_per_share": 0.4,
+      "shares": 11200,
+      "current_shares": 11200,
+      "initial_shares": 11200,
+      "target_3r": 18.3,
+      "target_5r": 18.9,
+      "entry_date": "2026-12-18",
+      "auto_paper_trade": true
+    },
+    "TU": {
+      "ticker": "TU",
+      "entry_price": 14.0,
+      "current_sl": 13.5,
+      "stop_loss": 13.5,
+      "risk_per_share": 0.5,
+      "shares": 10000,
+      "current_shares": 10000,
+      "initial_shares": 10000,
+      "target_3r": 14.8,
+      "target_5r": 15.5,
+      "entry_date": "2026-12-18",
+      "auto_paper_trade": true
+    }
+  },
   "trade_history": [],
   "last_scan_date": "2026-12-19"
 }
