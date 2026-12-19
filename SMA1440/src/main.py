@@ -116,6 +116,24 @@ def _snapshot_to_dict(snap: SignalSnapshot) -> Dict:
     }
 
 
+ETF_NAMES = {
+    "SPY": "S&P 500",
+    "QQQ": "Nasdaq-100",
+    "IWM": "Russell 2000",
+    "DIA": "Dow 30",
+    "SMH": "Semiconductor",
+    "XLK": "Tech SPDR",
+    "XLF": "Financials",
+    "XLV": "Health Care",
+}
+
+
+def _ticker_label(ticker: str) -> str:
+    name = ETF_NAMES.get(ticker.upper())
+    t_esc = sanitize_html(ticker)
+    return f"{t_esc} ({sanitize_html(name)})" if name else t_esc
+
+
 def format_telegram_report(
     scan_ts: str,
     timeframe: str,
@@ -136,7 +154,7 @@ def format_telegram_report(
         for s in entry_signals[:10]:
             icon = "🟢" if s["entry_direction"] == "LONG" else "🔴"
             lines.append(
-                f"\n{icon} <b>{sanitize_html(s['ticker'])} {sanitize_html(s['entry_direction'])}</b> <code>${s['entry_price']:.2f}</code>\n"
+                f"\n{icon} <b>{_ticker_label(s['ticker'])} {sanitize_html(s['entry_direction'])}</b> <code>${s['entry_price']:.2f}</code>\n"
                 f"SL <code>${s['stop_loss']:.2f}</code> | TP <code>${s['take_profit']:.2f}</code> | RR <code>{s['risk_reward']:.2f}</code>"
             )
 
@@ -146,11 +164,11 @@ def format_telegram_report(
             rec = ev["record"]
             icon = "✅" if rec["realized_pnl"] >= 0 else "🛑"
             lines.append(
-                f"{icon} ปิด <b>{sanitize_html(rec['ticker'])}</b> <code>{rec['pnl_r']:+.2f}R</code> (<code>${rec['realized_pnl']:+.2f}</code>)"
+                f"{icon} ปิด <b>{_ticker_label(rec['ticker'])}</b> <code>{rec['pnl_r']:+.2f}R</code> (<code>${rec['realized_pnl']:+.2f}</code>)"
             )
 
     if alerts:
-        tickers = ", ".join(sanitize_html(a["ticker"]) for a in alerts[:10])
+        tickers = ", ".join(_ticker_label(a["ticker"]) for a in alerts[:10])
         lines.append(f"\n📡 เฝ้าระวัง: {tickers}")
 
     return "\n".join(lines)
@@ -299,7 +317,7 @@ def run_pipeline(dry_run: bool = False) -> Dict:
             for s in entry_signals[:3]:
                 if s.get("chart_path"):
                     cap = (
-                        f"<b>{sanitize_html(s['ticker'])} {sanitize_html(s['entry_direction'])}</b> "
+                        f"<b>{_ticker_label(s['ticker'])} {sanitize_html(s['entry_direction'])}</b> "
                         f"<code>${s['entry_price']:.2f}</code> | SL <code>${s['stop_loss']:.2f}</code> | TP <code>${s['take_profit']:.2f}</code>"
                     )
                     notifier.send_photo(s["chart_path"], caption=cap)
