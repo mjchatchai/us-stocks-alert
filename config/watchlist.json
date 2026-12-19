@@ -28,10 +28,10 @@
       "entry_date": "2026-11-03",
       "buy_price": 1019.26,
       "auto_paper_trade": true,
-      "current_price": 1019.7,
-      "unrealized_pnl": 0.44,
-      "current_r": 0.01,
-      "total_pnl": 0.44
+      "current_price": 1041.02,
+      "unrealized_pnl": 21.76,
+      "current_r": 0.45,
+      "total_pnl": 21.76
     },
     "VKTX": {
       "ticker": "VKTX",
@@ -51,10 +51,10 @@
       "entry_date": "2026-11-25",
       "buy_price": 31.38,
       "auto_paper_trade": true,
-      "current_price": 39.84,
-      "unrealized_pnl": 84.6,
-      "current_r": 3.2,
-      "total_pnl": 152.37,
+      "current_price": 38.78,
+      "unrealized_pnl": 74.0,
+      "current_r": 2.97,
+      "total_pnl": 141.77,
       "total_realized_pnl": 67.77
     },
     "META": {
@@ -75,10 +75,10 @@
       "entry_date": "2026-12-08",
       "buy_price": 660.62,
       "auto_paper_trade": true,
-      "current_price": 703.8,
-      "unrealized_pnl": 43.18,
-      "current_r": 0.82,
-      "total_pnl": 43.18
+      "current_price": 712.46,
+      "unrealized_pnl": 51.84,
+      "current_r": 0.98,
+      "total_pnl": 51.84
     },
     "AVGO": {
       "ticker": "AVGO",
@@ -98,10 +98,10 @@
       "entry_date": "2026-12-15",
       "buy_price": 355.24,
       "auto_paper_trade": true,
-      "current_price": 389.05,
-      "unrealized_pnl": 33.81,
-      "current_r": 1.19,
-      "total_pnl": 33.81
+      "current_price": 391.05,
+      "unrealized_pnl": 35.81,
+      "current_r": 1.26,
+      "total_pnl": 35.81
     }
   },
   "trade_history": [
@@ -458,7 +458,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-18",
+  "last_daily_scan_date": "2026-12-19",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
