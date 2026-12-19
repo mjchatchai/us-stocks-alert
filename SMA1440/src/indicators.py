@@ -163,6 +163,9 @@ def _align_mtf_smas(
     else:
         right_ts = right_idx
 
+    left_ts = pd.to_datetime(left_ts).astype("datetime64[ns]")
+    right_ts = pd.to_datetime(right_ts).astype("datetime64[ns]")
+
     left_frame = pd.DataFrame({"_ts": left_ts, "_pos": np.arange(len(out))})
     right_frame = mtf_calc.copy()
     right_frame["_ts"] = right_ts
