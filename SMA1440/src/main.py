@@ -126,37 +126,32 @@ def format_telegram_report(
     alerts: List[Dict],
     active_count: int,
     universe_count: int,
-) -> str:
-    lines = [
-        f"📊 <b>SMA1440 US STOCKS SCANNER</b>",
-        f"<code>{sanitize_html(scan_ts)}</code> | TF: <b>{sanitize_html(timeframe.upper())}</b> (MTF: {sanitize_html(mtf_tf.upper())})",
-        "━━━━━━━━━━━━━━━━",
-        f"• สแกนแล้ว: <code>{universe_count} หุ้น</code> | พอร์ตเปิด: <code>{active_count} ไม้</code> | ทุน: <code>${equity:,.0f}</code>",
-    ]
+) -> Optional[str]:
+    if not exit_events and not entry_signals and not alerts:
+        return None
 
-    if exit_events:
-        lines.append("\n<b>🔔 อัปเดตออเดอร์ที่ปิด</b>")
-        for ev in exit_events:
-            lines.append(ev["message"])
+    lines = [f"📊 <b>SMA1440 ({sanitize_html(timeframe.upper())})</b> • <code>{sanitize_html(scan_ts)}</code>"]
 
     if entry_signals:
-        lines.append(f"\n<b>🎯 จุดเข้าใหม่ ({len(entry_signals)})</b>")
-        for s in entry_signals[:12]:
+        for s in entry_signals[:10]:
             icon = "🟢" if s["entry_direction"] == "LONG" else "🔴"
             lines.append(
-                f"{icon} <b>{sanitize_html(s['ticker'])}</b> [{sanitize_html(s['entry_direction'])} | {sanitize_html(s['entry_source'])}]\n"
-                f"   Entry: <code>${s['entry_price']:.2f}</code> | SL: <code>${s['stop_loss']:.2f}</code> | TP(SMA20): <code>${s['take_profit']:.2f}</code> | R:R <code>{s['risk_reward']:.2f}</code>"
+                f"\n{icon} <b>{sanitize_html(s['ticker'])} {sanitize_html(s['entry_direction'])}</b> <code>${s['entry_price']:.2f}</code>\n"
+                f"SL <code>${s['stop_loss']:.2f}</code> | TP <code>${s['take_profit']:.2f}</code> | RR <code>{s['risk_reward']:.2f}</code>"
             )
-    else:
-        lines.append("\n• รอบนี้ยังไม่มีสัญญาณจุดเข้า (Fib 161.8% / SMA 1440-720)")
+
+    if exit_events:
+        lines.append("")
+        for ev in exit_events:
+            rec = ev["record"]
+            icon = "✅" if rec["realized_pnl"] >= 0 else "🛑"
+            lines.append(
+                f"{icon} ปิด <b>{sanitize_html(rec['ticker'])}</b> <code>{rec['pnl_r']:+.2f}R</code> (<code>${rec['realized_pnl']:+.2f}</code>)"
+            )
 
     if alerts:
-        lines.append(f"\n<b>📡 เฝ้าระวังโซน SMA / MTF ({len(alerts)})</b>")
-        for a in alerts[:10]:
-            tags = ", ".join(a.get("alert_tags", []))
-            lines.append(
-                f"• <b>{sanitize_html(a['ticker'])}</b> <code>${a['close']:.2f}</code> — {sanitize_html(tags)}"
-            )
+        tickers = ", ".join(sanitize_html(a["ticker"]) for a in alerts[:10])
+        lines.append(f"\n📡 เฝ้าระวัง: {tickers}")
 
     return "\n".join(lines)
 
@@ -299,14 +294,17 @@ def run_pipeline(dry_run: bool = False) -> Dict:
         universe_count=len(universe),
     )
     if not dry_run:
-        notifier.send_message(msg)
-        for s in entry_signals[:3]:
-            if s.get("chart_path"):
-                cap = (
-                    f"<b>{sanitize_html(s['ticker'])}</b> {sanitize_html(s['entry_direction'])} ({sanitize_html(s['entry_source'])}) "
-                    f"Entry ${s['entry_price']:.2f} | SL ${s['stop_loss']:.2f} | TP ${s['take_profit']:.2f}"
-                )
-                notifier.send_photo(s["chart_path"], caption=cap)
+        if msg:
+            notifier.send_message(msg)
+            for s in entry_signals[:3]:
+                if s.get("chart_path"):
+                    cap = (
+                        f"<b>{sanitize_html(s['ticker'])} {sanitize_html(s['entry_direction'])}</b> "
+                        f"<code>${s['entry_price']:.2f}</code> | SL <code>${s['stop_loss']:.2f}</code> | TP <code>${s['take_profit']:.2f}</code>"
+                    )
+                    notifier.send_photo(s["chart_path"], caption=cap)
+        else:
+            print("No signals/alerts/exits this round — skipped Telegram message.")
 
     print("=" * 64)
     print(f"DONE: {len(entry_signals)} entry signals | {len(zone_alerts)} alerts | {len(active_positions)} active")
