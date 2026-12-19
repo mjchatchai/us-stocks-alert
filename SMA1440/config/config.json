@@ -11,7 +11,7 @@
   "risk_per_trade_pct": 0.5,
   "max_allocation_per_trade_pct": 20.0,
   "max_open_positions": 8,
-  "allow_short": true,
+  "allow_short": false,
   "sma_settings": {
     "sma20_len": 20,
     "sma55_len": 55,
