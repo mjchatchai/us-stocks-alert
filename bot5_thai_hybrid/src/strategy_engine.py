@@ -1,15 +1,15 @@
 """
 Hybrid Strategy Engine for Bot 6 (Thai SET Hybrid Trend Scanner):
-1. Macro Benchmark Regime Gate: ^SET.BK / ^SET50.BK > EMA 50
-2. Equity Macro Filter: Bullish Trend (Close > EMA 50 > EMA 200, EMA 50 Slope >= 0.025%/bar),
+1. Macro Benchmark Regime Gate: ^SET.BK / ^SET50.BK > EMA 50 or MACD > 0
+2. Equity Macro Filter: Bullish Trend (Close > EMA 50 > EMA 200, EMA 50 Slope >= 0.02%/bar),
    MACD > 0 & Histogram Bullish/Rising, ADX >= 18 (+DI > -DI), RSI in [38, 75],
-   3M/6M Momentum >= 15%, True 20D Turnover >= 20M THB
-3. Micro Entry: Orderly pullback to EMA 20 or EMA 50 support with <= 3.0% climax extension ceiling
+   3M Momentum >= 5% or 6M Momentum >= 10%, True 20D Turnover >= 20M-30M THB
+3. Micro Entry: Orderly pullback to EMA 20 or EMA 50 support with <= 4.0% climax extension ceiling
 4. Candlestick Confirmation: Bullish reversal candle closing in top 55% of daily range (range_location >= 0.45),
    rejecting red distribution candles and shooting stars, with SET tick snapping.
 """
 from dataclasses import dataclass
-from typing import Dict, Optional, Tuple
+from typing import Dict, Optional
 import pandas as pd
 from .indicators import (
     compute_ema,
@@ -45,36 +45,67 @@ class ThaiHybridSignal:
 class ThaiHybridEngine:
     def __init__(self, config: Dict):
         self.config = config
-        vol_cfg = config.get("volume_parameters", {})
-        trend_cfg = config.get("trend_parameters", {})
+        leader_cfg = config.get("leader_filters", config.get("volume_parameters", {}))
+        trend_cfg = config.get("trend_filters", config.get("trend_parameters", {}))
+        pull_cfg = config.get("pullback_filters", config.get("entry_filters", {}))
         mom_cfg = config.get("momentum_parameters", {})
         reg_cfg = config.get("regime_parameters", {})
-        ent_cfg = config.get("entry_filters", {})
 
-        self.min_perf = float(vol_cfg.get("min_perf_3m_or_6m_pct", config.get("min_perf_3m_or_6m_pct", 15.0)))
+        fallback_perf = float(leader_cfg.get("min_perf_3m_or_6m_pct", config.get("min_perf_3m_or_6m_pct", 10.0)))
+        self.min_perf_3m = float(leader_cfg.get("min_perf_3m_pct", fallback_perf))
+        self.min_perf_6m = float(leader_cfg.get("min_perf_6m_pct", fallback_perf))
         self.min_turnover = float(
-            vol_cfg.get(
-                "min_turnover_20d",
-                vol_cfg.get("min_dollar_volume_20d", config.get("min_dollar_volume_20d", 20000000.0)),
+            leader_cfg.get(
+                "min_baht_turnover_20d",
+                leader_cfg.get(
+                    "min_turnover_20d",
+                    leader_cfg.get("min_dollar_volume_20d", config.get("min_dollar_volume_20d", 20000000.0)),
+                ),
             )
         )
-        self.require_rvol_surge = bool(vol_cfg.get("require_reversal_volume_surge", False))
-        self.min_reversal_rvol = float(vol_cfg.get("min_reversal_rvol", 1.0))
+        self.require_rvol_surge = bool(leader_cfg.get("require_reversal_volume_surge", False))
+        self.min_reversal_rvol = float(pull_cfg.get("min_rvol", leader_cfg.get("min_reversal_rvol", 0.45)))
 
-        self.min_ema50_slope = float(trend_cfg.get("min_ema50_slope_pct", config.get("min_ema50_slope_pct", 0.0)))
-        self.macd_req_hist = bool(mom_cfg.get("macd_require_hist_bullish", config.get("macd_require_hist_bullish", True)))
-        self.rsi_period = int(mom_cfg.get("rsi_period", 14))
-        self.rsi_min = float(mom_cfg.get("rsi_min_bull_support", 38.0))
-        self.rsi_max = float(mom_cfg.get("rsi_max_overbought", 75.0))
+        if "min_ema50_slope_5d_pct" in trend_cfg:
+            self.min_ema50_slope = float(trend_cfg["min_ema50_slope_5d_pct"]) / 5.0
+        else:
+            self.min_ema50_slope = float(trend_cfg.get("min_ema50_slope_pct", config.get("min_ema50_slope_pct", 0.015)))
+
+        self.macd_req_hist = bool(
+            trend_cfg.get(
+                "require_macd_hist_Confirmed",
+                mom_cfg.get("macd_require_hist_bullish", config.get("macd_require_hist_bullish", True)),
+            )
+        )
+        self.rsi_period = int(pull_cfg.get("rsi_period", mom_cfg.get("rsi_period", 14)))
+        self.rsi_min = float(pull_cfg.get("min_rsi", mom_cfg.get("rsi_min_bull_support", 38.0)))
+        self.rsi_max = float(pull_cfg.get("max_rsi", mom_cfg.get("rsi_max_overbought", 75.0)))
 
         self.adx_period = int(reg_cfg.get("adx_period", 14))
-        self.min_adx = float(reg_cfg.get("min_adx_trend_strength", config.get("min_adx_trend_strength", 18.0)))
+        self.min_adx = float(
+            trend_cfg.get(
+                "min_adx",
+                reg_cfg.get("min_adx_trend_strength", config.get("min_adx_trend_strength", 18.0)),
+            )
+        )
         self.min_di_spread = float(reg_cfg.get("min_di_spread", 0.0))
         self.max_ma_squeeze_pct = float(reg_cfg.get("max_ma_spread_squeeze_pct", 0.5))
 
-        self.min_range_loc = float(ent_cfg.get("min_range_close_location", config.get("min_range_close_location", 0.45)))
-        self.max_pullback_ext_pct = float(ent_cfg.get("max_pullback_extension_pct", config.get("max_pullback_extension_pct", 3.0)))
-        self.reject_red_candles = bool(ent_cfg.get("reject_red_distribution_candles", config.get("reject_red_distribution_candles", True)))
+        self.min_range_loc = float(
+            pull_cfg.get(
+                "min_close_range_location",
+                pull_cfg.get("min_range_close_location", config.get("min_range_close_location", 0.45)),
+            )
+        )
+        self.max_pullback_ext_pct = float(
+            pull_cfg.get("max_pullback_extension_pct", config.get("max_pullback_extension_pct", 4.0))
+        )
+        self.reject_red_candles = bool(
+            pull_cfg.get(
+                "require_bullish_or_neutral_candle",
+                pull_cfg.get("reject_red_distribution_candles", config.get("reject_red_distribution_candles", True)),
+            )
+        )
 
     def evaluate_macro_regime(
         self,
@@ -83,14 +114,15 @@ class ThaiHybridEngine:
     ) -> dict:
         """
         Evaluates Thai SET Index macro regime using ^SET.BK (and optional ^SET50.BK).
-        Returns dict with allow_new_entries, regime_label, and reason.
         """
-        if set_df is None or len(set_df) < 50:
+        if set_df is None:
+            return {"allow_new_entries": False, "regime_label": "RISK_OFF", "reason": "Insufficient ^SET.BK benchmark data"}
+        set_clean = set_df.dropna(subset=["Close"])
+        if len(set_clean) < 50:
             return {"allow_new_entries": False, "regime_label": "RISK_OFF", "reason": "Insufficient ^SET.BK benchmark data"}
 
-        set_close = set_df["Close"]
+        set_close = set_clean["Close"]
         set_curr = float(set_close.iloc[-1])
-        set_e20 = float(compute_ema(set_close, 20).iloc[-1])
         set_e50 = float(compute_ema(set_close, 50).iloc[-1])
         macd_line, _, _ = compute_macd(set_close)
         m_curr = float(macd_line.iloc[-1])
@@ -102,16 +134,18 @@ class ThaiHybridEngine:
                 "reason": f"DEFENSIVE: ^SET.BK ({set_curr:,.2f}) below EMA50 ({set_e50:,.2f}) & MACD <= 0",
             }
 
-        if set50_df is not None and len(set50_df) >= 50:
-            s50_close = set50_df["Close"]
-            s50_curr = float(s50_close.iloc[-1])
-            s50_e50 = float(compute_ema(s50_close, 50).iloc[-1])
-            if s50_curr <= s50_e50 and m_curr <= 0:
-                return {
-                    "allow_new_entries": False,
-                    "regime_label": "RISK_OFF",
-                    "reason": f"DEFENSIVE: ^SET50.BK ({s50_curr:,.2f}) below EMA50 ({s50_e50:,.2f})",
-                }
+        if set50_df is not None:
+            s50_clean = set50_df.dropna(subset=["Close"])
+            if len(s50_clean) >= 50:
+                s50_close = s50_clean["Close"]
+                s50_curr = float(s50_close.iloc[-1])
+                s50_e50 = float(compute_ema(s50_close, 50).iloc[-1])
+                if s50_curr <= s50_e50 and m_curr <= 0:
+                    return {
+                        "allow_new_entries": False,
+                        "regime_label": "RISK_OFF",
+                        "reason": f"DEFENSIVE: ^SET50.BK ({s50_curr:,.2f}) below EMA50 ({s50_e50:,.2f})",
+                    }
 
         return {
             "allow_new_entries": True,
@@ -120,18 +154,21 @@ class ThaiHybridEngine:
         }
 
     def evaluate_ticker(self, ticker: str, df: pd.DataFrame) -> Optional[ThaiHybridSignal]:
-        if df is None or len(df) < 60:
+        if df is None:
+            return None
+        df_clean = df.dropna(subset=["Close", "High", "Low"])
+        if len(df_clean) < 60:
             return None
 
-        close = df["Close"]
-        high = df["High"]
-        low = df["Low"]
-        vol = df["Volume"]
+        close = df_clean["Close"]
+        high = df_clean["High"]
+        low = df_clean["Low"]
+        vol = df_clean["Volume"]
 
         curr_close = float(close.iloc[-1])
         curr_high = float(high.iloc[-1])
         curr_low = float(low.iloc[-1])
-        curr_open = float(df["Open"].iloc[-1]) if "Open" in df.columns else curr_close
+        curr_open = float(df_clean["Open"].iloc[-1]) if "Open" in df_clean.columns and pd.notna(df_clean["Open"].iloc[-1]) else curr_close
         prior_close = float(close.iloc[-2])
         prior_low = float(low.iloc[-2])
 
@@ -179,7 +216,7 @@ class ThaiHybridEngine:
 
         perf_3m = float(close.pct_change(min(63, len(close) - 1)).iloc[-1] * 100.0) if len(close) >= 30 else 0.0
         perf_6m = float(close.pct_change(min(126, len(close) - 1)).iloc[-1] * 100.0) if len(close) >= 60 else 0.0
-        has_momentum = (perf_3m >= self.min_perf) or (perf_6m >= self.min_perf)
+        has_momentum = (perf_3m >= self.min_perf_3m) or (perf_6m >= self.min_perf_6m)
 
         vol_20d = float(vol.rolling(20, min_periods=5).mean().iloc[-1])
         turnover_20d = float((close * vol).rolling(20, min_periods=5).mean().iloc[-1])
@@ -196,8 +233,8 @@ class ThaiHybridEngine:
         # Step 2: Micro Pullback Test (with Climax Extension Ceiling)
         # -------------------------------------------------------------
         max_ext_mult = 1.0 + (self.max_pullback_ext_pct / 100.0)
-        near_e20 = (curr_low <= e20 * 1.015) and (e20 * 0.995 <= curr_close <= e20 * max_ext_mult)
-        near_e50 = (curr_low <= e50 * 1.015) and (e50 * 0.995 <= curr_close <= e50 * max_ext_mult)
+        near_e20 = (curr_low <= e20 * 1.02) and (e20 * 0.985 <= curr_close <= e20 * max_ext_mult)
+        near_e50 = (curr_low <= e50 * 1.02) and (e50 * 0.985 <= curr_close <= e50 * max_ext_mult)
 
         if not (near_e20 or near_e50):
             return None

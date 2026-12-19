@@ -1,15 +1,15 @@
 """
 Hybrid Strategy Engine for Bot 5 (US Macro Trend Hybrid Scanner):
-1. Macro Benchmark Regime Gate: SPY / QQQ > EMA 50, ^VIX <= 26.0
+1. Macro Benchmark Regime Gate: SPY > EMA 200 & (SPY > EMA 50 or SPY MACD > 0 or QQQ > EMA 50), ^VIX <= 28.0
 2. Equity Macro Filter: Bullish Trend (Close > EMA 50 > EMA 200, EMA 50 Slope >= 0.03%/bar),
-   MACD > 0 & Histogram Bullish/Rising, ADX >= 20 (+DI > -DI), RSI in [40, 78],
-   3M/6M Momentum >= 25%, True 20D Dollar Turnover >= $20M
-3. Micro Entry: Orderly pullback to EMA 20 or EMA 50 support with <= 3.0% climax extension ceiling
+   MACD > 0 & Histogram Bullish/Rising, ADX >= 18-20 (+DI > -DI), RSI in [40, 78],
+   3M Momentum >= 8% or 6M Momentum >= 15%, True 20D Dollar Turnover >= $20M
+3. Micro Entry: Orderly pullback to EMA 20 or EMA 50 support with <= 4.0% climax extension ceiling
 4. Candlestick Confirmation: Bullish reversal candle closing in top 55% of daily range (range_location >= 0.45),
    rejecting red distribution candles and shooting stars.
 """
 from dataclasses import dataclass
-from typing import Dict, Optional, Tuple
+from typing import Dict, Optional
 import pandas as pd
 from .indicators import (
     compute_ema,
@@ -44,35 +44,71 @@ class HybridSignal:
 class USHybridEngine:
     def __init__(self, config: Dict):
         self.config = config
-        vol_cfg = config.get("volume_parameters", {})
-        trend_cfg = config.get("trend_parameters", {})
+        leader_cfg = config.get("leader_filters", config.get("volume_parameters", {}))
+        trend_cfg = config.get("trend_filters", config.get("trend_parameters", {}))
+        pull_cfg = config.get("pullback_filters", config.get("entry_filters", {}))
         mom_cfg = config.get("momentum_parameters", {})
         reg_cfg = config.get("regime_parameters", {})
-        ent_cfg = config.get("entry_filters", {})
-        macro_cfg = config.get("macro_regime_filter", {})
+        macro_cfg = config.get("macro_regime", config.get("macro_regime_filter", {}))
 
-        self.min_perf = float(vol_cfg.get("min_perf_3m_or_6m_pct", config.get("min_perf_3m_or_6m_pct", 25.0)))
-        self.min_vol = float(vol_cfg.get("min_volume_20d", config.get("min_volume_20d", 500000.0)))
-        self.min_dollar_vol = float(vol_cfg.get("min_dollar_volume_20d", config.get("min_dollar_volume_20d", 20000000.0)))
-        self.require_rvol_surge = bool(vol_cfg.get("require_reversal_volume_surge", False))
-        self.min_reversal_rvol = float(vol_cfg.get("min_reversal_rvol", 1.0))
+        fallback_perf = float(leader_cfg.get("min_perf_3m_or_6m_pct", config.get("min_perf_3m_or_6m_pct", 15.0)))
+        self.min_perf_3m = float(leader_cfg.get("min_perf_3m_pct", fallback_perf))
+        self.min_perf_6m = float(leader_cfg.get("min_perf_6m_pct", fallback_perf))
+        self.min_vol = float(leader_cfg.get("min_volume_20d", config.get("min_volume_20d", 500000.0)))
+        self.min_dollar_vol = float(
+            leader_cfg.get(
+                "min_dollar_turnover_20d",
+                leader_cfg.get("min_dollar_volume_20d", config.get("min_dollar_volume_20d", 20000000.0)),
+            )
+        )
+        self.require_rvol_surge = bool(leader_cfg.get("require_reversal_volume_surge", False))
+        self.min_reversal_rvol = float(pull_cfg.get("min_rvol", leader_cfg.get("min_reversal_rvol", 0.5)))
 
-        self.min_ema50_slope = float(trend_cfg.get("min_ema50_slope_pct", config.get("min_ema50_slope_pct", 0.0)))
-        self.macd_req_hist = bool(mom_cfg.get("macd_require_hist_bullish", config.get("macd_require_hist_bullish", True)))
-        self.rsi_period = int(mom_cfg.get("rsi_period", 14))
-        self.rsi_min = float(mom_cfg.get("rsi_min_bull_support", 40.0))
-        self.rsi_max = float(mom_cfg.get("rsi_max_overbought", 78.0))
+        if "min_ema50_slope_5d_pct" in trend_cfg:
+            # compute_ema_slope_pct returns per-bar % over 5 bars
+            self.min_ema50_slope = float(trend_cfg["min_ema50_slope_5d_pct"]) / 5.0
+        else:
+            self.min_ema50_slope = float(trend_cfg.get("min_ema50_slope_pct", config.get("min_ema50_slope_pct", 0.02)))
+
+        self.macd_req_hist = bool(
+            trend_cfg.get(
+                "require_macd_hist_Confirmed",
+                mom_cfg.get("macd_require_hist_bullish", config.get("macd_require_hist_bullish", True)),
+            )
+        )
+        self.rsi_period = int(pull_cfg.get("rsi_period", mom_cfg.get("rsi_period", 14)))
+        self.rsi_min = float(pull_cfg.get("min_rsi", mom_cfg.get("rsi_min_bull_support", 40.0)))
+        self.rsi_max = float(pull_cfg.get("max_rsi", mom_cfg.get("rsi_max_overbought", 78.0)))
 
         self.adx_period = int(reg_cfg.get("adx_period", 14))
-        self.min_adx = float(reg_cfg.get("min_adx_trend_strength", config.get("min_adx_trend_strength", 18.0)))
+        self.min_adx = float(
+            trend_cfg.get(
+                "min_adx",
+                reg_cfg.get("min_adx_trend_strength", config.get("min_adx_trend_strength", 18.0)),
+            )
+        )
         self.min_di_spread = float(reg_cfg.get("min_di_spread", 0.0))
         self.max_ma_squeeze_pct = float(reg_cfg.get("max_ma_spread_squeeze_pct", 0.5))
 
-        self.min_range_loc = float(ent_cfg.get("min_range_close_location", config.get("min_range_close_location", 0.45)))
-        self.max_pullback_ext_pct = float(ent_cfg.get("max_pullback_extension_pct", config.get("max_pullback_extension_pct", 3.0)))
-        self.reject_red_candles = bool(ent_cfg.get("reject_red_distribution_candles", config.get("reject_red_distribution_candles", True)))
+        self.min_range_loc = float(
+            pull_cfg.get(
+                "min_close_range_location",
+                pull_cfg.get("min_range_close_location", config.get("min_range_close_location", 0.45)),
+            )
+        )
+        self.max_pullback_ext_pct = float(
+            pull_cfg.get("max_pullback_extension_pct", config.get("max_pullback_extension_pct", 4.0))
+        )
+        self.reject_red_candles = bool(
+            pull_cfg.get(
+                "require_bullish_or_neutral_candle",
+                pull_cfg.get("reject_red_distribution_candles", config.get("reject_red_distribution_candles", True)),
+            )
+        )
 
-        self.max_vix_allowed = float(macro_cfg.get("max_vix_allowed", 26.0))
+        self.max_vix_allowed = float(
+            macro_cfg.get("max_vix_for_new_entries", macro_cfg.get("max_vix_allowed", 28.0))
+        )
 
     def evaluate_macro_regime(
         self,
@@ -82,65 +118,77 @@ class USHybridEngine:
     ) -> dict:
         """
         Evaluates broad US market macro regime using SPY, QQQ, and ^VIX.
-        Returns dict with allow_new_entries, regime_label, and reason.
+        Allows pullback entries during normal bull-market dips (SPY > EMA200) while blocking bear markets & VIX spikes.
         """
-        if spy_df is None or len(spy_df) < 50:
+        if spy_df is None:
+            return {"allow_new_entries": False, "regime_label": "RISK_OFF", "reason": "Insufficient SPY benchmark data"}
+        spy_clean = spy_df.dropna(subset=["Close"])
+        if len(spy_clean) < 50:
             return {"allow_new_entries": False, "regime_label": "RISK_OFF", "reason": "Insufficient SPY benchmark data"}
 
-        spy_close = spy_df["Close"]
+        spy_close = spy_clean["Close"]
         spy_curr = float(spy_close.iloc[-1])
-        spy_e20 = float(compute_ema(spy_close, 20).iloc[-1])
         spy_e50 = float(compute_ema(spy_close, 50).iloc[-1])
-        spy_e200 = float(compute_ema(spy_close, 200).iloc[-1])
+        spy_e200 = float(compute_ema(spy_close, 200).iloc[-1]) if len(spy_close) >= 120 else spy_e50 * 0.95
+        spy_macd, _, _ = compute_macd(spy_close)
+        spy_m_curr = float(spy_macd.iloc[-1])
 
-        if spy_curr <= spy_e200 or spy_curr <= spy_e50 or spy_e20 < spy_e50 * 0.995:
+        if spy_curr <= spy_e200:
             return {
                 "allow_new_entries": False,
                 "regime_label": "RISK_OFF",
-                "reason": f"DEFENSIVE: SPY (${spy_curr:.2f}) below EMA50/200 (${spy_e50:.2f}/${spy_e200:.2f})",
+                "reason": f"DEFENSIVE: SPY (${spy_curr:.2f}) below macro EMA200 (${spy_e200:.2f})",
             }
 
-        if qqq_df is not None and len(qqq_df) >= 50:
-            qqq_close = qqq_df["Close"]
-            qqq_curr = float(qqq_close.iloc[-1])
-            qqq_e50 = float(compute_ema(qqq_close, 50).iloc[-1])
-            if qqq_curr <= qqq_e50:
-                return {
-                    "allow_new_entries": False,
-                    "regime_label": "RISK_OFF",
-                    "reason": f"DEFENSIVE: QQQ (${qqq_curr:.2f}) below EMA50 (${qqq_e50:.2f})",
-                }
+        qqq_above_e50 = False
+        if qqq_df is not None:
+            qqq_clean = qqq_df.dropna(subset=["Close"])
+            if len(qqq_clean) >= 50:
+                qqq_close = qqq_clean["Close"]
+                qqq_curr = float(qqq_close.iloc[-1])
+                qqq_e50 = float(compute_ema(qqq_close, 50).iloc[-1])
+                qqq_above_e50 = qqq_curr > qqq_e50
 
-        if vix_df is not None and len(vix_df) >= 20:
-            vix_close = vix_df["Close"]
-            vix_curr = float(vix_close.iloc[-1])
-            vix_sma20 = float(vix_close.rolling(20, min_periods=5).mean().iloc[-1])
-            if vix_curr > self.max_vix_allowed or vix_curr > vix_sma20 * 1.20:
-                return {
-                    "allow_new_entries": False,
-                    "regime_label": "RISK_OFF",
-                    "reason": f"DEFENSIVE: ^VIX ({vix_curr:.2f}) exceeds safety threshold ({self.max_vix_allowed})",
-                }
+        if spy_curr <= spy_e50 and spy_m_curr <= 0 and not qqq_above_e50:
+            return {
+                "allow_new_entries": False,
+                "regime_label": "RISK_OFF",
+                "reason": f"DEFENSIVE: SPY (${spy_curr:.2f}) & QQQ both below EMA50 with negative MACD",
+            }
+
+        if vix_df is not None:
+            vix_clean = vix_df.dropna(subset=["Close"])
+            if len(vix_clean) >= 5:
+                vix_curr = float(vix_clean["Close"].iloc[-1])
+                if vix_curr > self.max_vix_allowed:
+                    return {
+                        "allow_new_entries": False,
+                        "regime_label": "RISK_OFF",
+                        "reason": f"DEFENSIVE: ^VIX ({vix_curr:.2f}) exceeds safety threshold ({self.max_vix_allowed})",
+                    }
 
         return {
             "allow_new_entries": True,
             "regime_label": "RISK_ON",
-            "reason": f"BULLISH: SPY (${spy_curr:.2f}) > EMA50 (${spy_e50:.2f})",
+            "reason": f"BULLISH: SPY (${spy_curr:.2f}) > EMA200 (${spy_e200:.2f})",
         }
 
     def evaluate_ticker(self, ticker: str, df: pd.DataFrame) -> Optional[HybridSignal]:
-        if df is None or len(df) < 60:
+        if df is None:
+            return None
+        df_clean = df.dropna(subset=["Close", "High", "Low"])
+        if len(df_clean) < 60:
             return None
 
-        close = df["Close"]
-        high = df["High"]
-        low = df["Low"]
-        vol = df["Volume"]
+        close = df_clean["Close"]
+        high = df_clean["High"]
+        low = df_clean["Low"]
+        vol = df_clean["Volume"]
 
         curr_close = float(close.iloc[-1])
         curr_high = float(high.iloc[-1])
         curr_low = float(low.iloc[-1])
-        curr_open = float(df["Open"].iloc[-1]) if "Open" in df.columns else curr_close
+        curr_open = float(df_clean["Open"].iloc[-1]) if "Open" in df_clean.columns and pd.notna(df_clean["Open"].iloc[-1]) else curr_close
         prior_close = float(close.iloc[-2])
         prior_low = float(low.iloc[-2])
 
@@ -188,7 +236,7 @@ class USHybridEngine:
 
         perf_3m = float(close.pct_change(min(63, len(close) - 1)).iloc[-1] * 100.0) if len(close) >= 30 else 0.0
         perf_6m = float(close.pct_change(min(126, len(close) - 1)).iloc[-1] * 100.0) if len(close) >= 60 else 0.0
-        has_momentum = (perf_3m >= self.min_perf) or (perf_6m >= self.min_perf)
+        has_momentum = (perf_3m >= self.min_perf_3m) or (perf_6m >= self.min_perf_6m)
 
         vol_20d = float(vol.rolling(20, min_periods=5).mean().iloc[-1])
         true_dollar_vol_20d = float((close * vol).rolling(20, min_periods=5).mean().iloc[-1])
@@ -205,8 +253,8 @@ class USHybridEngine:
         # Step 2: Micro Pullback to EMA 20 or EMA 50 (with Climax Extension Ceiling)
         # -------------------------------------------------------------
         max_ext_mult = 1.0 + (self.max_pullback_ext_pct / 100.0)
-        near_e20 = (curr_low <= e20 * 1.015) and (e20 * 0.995 <= curr_close <= e20 * max_ext_mult)
-        near_e50 = (curr_low <= e50 * 1.015) and (e50 * 0.995 <= curr_close <= e50 * max_ext_mult)
+        near_e20 = (curr_low <= e20 * 1.02) and (e20 * 0.985 <= curr_close <= e20 * max_ext_mult)
+        near_e50 = (curr_low <= e50 * 1.02) and (e50 * 0.985 <= curr_close <= e50 * max_ext_mult)
 
         if not (near_e20 or near_e50):
             return None

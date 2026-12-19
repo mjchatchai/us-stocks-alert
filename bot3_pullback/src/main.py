@@ -70,6 +70,29 @@ from bot3_pullback.src.dashboard_builder import build_dashboard_html
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "config.json")
 
 
+def _is_in_sl_cooldown(ticker: str, trade_history: List[Dict], ref_date_str: str, cooldown_days: int = 10) -> bool:
+    if cooldown_days <= 0 or not trade_history:
+        return False
+    try:
+        ref_dt = datetime.strptime(ref_date_str[:10], "%Y-%m-%d").date()
+    except Exception:
+        return False
+    tk_up = ticker.upper()
+    for t in reversed(trade_history):
+        if str(t.get("ticker", "")).upper() != tk_up:
+            continue
+        r_val = float(t.get("pnl_r", t.get("r_multiple", 0.0)))
+        if r_val < 0:
+            ex_str = str(t.get("exit_date") or "")[:10]
+            try:
+                ex_dt = datetime.strptime(ex_str, "%Y-%m-%d").date()
+                if 0 <= (ref_dt - ex_dt).days < cooldown_days:
+                    return True
+            except Exception:
+                continue
+    return False
+
+
 def load_config() -> Dict:
     max_attempts = 6
     backoff = 0.05
@@ -246,6 +269,8 @@ def run_bot3_pipeline():
                     "plan": plan,
                     "setup": setup_info,
                     "chart_path": chart_path,
+                    "rs_percentile": float(cand.get("rs_percentile", 0.0)),
+                    "bar_date": str(df_daily.dropna(subset=["Close"]).index[-1])[:10],
                 })
 
                 print(f"🔥 BUY TRIGGER for ${tk}: Entry ${plan.entry_price:.2f}, SL ${plan.stop_loss:.2f}, Shares {plan.shares}")
@@ -263,13 +288,23 @@ def run_bot3_pipeline():
             trade_plan=None,
         )
 
-    # Auto-Paper Trade Entry (ทุกตัวที่มีสัญญาณซื้อที่ผ่านเกณฑ์)
+    # Auto-Paper Trade Entry (จำกัดเพดานพอร์ต max_open_positions + Cooldown 10 วันหลังโดน SL)
+    max_open = int(config.get("max_open_positions", 5))
+    cooldown_days = int(config.get("sl_cooldown_days", 10))
+    tp2_mult = float(config.get("tp2_r_multiple", 3.0))
     auto_bought_pb = []
-    for s in buy_signals:
+    for s in sorted(buy_signals, key=lambda x: (-x.get("rs_percentile", 0.0), getattr(x["plan"], "risk_pct", 99.0))):
+        if len(updated_active) >= max_open:
+            print(f"[HeatCap] พอร์ต Bot 3 เต็มเพดาน {max_open} ตัวแล้ว -> ข้ามการเปิดเพิ่ม")
+            break
         tk = s["ticker"]
         plan = s["plan"]
+        bar_dt = s.get("bar_date", today_str)
         if getattr(plan, "is_valid", True) and plan.shares > 0:
             if tk not in updated_active:
+                if _is_in_sl_cooldown(tk, trade_history, bar_dt, cooldown_days):
+                    print(f"[Cooldown] {tk} เพิ่งโดน SL ภายใน {cooldown_days} วัน -> พักรอรอบใหม่")
+                    continue
                 r_per_sh = round(plan.entry_price - plan.stop_loss, 2)
                 updated_active[tk] = {
                     "ticker": tk,
@@ -281,12 +316,12 @@ def run_bot3_pipeline():
                     "current_shares": plan.shares,
                     "initial_shares": plan.shares,
                     "target_3r": plan.target_3r,
-                    "target_5r": getattr(plan, "target_5r", round(plan.entry_price + 5.0 * r_per_sh, 2)),
-                    "entry_date": today_str,
+                    "target_5r": getattr(plan, "target_5r", round(plan.entry_price + tp2_mult * r_per_sh, 2)),
+                    "entry_date": bar_dt,
                     "auto_paper_trade": True
                 }
                 auto_bought_pb.append(tk)
-                print(f"Auto-Paper Trade Entry: ${tk} @ ${plan.entry_price:.2f}")
+                print(f"Auto-Paper Trade Entry: ${tk} @ ${plan.entry_price:.2f} | TP1(1.5R): ${plan.target_3r:.2f}")
 
     config["active_positions"] = updated_active
 

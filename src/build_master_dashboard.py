@@ -89,26 +89,43 @@ BOT_CONFIGS = [
     }
 ]
 
-def load_json_data(local_path, raw_url):
-    """Load JSON from local path if present, otherwise fetch from raw GitHub URL."""
-    # Priority: raw URL if in GitHub Actions or if local file is missing active positions
+def load_json_data(local_path, raw_url, prefer_remote=False):
+    """Load JSON from local path if present, or fetch live from GitHub API / cache-busted raw URL."""
     data = {}
-    if os.path.exists(local_path):
+    if not prefer_remote and os.path.exists(local_path):
         try:
             with open(local_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
         except Exception:
             pass
-            
-    # If local had no positions or was empty, attempt raw URL
-    has_pos = bool(data.get("portfolio") or data.get("active_positions"))
-    if not has_pos and raw_url:
-        try:
-            req = urllib.request.Request(raw_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except Exception:
-            pass
+
+    if (prefer_remote or not data) and raw_url:
+        # Try GitHub Contents API first to bypass 5-min raw CDN cache, then fallback to cache-busted raw_url
+        fetched = False
+        if "raw.githubusercontent.com/" in raw_url:
+            try:
+                parts = raw_url.split("raw.githubusercontent.com/")[1].split("/")
+                owner, repo, branch = parts[0], parts[1], parts[2]
+                rel_path = "/".join(parts[3:])
+                api_url = f"https://api.github.com/repos/{owner}/{repo}/contents/{rel_path}?ref={branch}"
+                headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/vnd.github.v3.raw"}
+                gh_tok = os.environ.get("GITHUB_TOKEN", "").strip()
+                if gh_tok:
+                    headers["Authorization"] = f"Bearer {gh_tok}"
+                req = urllib.request.Request(api_url, headers=headers)
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    fetched = True
+            except Exception:
+                fetched = False
+        if not fetched:
+            try:
+                bust_url = f"{raw_url}?t={int(datetime.now().timestamp())}"
+                req = urllib.request.Request(bust_url, headers={"User-Agent": "Mozilla/5.0", "Cache-Control": "no-cache"})
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+            except Exception:
+                pass
     return data
 
 def build_master_dashboard():
@@ -122,7 +139,7 @@ def build_master_dashboard():
     yf_tickers = set()
     
     for bot in BOT_CONFIGS:
-        cfg = load_json_data(bot["local_path"], bot["raw_url"])
+        cfg = load_json_data(bot["local_path"], bot["raw_url"], prefer_remote=(bot["id"] == "bot2"))
         is_th = bot["is_thai"]
         
         # Positions: Bot 1 & 2 use 'portfolio', Bots 3-6 use 'active_positions'
@@ -168,8 +185,8 @@ def build_master_dashboard():
                 t3r = float(pdata.get("target_tp1") or pdata.get("target_3r") or (entry - 2.0 * r_per_sh))
                 t5r = float(pdata.get("target_tp2") or pdata.get("target_5r") or (entry - 3.5 * r_per_sh))
             else:
-                t3r = float(pdata.get("target_3r") or pdata.get("target_tp1") or (entry + 3.0 * r_per_sh))
-                t5r = float(pdata.get("target_5r") or pdata.get("target_tp2") or (entry + 5.0 * r_per_sh))
+                t3r = float(pdata.get("target_3r") or pdata.get("target_tp1") or (entry + 1.5 * r_per_sh))
+                t5r = float(pdata.get("target_5r") or pdata.get("target_tp2") or (entry + 3.0 * r_per_sh))
             shares = pdata.get("current_shares") or pdata.get("shares") or "-"
             entry_date = pdata.get("entry_date") or pdata.get("buy_date") or "-"
             
@@ -286,10 +303,10 @@ def build_master_dashboard():
         r_class = "text-green" if p["unrealized_r"] >= 0 else "text-red"
         
         status_badge = '<span class="badge badge-blue">รันเทรนด์</span>'
-        if p["unrealized_r"] >= 5.0 or p["tp2_hit"]:
-            status_badge = '<span class="badge badge-purple">5R ทะลุเป้า</span>'
-        elif p["unrealized_r"] >= 3.0 or p["tp1_hit"]:
-            status_badge = '<span class="badge badge-green">3R สำเร็จ</span>'
+        if p["unrealized_r"] >= 3.0 or p["tp2_hit"]:
+            status_badge = '<span class="badge badge-purple">TP2 (3R) ทะลุเป้า</span>'
+        elif p["unrealized_r"] >= 1.5 or p["tp1_hit"]:
+            status_badge = '<span class="badge badge-green">TP1 (1.5R) สำเร็จ</span>'
         elif p["dist_sl"] < 1.5:
             status_badge = '<span class="badge badge-red">⚠️ ใกล้จุด SL</span>'
             
@@ -927,8 +944,8 @@ def build_master_dashboard():
                                 <th>PnL (%)</th>
                                 <th>PnL (R)</th>
                                 <th>Stop Loss</th>
-                                <th>เป้า 3R</th>
-                                <th>เป้า 5R</th>
+                                <th>เป้า TP1 (1.5R)</th>
+                                <th>เป้า TP2 (3R)</th>
                                 <th>จำนวนหุ้น</th>
                                 <th>สถานะ</th>
                                 <th>ชาร์ต</th>

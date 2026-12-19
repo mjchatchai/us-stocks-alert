@@ -1,15 +1,15 @@
 """
 Exit Tracker & Trade Management Engine (Step [4/4])
 - Monitors Active Positions against:
-  * Stop Loss Hit (Full Exit / Cut Loss)
-  * Target 3R Hit (Partial TP 1 + Move SL to Breakeven, or Full Exit if 1 share)
-  * Target 5R Hit (Partial TP 2)
-  * Daily EMA 9 Trailing Stop for Runner (Full Exit on close < EMA9)
-  * Overextended / Climax Alert (Distance from EMA 9 > threshold)
-- Calculates true cumulative blended R-multiple
+  * Close-Based Stop Loss + Catastrophic Intraday Guard (-1.5R / Gap-Down Open)
+  * Pre-TP1 Breakeven Ratchet (+1.0R)
+  * Target TP1 (+1.5R) Hit (Partial TP 1 + Move SL to Breakeven, or Full Exit if 1 share)
+  * Target TP2 (+3.0R) Hit (Partial TP 2)
+  * Daily EMA Trailing Stop for Runner
+  * Overextended / Climax Alert
 """
 
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 import pandas as pd
 
 from .indicators import compute_ema, compute_atr
@@ -20,9 +20,11 @@ class ExitTracker:
         self.config = config
         self.tp1_ratio = float(config.get("tp1_sell_ratio", 0.5))
         self.tp2_ratio = float(config.get("tp2_sell_ratio", 0.5))
-        self.trailing_ema_period = int(config.get("trailing_ema", 9))
+        self.tp1_r = float(config.get("tp1_r_multiple", 1.5))
+        self.tp2_r = float(config.get("tp2_r_multiple", 3.0))
+        self.trailing_ema_period = int(config.get("trailing_ema", 10))
         self.overextended_pct = float(config.get("overextended_ema_threshold_pct", 15.0))
-        self.be_ratchet_r = float(config.get("be_ratchet_r_multiple", 1.5))
+        self.be_ratchet_r = float(config.get("be_ratchet_r_multiple", 1.0))
 
     def _update_metrics(
         self,
@@ -54,32 +56,33 @@ class ExitTracker:
     def evaluate_position(
         self, position: Dict, df: pd.DataFrame
     ) -> Tuple[Dict, List[Dict]]:
-        """
-        Evaluate an active position against latest price bar.
-        Returns: (updated_position, list_of_actions)
-        """
         actions = []
         pos = dict(position)
 
-        close = df["Close"]
-        high = df["High"]
-        low = df["Low"]
+        df_clean = df.dropna(subset=["Close", "High", "Low"])
+        if df_clean.empty:
+            return pos, actions
+
+        close = df_clean["Close"]
+        high = df_clean["High"]
+        low = df_clean["Low"]
 
         curr_close = float(close.iloc[-1])
         curr_high = float(high.iloc[-1])
         curr_low = float(low.iloc[-1])
-        date_str = str(df.index[-1])[:10]
+        curr_open = float(df_clean["Open"].iloc[-1]) if "Open" in df_clean.columns and pd.notna(df_clean["Open"].iloc[-1]) else curr_close
+        date_str = str(df_clean.index[-1])[:10]
 
-        ema9 = float(compute_ema(close, self.trailing_ema_period).iloc[-1])
-        atr14 = float(compute_atr(df, 14).iloc[-1]) if len(df) >= 15 else 1.0
+        ema_trail = float(compute_ema(close, self.trailing_ema_period).iloc[-1])
+        _ = float(compute_atr(df_clean, 14).iloc[-1]) if len(df_clean) >= 15 else 1.0
 
         entry = float(pos["entry_price"])
         sl = float(pos["current_sl"])
         risk_per_share = float(pos["risk_per_share"])
         curr_shares = int(pos["current_shares"])
         initial_shares = int(pos.get("initial_shares", pos.get("shares", curr_shares)))
-        target_3r = float(pos.get("target_3r", round(entry + 3.0 * risk_per_share, 2)))
-        target_5r = float(pos.get("target_5r", round(entry + 5.0 * risk_per_share, 2)))
+        target_tp1 = float(pos.get("target_3r", round(entry + self.tp1_r * risk_per_share, 2)))
+        target_tp2 = float(pos.get("target_5r", round(entry + self.tp2_r * risk_per_share, 2)))
         tp1_hit = bool(pos.get("tp1_hit", False))
         tp2_hit = bool(pos.get("tp2_hit", False))
         be_ratchet_hit = bool(pos.get("be_ratchet_hit", pos.get("be_ratcheted", False)))
@@ -87,14 +90,30 @@ class ExitTracker:
         # Initial metrics calculation
         self._update_metrics(pos, entry, risk_per_share, initial_shares, curr_close)
 
-        # 1. Check Stop Loss
-        if curr_low <= sl or curr_close <= sl:
-            exit_price = min(curr_close, sl)
+        # Skip exit evaluation on entry bar itself (prevent day-0 stop-outs)
+        entry_date_str = str(pos.get("entry_date") or "")[:10]
+        if entry_date_str and date_str <= entry_date_str:
+            return pos, actions
+
+        # 1. Close-Based Stop Loss + Catastrophic Intraday Guard
+        disaster_sl = round(sl - (0.5 * risk_per_share), 2)
+        if curr_open <= sl or curr_close <= sl or curr_low <= disaster_sl:
+            if curr_open <= sl:
+                exit_price = round(curr_open, 2)
+            elif curr_low <= disaster_sl:
+                exit_price = round(min(curr_close, disaster_sl), 2)
+            else:
+                exit_price = round(curr_close, 2)
+
             pnl = round((exit_price - entry) * curr_shares, 2)
             pos["status"] = "CLOSED_SL"
             pos["exit_price"] = exit_price
             pos["exit_date"] = date_str
-            pos["exit_reason"] = "Breakeven Stop Loss Hit" if (tp1_hit or be_ratchet_hit) else "Stop Loss Hit"
+            pos["exit_reason"] = (
+                "Breakeven Stop Loss Hit"
+                if (tp1_hit or be_ratchet_hit or sl >= entry)
+                else "Stop Loss Hit (Close-Confirmed)"
+            )
             pos["current_shares"] = 0
             pos["total_realized_pnl"] = round(pos.get("total_realized_pnl", 0.0) + pnl, 2)
             actions.append({
@@ -103,14 +122,14 @@ class ExitTracker:
                 "shares_sold": curr_shares,
                 "price": exit_price,
                 "pnl": pnl,
-                "message": f"🛑 {pos['ticker']} แตะจุด Stop Loss ที่ ${exit_price:.2f} (ปิดออเดอร์ทั้งหมด)",
+                "message": f"🛑 {pos['ticker']} ปิดหลุดจุด Stop Loss ที่ ${exit_price:.2f} (ปิดออเดอร์ทั้งหมด)",
             })
             self._update_metrics(pos, entry, risk_per_share, initial_shares, exit_price)
             return pos, actions
 
-        # 1.5 Intermediate Breakeven Ratchet (+1.5R Pre-TP1 Protection)
+        # 1.5 Intermediate Breakeven Ratchet (+1.0R Pre-TP1 Protection)
         ratchet_price = round(entry + (self.be_ratchet_r * risk_per_share), 2)
-        if not tp1_hit and not be_ratchet_hit and curr_high >= ratchet_price and curr_high < target_3r and curr_shares > 0:
+        if not tp1_hit and not be_ratchet_hit and curr_high >= ratchet_price and curr_high < target_tp1 and curr_shares > 0:
             pos["be_ratchet_hit"] = True
             pos["be_ratcheted"] = True
             pos["current_sl"] = round(max(float(pos["current_sl"]), entry), 2)
@@ -125,19 +144,20 @@ class ExitTracker:
                 ),
             })
 
-        # 2. Check Target 3R (Take Profit 1)
-        if not tp1_hit and curr_high >= target_3r and curr_shares > 0:
+        # 2. Check Target TP1 (+1.5R)
+        if not tp1_hit and curr_high >= target_tp1 and curr_shares > 0:
             pos["tp1_hit"] = True
-            pos["current_sl"] = round(max(pos["current_sl"], entry), 2)  # Move SL to Breakeven
+            pos["be_ratchet_hit"] = True
+            pos["be_ratcheted"] = True
+            pos["current_sl"] = round(max(float(pos["current_sl"]), entry), 2)
 
             if curr_shares <= 1:
-                # Single-share liquidation: 100% exit at 3R (eliminate zombie 0-share position)
                 sell_qty = curr_shares
-                pnl = round((target_3r - entry) * sell_qty, 2)
+                pnl = round((target_tp1 - entry) * sell_qty, 2)
                 pos["status"] = "CLOSED_TP1"
-                pos["exit_price"] = target_3r
+                pos["exit_price"] = target_tp1
                 pos["exit_date"] = date_str
-                pos["exit_reason"] = "Target 3R Hit (100% Exit for 1 Share)"
+                pos["exit_reason"] = f"Target TP1 (+{self.tp1_r:.1f}R) Hit (100% Exit for 1 Share)"
                 pos["total_realized_pnl"] = round(pos.get("total_realized_pnl", 0.0) + pnl, 2)
                 pos["current_shares"] = 0
                 curr_shares = 0
@@ -146,22 +166,22 @@ class ExitTracker:
                     "type": "TP1_3R_FULL",
                     "ticker": pos["ticker"],
                     "shares_sold": sell_qty,
-                    "price": target_3r,
+                    "price": target_tp1,
                     "pnl": pnl,
                     "message": (
-                        f"🎯 <b>${pos['ticker']} บรรลุเป้าหมาย 3R ที่ ${target_3r:.2f}</b>\n"
+                        f"🎯 <b>${pos['ticker']} บรรลุเป้าหมาย TP1 (+{self.tp1_r:.1f}R) ที่ ${target_tp1:.2f}</b>\n"
                         f"• ปิดทำกำไร 100% (ถือ 1 หุ้น) จำนวน {sell_qty} หุ้น (+${pnl:.2f})"
                     ),
                 })
-                self._update_metrics(pos, entry, risk_per_share, initial_shares, target_3r)
+                self._update_metrics(pos, entry, risk_per_share, initial_shares, target_tp1)
                 return pos, actions
             else:
                 raw_sell = int(curr_shares * self.tp1_ratio)
                 sell_qty = max(1, raw_sell)
                 if sell_qty >= curr_shares:
-                    sell_qty = curr_shares - 1  # Preserve at least 1 runner share
+                    sell_qty = curr_shares - 1
 
-                pnl = round((target_3r - entry) * sell_qty, 2)
+                pnl = round((target_tp1 - entry) * sell_qty, 2)
                 pos["current_shares"] = curr_shares - sell_qty
                 pos["total_realized_pnl"] = round(pos.get("total_realized_pnl", 0.0) + pnl, 2)
                 curr_shares = pos["current_shares"]
@@ -170,26 +190,27 @@ class ExitTracker:
                     "type": "TP1_3R",
                     "ticker": pos["ticker"],
                     "shares_sold": sell_qty,
-                    "price": target_3r,
+                    "price": target_tp1,
                     "pnl": pnl,
                     "new_sl": pos["current_sl"],
                     "remaining_shares": curr_shares,
                     "message": (
-                        f"🎯 {pos['ticker']} บรรลุเป้าหมาย 3R ที่ ${target_3r:.2f}!\n"
+                        f"🎯 {pos['ticker']} บรรลุเป้าหมาย TP1 (+{self.tp1_r:.1f}R) ที่ ${target_tp1:.2f}!\n"
                         f"• ขายทำกำไร 50% จำนวน {sell_qty} หุ้น (+${pnl:.2f})\n"
                         f"• เลื่อน Stop Loss บังทุนมาที่ ${pos['current_sl']:.2f} (พอร์ตไร้ความเสี่ยงแล้ว!)"
                     ),
                 })
 
-        # 3. Check Target 5R (Take Profit 2)
-        if pos.get("tp1_hit", False) and not tp2_hit and curr_high >= target_5r and curr_shares > 0:
+        # 3. Check Target TP2 (+3.0R)
+        if pos.get("tp1_hit", False) and not tp2_hit and curr_high >= target_tp2 and curr_shares > 0:
             if curr_shares <= 1:
                 sell_qty = curr_shares
-                pnl = round((target_5r - entry) * sell_qty, 2)
+                pnl = round((target_tp2 - entry) * sell_qty, 2)
+                pos["tp2_hit"] = True
                 pos["status"] = "CLOSED_TP2"
-                pos["exit_price"] = target_5r
+                pos["exit_price"] = target_tp2
                 pos["exit_date"] = date_str
-                pos["exit_reason"] = "Target 5R Hit (100% Exit)"
+                pos["exit_reason"] = f"Target TP2 (+{self.tp2_r:.1f}R) Hit (100% Exit)"
                 pos["total_realized_pnl"] = round(pos.get("total_realized_pnl", 0.0) + pnl, 2)
                 pos["current_shares"] = 0
                 curr_shares = 0
@@ -198,22 +219,22 @@ class ExitTracker:
                     "type": "TP2_5R_FULL",
                     "ticker": pos["ticker"],
                     "shares_sold": sell_qty,
-                    "price": target_5r,
+                    "price": target_tp2,
                     "pnl": pnl,
                     "message": (
-                        f"🎯🎯 <b>${pos['ticker']} บรรลุเป้าหมายใหญ่ 5R ที่ ${target_5r:.2f}</b>\n"
+                        f"🎯🎯 <b>${pos['ticker']} บรรลุเป้าหมายใหญ่ TP2 (+{self.tp2_r:.1f}R) ที่ ${target_tp2:.2f}</b>\n"
                         f"• ปิดทำกำไร 100% จำนวน {sell_qty} หุ้น (+${pnl:.2f})"
                     ),
                 })
-                self._update_metrics(pos, entry, risk_per_share, initial_shares, target_5r)
+                self._update_metrics(pos, entry, risk_per_share, initial_shares, target_tp2)
                 return pos, actions
             else:
                 raw_sell = int(curr_shares * self.tp2_ratio)
                 sell_qty = max(1, raw_sell)
                 if sell_qty >= curr_shares:
-                    sell_qty = curr_shares - 1  # Preserve runner
+                    sell_qty = curr_shares - 1
 
-                pnl = round((target_5r - entry) * sell_qty, 2)
+                pnl = round((target_tp2 - entry) * sell_qty, 2)
                 pos["tp2_hit"] = True
                 pos["current_shares"] = curr_shares - sell_qty
                 pos["total_realized_pnl"] = round(pos.get("total_realized_pnl", 0.0) + pnl, 2)
@@ -223,24 +244,23 @@ class ExitTracker:
                     "type": "TP2_5R",
                     "ticker": pos["ticker"],
                     "shares_sold": sell_qty,
-                    "price": target_5r,
+                    "price": target_tp2,
                     "pnl": pnl,
                     "remaining_shares": curr_shares,
                     "message": (
-                        f"🎯🎯 {pos['ticker']} บรรลุเป้าหมายใหญ่ 5R ที่ ${target_5r:.2f}!\n"
+                        f"🎯🎯 {pos['ticker']} บรรลุเป้าหมายใหญ่ TP2 (+{self.tp2_r:.1f}R) ที่ ${target_tp2:.2f}!\n"
                         f"• ขายทำกำไรก้อนที่สองจำนวน {sell_qty} หุ้น (+${pnl:.2f})\n"
-                        f"• หุ้นที่เหลือ {curr_shares} หุ้น ปล่อยรันเทรนด์ต่อด้วย Daily EMA 9"
+                        f"• หุ้นที่เหลือ {curr_shares} หุ้น ปล่อยรันเทรนด์ต่อด้วย Daily EMA {self.trailing_ema_period}"
                     ),
                 })
 
-        # 4. Check Trailing EMA 9 Stop for Runner
-        # Triggered when daily candle closes below EMA 9
-        if curr_shares > 0 and pos.get("tp1_hit", False) and curr_close < ema9:
+        # 4. Check Trailing EMA Stop for Runner
+        if curr_shares > 0 and pos.get("tp1_hit", False) and curr_close < ema_trail:
             pnl = round((curr_close - entry) * curr_shares, 2)
             pos["status"] = "CLOSED_RUNNER"
-            pos["exit_price"] = curr_close
+            pos["exit_price"] = round(curr_close, 2)
             pos["exit_date"] = date_str
-            pos["exit_reason"] = f"Closed below EMA 9 (${ema9:.2f})"
+            pos["exit_reason"] = f"Closed below EMA {self.trailing_ema_period} (${ema_trail:.2f})"
             pos["total_realized_pnl"] = round(pos.get("total_realized_pnl", 0.0) + pnl, 2)
             pos["current_shares"] = 0
 
@@ -248,10 +268,10 @@ class ExitTracker:
                 "type": "TRAILING_EMA9_EXIT",
                 "ticker": pos["ticker"],
                 "shares_sold": curr_shares,
-                "price": curr_close,
+                "price": round(curr_close, 2),
                 "pnl": pnl,
                 "message": (
-                    f"📉 {pos['ticker']} แท่งเทียนปิดหลุด Daily EMA 9 ที่ ${curr_close:.2f}\n"
+                    f"📉 {pos['ticker']} แท่งเทียนปิดหลุด Daily EMA {self.trailing_ema_period} ที่ ${curr_close:.2f}\n"
                     f"• ปิดทำกำไรหุ้นส่วนที่เหลือ {curr_shares} หุ้น (+${pnl:.2f})"
                 ),
             })
@@ -259,7 +279,7 @@ class ExitTracker:
             return pos, actions
 
         # 5. Check Climax / Overextension Warning
-        dist_ema9_pct = ((curr_close - ema9) / ema9) * 100.0 if ema9 > 0 else 0.0
+        dist_ema9_pct = ((curr_close - ema_trail) / ema_trail) * 100.0 if ema_trail > 0 else 0.0
         pos["dist_ema9_pct"] = round(dist_ema9_pct, 1)
 
         if dist_ema9_pct >= self.overextended_pct and curr_shares > 0:
@@ -268,7 +288,7 @@ class ExitTracker:
                 "ticker": pos["ticker"],
                 "dist_pct": round(dist_ema9_pct, 1),
                 "message": (
-                    f"⚡ {pos['ticker']} ราคาพุ่งแรงและอยู่ห่างจาก Daily EMA 9 ถึง +{dist_ema9_pct:.1f}%\n"
+                    f"⚡ {pos['ticker']} ราคาพุ่งแรงและอยู่ห่างจาก Daily EMA {self.trailing_ema_period} ถึง +{dist_ema9_pct:.1f}%\n"
                     f"💡 แนะนำ: พิจารณาทยอยแบ่งขายล็อคกำไรเพิ่ม ป้องกันการย่อตัวแรง"
                 ),
             })

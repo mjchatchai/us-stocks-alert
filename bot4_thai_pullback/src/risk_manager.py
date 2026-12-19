@@ -47,6 +47,8 @@ class ThaiRiskManager:
         self.risk_pct = float(config.get("risk_per_trade_pct", 0.5))
         self.max_alloc_pct = float(config.get("max_allocation_per_trade_pct", 20.0))
         self.board_lot = int(config.get("board_lot_size", 100))
+        self.tp1_r = float(config.get("tp1_r_multiple", 1.5))
+        self.tp2_r = float(config.get("tp2_r_multiple", 3.0))
 
     def calculate_trade_plan(
         self,
@@ -129,11 +131,11 @@ class ThaiRiskManager:
                         f"ความเสี่ยงจริง: {actual_risk:,.0f} ฿ ({round(actual_risk / port_equity * 100, 2) if port_equity > 0 else 0.0}%)"
                     )
 
-        # Snap all targets to legal SET ticks
+        # Snap all targets to legal SET ticks (target_3r = TP1 +1.5R, target_5r = TP2 +3.0R)
         target_1r = round_to_set_tick(entry_price + (1.0 * risk_per_share), mode="nearest")
         target_2r = round_to_set_tick(entry_price + (2.0 * risk_per_share), mode="nearest")
-        target_3r = round_to_set_tick(entry_price + (3.0 * risk_per_share), mode="nearest")
-        target_5r = round_to_set_tick(entry_price + (5.0 * risk_per_share), mode="nearest")
+        target_3r = round_to_set_tick(entry_price + (self.tp1_r * risk_per_share), mode="nearest")
+        target_5r = round_to_set_tick(entry_price + (self.tp2_r * risk_per_share), mode="nearest")
 
         if target_5r <= target_3r:
             tick_size = get_thai_tick_size(target_3r)

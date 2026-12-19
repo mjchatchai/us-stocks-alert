@@ -58,11 +58,36 @@ def save_config(cfg):
 def _download_df(symbol: str, period: str = "3y") -> pd.DataFrame | None:
     try:
         df = yf.download(symbol, period=period, interval="1d", progress=False)
-        if df is not None and not df.empty and df.columns.nlevels > 1:
-            df.columns = df.columns.get_level_values(0)
-        return df
+        if df is not None and not df.empty:
+            if df.columns.nlevels > 1:
+                df.columns = df.columns.get_level_values(0)
+            df = df.dropna(subset=["Close", "High", "Low"])
+        return df if (df is not None and not df.empty) else None
     except Exception:
         return None
+
+
+def _is_in_sl_cooldown(ticker: str, trade_history: list, ref_date_str: str, cooldown_days: int = 10) -> bool:
+    if cooldown_days <= 0 or not trade_history:
+        return False
+    try:
+        ref_dt = datetime.strptime(ref_date_str[:10], "%Y-%m-%d").date()
+    except Exception:
+        return False
+    tk_up = ticker.upper()
+    for t in reversed(trade_history):
+        if str(t.get("ticker", "")).upper() != tk_up:
+            continue
+        r_val = float(t.get("pnl_r", t.get("r_multiple", 0.0)))
+        if r_val < 0:
+            ex_str = str(t.get("exit_date") or "")[:10]
+            try:
+                ex_dt = datetime.strptime(ex_str, "%Y-%m-%d").date()
+                if 0 <= (ref_dt - ex_dt).days < cooldown_days:
+                    return True
+            except Exception:
+                continue
+    return False
 
 
 def send_weekly_summary(notifier, config, is_thai=True, bot_label="TH HYBRID (Bot 6)"):
@@ -214,15 +239,18 @@ def run_pipeline():
                         "vol_20": getattr(sig, 'volume_20d', getattr(sig, 'turnover_20d', 1000000)),
                         "higher_low_ok": True,
                         "vcp_ok": True,
-                        "ema_flattening_or_up": True
+                        "ema_flattening_or_up": True,
+                        "bar_date": str(df.index[-1])[:10],
                     })
     else:
         print(f"Skipping new entries due to Macro Regime: {macro_status['reason']}")
 
     print(f"Found {len(new_signals)} valid Thai Hybrid setups!")
 
-    # 2.5 Auto-Paper Trade Entry (บันทึกเฉพาะตัวที่ผ่านกฎความเสี่ยงและมีจำนวนหุ้น > 0 และไม่เกิน max_open_positions)
+    # 2.5 Auto-Paper Trade Entry (จำกัดเพดานพอร์ต max_open_positions + Cooldown 10 วันหลังโดน SL)
     max_open = int(config.get("max_open_positions", config.get("risk_management", {}).get("max_open_positions", 5)))
+    cooldown_days = int(config.get("sl_cooldown_days", 10))
+    new_signals.sort(key=lambda x: (-getattr(x["signal"], "adx", 0.0), -getattr(x["signal"], "perf_3m", 0.0)))
     auto_bought = []
     for item in new_signals:
         if len(updated_active) >= max_open:
@@ -230,7 +258,11 @@ def run_pipeline():
         s = item["signal"]
         p = item["plan"]
         tk = s.ticker
+        bar_dt = item.get("bar_date", today_str)
         if tk not in updated_active and p.is_valid and p.shares > 0:
+            if _is_in_sl_cooldown(tk, trade_history, bar_dt, cooldown_days):
+                print(f"[Cooldown] {tk} เพิ่งโดน SL ภายใน {cooldown_days} วัน -> พักรอรอบใหม่")
+                continue
             r_per_sh = round(p.entry_price - p.stop_loss, 2)
             updated_active[tk] = {
                 "ticker": tk,
@@ -242,12 +274,12 @@ def run_pipeline():
                 "current_shares": p.shares,
                 "initial_shares": p.shares,
                 "target_3r": p.target_3r,
-                "target_5r": getattr(p, "target_5r", round(p.entry_price + 5.0 * r_per_sh, 2)),
-                "entry_date": today_str,
+                "target_5r": getattr(p, "target_5r", round(p.entry_price + 3.0 * r_per_sh, 2)),
+                "entry_date": bar_dt,
                 "auto_paper_trade": True
             }
             auto_bought.append(tk)
-            print(f"Auto-Paper Trade Entry: {tk} @ {p.entry_price:.2f} B ({p.shares:,} shares)")
+            print(f"Auto-Paper Trade Entry: {tk} @ {p.entry_price:.2f} B ({p.shares:,} shares) | TP1(1.5R): {p.target_3r:.2f} B")
 
     config["active_positions"] = updated_active
 
@@ -266,7 +298,7 @@ def run_pipeline():
             lines.append(f"🟢 <b>{s.ticker}</b>")
             lines.append(f"├ เข้า: <code>{p.entry_price:.2f} ฿</code> | SL: <code>{p.stop_loss:.2f} ฿</code> (-{r_pct:.1f}%)")
             lines.append(f"├ ซื้อ: <b>{p.shares:,} หุ้น</b> ({p.capital_allocated:,.0f} ฿)")
-            lines.append(f"└ เป้า 3R: <code>{p.target_3r:.2f} ฿</code> | เป้า 5R: <code>{p.target_5r:.2f} ฿</code>")
+            lines.append(f"└ เป้า TP1 (1.5R): <code>{p.target_3r:.2f} ฿</code> | เป้า TP2 (3R): <code>{p.target_5r:.2f} ฿</code>")
             if p.warning_note:
                 lines.append(f"⚠️ <i>{html.escape(p.warning_note)}</i>")
             lines.append("")

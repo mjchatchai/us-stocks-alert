@@ -3,7 +3,7 @@ Risk Management Engine for US 6-Button Strategy (Bot 1):
 1. Stop Loss: Swing Low (10 bars) with ATR buffer, bounded between 2% and 8%.
 2. Position Sizing: Risk 0.5% of $10,000 portfolio = $50 risk budget.
 3. Max Position Cap: 20% of portfolio ($2,000 max capital per stock).
-4. Targets: Target 3R (+3.0R) and Target 5R (+5.0R).
+4. Targets: TP1 (+1.5R, stored in target_3r for schema compatibility) and TP2 (+3.0R, stored in target_5r).
 """
 from typing import Dict, Optional
 import pandas as pd
@@ -16,6 +16,8 @@ class US6ButtonRiskManager:
         self.risk_pct = float(cfg.get("risk_per_trade_pct", 0.005))  # 0.5%
         self.max_cap_pct = float(cfg.get("max_position_capital_pct", 0.20))  # 20%
         self.trailing_ema = int(cfg.get("trailing_ema", 21))
+        self.tp1_r = float(cfg.get("tp1_r_multiple", 1.5))
+        self.tp2_r = float(cfg.get("tp2_r_multiple", 3.0))
 
     def calculate_position(self, ticker: str, df: pd.DataFrame, entry_price: float) -> Optional[Dict]:
         if entry_price <= 0 or len(df) < 15:
@@ -51,21 +53,22 @@ class US6ButtonRiskManager:
         shares = max(1, min(shares_by_risk, shares_by_cap))
         pos_capital = round(shares * entry_price, 2)
 
-        target_3r = round(entry_price + 3.0 * risk_per_share, 2)
-        target_5r = round(entry_price + 5.0 * risk_per_share, 2)
+        target_tp1 = round(entry_price + self.tp1_r * risk_per_share, 2)
+        target_tp2 = round(entry_price + self.tp2_r * risk_per_share, 2)
 
         return {
             "ticker": ticker,
-            "entry_price": entry_price,
+            "entry_price": round(entry_price, 2),
             "current_sl": sl,
             "stop_loss": sl,
             "risk_per_share": risk_per_share,
             "shares": shares,
             "current_shares": shares,
             "initial_shares": shares,
-            "target_3r": target_3r,
-            "target_5r": target_5r,
+            "target_3r": target_tp1,
+            "target_5r": target_tp2,
             "position_capital": pos_capital,
             "tp1_hit": False,
-            "tp2_hit": False
+            "tp2_hit": False,
+            "be_ratchet_hit": False,
         }

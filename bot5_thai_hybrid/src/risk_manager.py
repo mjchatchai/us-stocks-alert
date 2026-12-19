@@ -31,15 +31,16 @@ class ThaiTradePlan:
 class ThaiRiskManager:
     def __init__(self, config: Dict):
         self.config = config
-        self.portfolio_equity = float(config.get("portfolio_equity", 1000000.0))
+        self.portfolio_equity = float(config.get("portfolio_equity", config.get("account_equity", 1000000.0)))
         self.risk_pct = float(config.get("risk_per_trade_pct", 0.5))
-        self.max_alloc_pct = float(config.get("max_allocation_per_trade_pct", 20.0))
-        self.board_lot = int(config.get("board_lot_size", 100))
-
+        raw_alloc = float(config.get("max_allocation_per_trade_pct", config.get("max_allocation_pct", 20.0)))
+        self.max_alloc_pct = raw_alloc * 100.0 if raw_alloc <= 1.0 else raw_alloc
         tm = config.get("trade_management", {})
-        self.atr_stop_mult = float(tm.get("atr_stop_multiplier", config.get("atr_stop_multiplier", 1.0)))
-        self.tp1_r_mult = float(tm.get("tp1_r_multiple", config.get("tp1_r_multiple", 3.0)))
-        self.tp2_r_mult = float(tm.get("tp2_r_multiple", config.get("tp2_r_multiple", 5.0)))
+        self.board_lot = int(config.get("board_lot_size", tm.get("board_lot_size", 100)))
+
+        self.atr_stop_mult = float(tm.get("atr_stop_multiplier", config.get("atr_stop_multiplier", 0.8)))
+        self.tp1_r_mult = float(tm.get("tp1_r_multiple", config.get("tp1_r_multiple", 1.5)))
+        self.tp2_r_mult = float(tm.get("tp2_r_multiple", config.get("tp2_r_multiple", 3.0)))
 
     def calculate_trade_plan(
         self,

@@ -42,6 +42,8 @@ class RiskManager:
         self.portfolio_equity = float(config.get("portfolio_equity", 10000.0))
         self.risk_pct = float(config.get("risk_per_trade_pct", 0.5))
         self.max_alloc_pct = float(config.get("max_allocation_per_trade_pct", 20.0))
+        self.tp1_r = float(config.get("tp1_r_multiple", 1.5))
+        self.tp2_r = float(config.get("tp2_r_multiple", 3.0))
 
     def calculate_trade_plan(
         self,
@@ -125,11 +127,11 @@ class RiskManager:
                             f"(ความเสี่ยงจริงลดลงเหลือ ${actual_risk} หรือ {round(actual_risk/port_equity*100, 2)}%)"
                         )
 
-        # R-Multiple targets
+        # R-Multiple targets (target_3r holds TP1=+1.5R, target_5r holds TP2=+3.0R for schema compatibility)
         target_1r = round(entry_price + (1.0 * risk_per_share), 2)
         target_2r = round(entry_price + (2.0 * risk_per_share), 2)
-        target_3r = round(entry_price + (3.0 * risk_per_share), 2)
-        target_5r = round(entry_price + (5.0 * risk_per_share), 2)
+        target_3r = round(entry_price + (self.tp1_r * risk_per_share), 2)
+        target_5r = round(entry_price + (self.tp2_r * risk_per_share), 2)
 
         return TradePlan(
             ticker=ticker,
