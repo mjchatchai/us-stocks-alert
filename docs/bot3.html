@@ -224,25 +224,25 @@
         </div>
         <div class="metric-card">
             <div class="label">📦 ออเดอร์ที่ถืออยู่ (Active)</div>
-            <div class="value">12</div>
+            <div class="value">2</div>
         </div>
         <div class="metric-card">
             <div class="label">💵 กำไรที่รับรู้แล้ว (Realized)</div>
-            <div class="value text-red">$-501.25</div>
+            <div class="value text-green">$+0.00</div>
         </div>
         <div class="metric-card">
             <div class="label">🏆 Win Rate</div>
-            <div class="value">5.9%</div>
+            <div class="value">0.0%</div>
         </div>
     </div>
 
     <!-- Tabs -->
     <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('tab-signals')">🚀 สัญญาณซื้อวันนี้ (2)</button>
-        <button class="tab-btn" onclick="switchTab('tab-active')">💼 ออเดอร์ที่ถืออยู่ (12)</button>
+        <button class="tab-btn" onclick="switchTab('tab-active')">💼 ออเดอร์ที่ถืออยู่ (2)</button>
         <button class="tab-btn" onclick="switchTab('tab-pullback')">📍 หุ้นจ่อแนวรับ & Watchlist (2)</button>
         <button class="tab-btn" onclick="switchTab('tab-screener')">⭐ หุ้นแกร่ง VCP [1/4] (45)</button>
-        <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการเทรด (17)</button>
+        <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการเทรด (0)</button>
     </div>
 
     <!-- Tab 1: Buy Signals Today -->
@@ -270,8 +270,8 @@
                         <td><b>$94.51</b></td>
                         <td class="text-red"><b>$89.37</b> (-5.4%)</td>
                         <td>$5.14</td>
-                        <td class="text-gold"><b>$109.93</b></td>
-                        <td class="text-green"><b>$120.21</b></td>
+                        <td class="text-gold"><b>$102.22</b></td>
+                        <td class="text-green"><b>$109.93</b></td>
                         <td><b class="text-green">9 หุ้น</b></td>
                         <td>$850.59</td>
                         <td>8.5%</td>
@@ -283,8 +283,8 @@
                         <td><b>$264.38</b></td>
                         <td class="text-red"><b>$250.06</b> (-5.4%)</td>
                         <td>$14.32</td>
-                        <td class="text-gold"><b>$307.34</b></td>
-                        <td class="text-green"><b>$335.98</b></td>
+                        <td class="text-gold"><b>$285.86</b></td>
+                        <td class="text-green"><b>$307.34</b></td>
                         <td><b class="text-green">3 หุ้น</b></td>
                         <td>$793.14</td>
                         <td>7.9%</td>
@@ -318,153 +318,13 @@
                 <tbody>
 
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('AAPL')">$AAPL</a></td>
-                        <td>$349.51</td>
-                        <td><b>$337.76</b></td>
-                        <td><b>1</b> / 1</td>
-                        <td class="text-red">$320.45</td>
-                        <td class="text-gold">436.69</td>
-                        <td class="text-green">$494.81</td>
-                        <td><b class="text-red">-0.40R</b></td>
-                        <td><b class="text-red">$-11.75</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('AAPL')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('VKTX')">$VKTX</a></td>
-                        <td>$29.48</td>
-                        <td><b>$38.78</b></td>
-                        <td><b>11</b> / 11</td>
-                        <td class="text-red">$29.48</td>
-                        <td class="text-gold">42.08</td>
-                        <td class="text-green">$50.48</td>
-                        <td><b class="text-green">+2.21R</b></td>
-                        <td><b class="text-green">$+102.30</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('VKTX')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('PLTR')">$PLTR</a></td>
-                        <td>$172.17</td>
-                        <td><b>$204.26</b></td>
-                        <td><b>2</b> / 2</td>
-                        <td class="text-red">$149.24</td>
-                        <td class="text-gold">240.96</td>
-                        <td class="text-green">$286.82</td>
-                        <td><b class="text-green">+1.40R</b></td>
-                        <td><b class="text-green">$+64.18</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('PLTR')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('ZETA')">$ZETA</a></td>
-                        <td>$36.83</td>
-                        <td><b>$38.92</b></td>
-                        <td><b>11</b> / 11</td>
-                        <td class="text-red">$32.32</td>
-                        <td class="text-gold">50.36</td>
-                        <td class="text-green">$59.38</td>
-                        <td><b class="text-green">+0.46R</b></td>
-                        <td><b class="text-green">$+22.99</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('ZETA')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('META')">$META</a></td>
-                        <td>$651.36</td>
-                        <td><b>$712.46</b></td>
-                        <td><b>1</b> / 1</td>
-                        <td class="text-red">$651.36</td>
-                        <td class="text-gold">768.03</td>
-                        <td class="text-green">$845.81</td>
-                        <td><b class="text-green">+1.57R</b></td>
-                        <td><b class="text-green">$+61.10</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('META')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('PRCT')">$PRCT</a></td>
-                        <td>$27.39</td>
-                        <td><b>$29.25</b></td>
-                        <td><b>16</b> / 16</td>
-                        <td class="text-red">$24.31</td>
-                        <td class="text-gold">36.63</td>
-                        <td class="text-green">$42.79</td>
-                        <td><b class="text-green">+0.60R</b></td>
-                        <td><b class="text-green">$+29.76</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('PRCT')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('DASH')">$DASH</a></td>
-                        <td>$173.52</td>
-                        <td><b>$171.67</b></td>
-                        <td><b>4</b> / 4</td>
-                        <td class="text-red">$161.76</td>
-                        <td class="text-gold">208.80</td>
-                        <td class="text-green">$232.32</td>
-                        <td><b class="text-red">-0.16R</b></td>
-                        <td><b class="text-red">$-7.40</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('DASH')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('AVGO')">$AVGO</a></td>
-                        <td>$346.38</td>
-                        <td><b>$391.05</b></td>
-                        <td><b>1</b> / 1</td>
-                        <td class="text-red">$346.38</td>
-                        <td class="text-gold">433.92</td>
-                        <td class="text-green">$492.28</td>
-                        <td><b class="text-green">+1.53R</b></td>
-                        <td><b class="text-green">$+44.67</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('AVGO')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('RBRK')">$RBRK</a></td>
-                        <td>$119.68</td>
-                        <td><b>$131.25</b></td>
-                        <td><b>3</b> / 3</td>
-                        <td class="text-red">$105.19</td>
-                        <td class="text-gold">163.15</td>
-                        <td class="text-green">$192.13</td>
-                        <td><b class="text-green">+0.80R</b></td>
-                        <td><b class="text-green">$+34.71</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('RBRK')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TEM')">$TEM</a></td>
-                        <td>$65.79</td>
-                        <td><b>$67.71</b></td>
-                        <td><b>4</b> / 4</td>
-                        <td class="text-red">$53.74</td>
-                        <td class="text-gold">101.94</td>
-                        <td class="text-green">$126.04</td>
-                        <td><b class="text-green">+0.16R</b></td>
-                        <td><b class="text-green">$+7.68</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('TEM')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
                         <td><a class="ticker-link" onclick="openChartModal('TMDX')">$TMDX</a></td>
                         <td>$94.51</td>
                         <td><b>$94.51</b></td>
                         <td><b>9</b> / 9</td>
                         <td class="text-red">$89.37</td>
-                        <td class="text-gold">109.93</td>
-                        <td class="text-green">$120.21</td>
+                        <td class="text-gold">102.22</td>
+                        <td class="text-green">$109.93</td>
                         <td><b class="text-green">+0.00R</b></td>
                         <td><b class="text-green">$+0.00</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
@@ -477,8 +337,8 @@
                         <td><b>$264.38</b></td>
                         <td><b>3</b> / 3</td>
                         <td class="text-red">$250.06</td>
-                        <td class="text-gold">307.34</td>
-                        <td class="text-green">$335.98</td>
+                        <td class="text-gold">285.86</td>
+                        <td class="text-green">$307.34</td>
                         <td><b class="text-green">+0.00R</b></td>
                         <td><b class="text-green">$+0.00</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
@@ -973,194 +833,7 @@
                     </tr>
                 </thead>
                 <tbody>
-
-                    <tr>
-                        <td><b>$GS</b></td>
-                        <td>2026-11-05</td>
-                        <td>2026-11-05</td>
-                        <td>$928.00</td>
-                        <td>$868.95</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-59.05</b></td>
-                        <td class="text-red"><b>-1.20R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$JPM</b></td>
-                        <td>2026-11-05</td>
-                        <td>2026-11-17</td>
-                        <td>$352.11</td>
-                        <td>$329.96</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-44.30</b></td>
-                        <td class="text-red"><b>-1.04R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$TEM</b></td>
-                        <td>2026-11-09</td>
-                        <td>2026-11-17</td>
-                        <td>$76.05</td>
-                        <td>$63.43</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-50.48</b></td>
-                        <td class="text-red"><b>-1.06R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$VKTX</b></td>
-                        <td>2026-11-16</td>
-                        <td>2026-11-18</td>
-                        <td>$29.22</td>
-                        <td>$26.17</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-51.85</b></td>
-                        <td class="text-red"><b>-1.04R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$META</b></td>
-                        <td>2026-11-16</td>
-                        <td>2026-11-19</td>
-                        <td>$641.69</td>
-                        <td>$596.22</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-45.47</b></td>
-                        <td class="text-red"><b>-1.42R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$AMZN</b></td>
-                        <td>2026-11-19</td>
-                        <td>2026-11-20</td>
-                        <td>$267.74</td>
-                        <td>$246.82</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-41.84</b></td>
-                        <td class="text-red"><b>-1.19R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$RBRK</b></td>
-                        <td>2026-11-28</td>
-                        <td>2026-12-01</td>
-                        <td>$112.89</td>
-                        <td>$98.78</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-42.33</b></td>
-                        <td class="text-red"><b>-1.08R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$PANW</b></td>
-                        <td>2026-11-28</td>
-                        <td>2026-12-04</td>
-                        <td>$366.76</td>
-                        <td>$470.53</td>
-                        <td>Target 3R Hit (100% Exit for 1 Share)</td>
-                        <td class="text-green"><b>$+103.77</b></td>
-                        <td class="text-green"><b>+3.00R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$TSLA</b></td>
-                        <td>2026-11-28</td>
-                        <td>2026-12-08</td>
-                        <td>$400.00</td>
-                        <td>$352.28</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-47.72</b></td>
-                        <td class="text-red"><b>-1.00R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$PRCT</b></td>
-                        <td>2026-11-19</td>
-                        <td>2026-12-10</td>
-                        <td>$25.18</td>
-                        <td>$25.18</td>
-                        <td>Breakeven Stop Loss Hit</td>
-                        <td class="text-green"><b>$+0.00</b></td>
-                        <td class="text-green"><b>+0.00R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$TMDX</b></td>
-                        <td>2026-12-05</td>
-                        <td>2026-12-10</td>
-                        <td>$98.37</td>
-                        <td>$90.07</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-49.77</b></td>
-                        <td class="text-red"><b>-1.11R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$DASH</b></td>
-                        <td>2026-12-08</td>
-                        <td>2026-12-10</td>
-                        <td>$180.59</td>
-                        <td>$168.04</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-37.65</b></td>
-                        <td class="text-red"><b>-1.00R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$CRWD</b></td>
-                        <td>2026-12-01</td>
-                        <td>2026-12-11</td>
-                        <td>$233.07</td>
-                        <td>$233.07</td>
-                        <td>Breakeven Stop Loss Hit</td>
-                        <td class="text-green"><b>$+0.00</b></td>
-                        <td class="text-green"><b>+0.00R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$RBRK</b></td>
-                        <td>2026-12-05</td>
-                        <td>2026-12-11</td>
-                        <td>$122.65</td>
-                        <td>$104.21</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-36.88</b></td>
-                        <td class="text-red"><b>-1.00R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$COST</b></td>
-                        <td>2026-11-05</td>
-                        <td>2026-12-14</td>
-                        <td>$1046.47</td>
-                        <td>$1042.96</td>
-                        <td>Breakeven Stop Loss Hit</td>
-                        <td class="text-red"><b>$-3.51</b></td>
-                        <td class="text-red"><b>-0.08R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$LLY</b></td>
-                        <td>2026-12-01</td>
-                        <td>2026-12-14</td>
-                        <td>$1406.09</td>
-                        <td>$1357.62</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-48.47</b></td>
-                        <td class="text-red"><b>-1.00R</b></td>
-                    </tr>
-            
-                    <tr>
-                        <td><b>$AMZN</b></td>
-                        <td>2026-12-09</td>
-                        <td>2026-12-16</td>
-                        <td>$259.43</td>
-                        <td>$250.29</td>
-                        <td>Stop Loss Hit</td>
-                        <td class="text-red"><b>$-45.70</b></td>
-                        <td class="text-red"><b>-1.01R</b></td>
-                    </tr>
-            
+<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 30px;">ยังไม่มีประวัติการปิดออเดอร์</td></tr>
                 </tbody>
             </table>
         </div>
