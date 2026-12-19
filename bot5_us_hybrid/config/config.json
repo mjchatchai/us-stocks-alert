@@ -104,7 +104,22 @@
     "HIMS",
     "CRM"
   ],
-  "active_positions": {},
+  "active_positions": {
+    "V": {
+      "ticker": "V",
+      "entry_price": 428.21,
+      "current_sl": 410.13,
+      "stop_loss": 410.13,
+      "risk_per_share": 18.08,
+      "shares": 2,
+      "current_shares": 2,
+      "initial_shares": 2,
+      "target_3r": 455.33,
+      "target_5r": 482.45,
+      "entry_date": "2026-12-18",
+      "auto_paper_trade": true
+    }
+  },
   "trade_history": [],
   "last_scan_date": "2026-12-19"
 }
