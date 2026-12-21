@@ -117,9 +117,13 @@
       "target_3r": 455.33,
       "target_5r": 482.45,
       "entry_date": "2026-12-18",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 428.21,
+      "unrealized_pnl": -0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-19"
+  "last_scan_date": "2026-12-21"
 }
