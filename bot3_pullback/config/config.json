@@ -78,7 +78,12 @@
       "target_3r": 102.22,
       "target_5r": 109.93,
       "entry_date": "2026-12-18",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 94.51
     },
     "AMZN": {
       "ticker": "AMZN",
@@ -92,10 +97,15 @@
       "target_3r": 285.86,
       "target_5r": 307.34,
       "entry_date": "2026-12-18",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 264.38
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-19",
+  "last_scan_date": "2026-12-21",
   "last_telegram_update_id": 876479913
 }
