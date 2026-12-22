@@ -502,13 +502,13 @@
             <div class="kpi-card">
                 <div class="kpi-title">🏆 WIN RATE (ไม้ที่ปิดออเดอร์แล้ว)</div>
                 <div class="kpi-value">0.0%</div>
-                <div class="kpi-sub">ปิดแล้ว: <b>0</b> ไม้ (ชนะ 0 / แพ้ 0)</div>
+                <div class="kpi-sub">ปิดแล้ว: <b>1</b> ไม้ (ชนะ 0 / แพ้ 1)</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-title">🛡️ REALIZED NET PROFIT</div>
-                <div class="kpi-value text-green">
-                    +0.00R
+                <div class="kpi-value text-red">
+                    -1.00R
                 </div>
                 <div class="kpi-sub">ผลกำไรสุทธิสะสมจากออเดอร์ที่ปิดจริง (R-Multiples)</div>
             </div>
@@ -518,7 +518,7 @@
         <div class="tab-nav">
             <button class="tab-btn active" onclick="switchTab('tab-portfolio')">💼 พอร์ตหุ้นรวม (19)</button>
             <button class="tab-btn" onclick="switchTab('tab-leaderboard')">📊 ตารางเปรียบเทียบ 7 บอท</button>
-            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (0)</button>
+            <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการปิดออเดอร์ (1)</button>
             <button class="tab-btn" onclick="switchTab('tab-launchers')">🔗 เข้าหน้ารายละเอียดแยกบอท</button>
         </div>
 
@@ -886,29 +886,6 @@
         
         <tr class="bot-row bot7 mkt-us">
             <td>
-                <div class="ticker-badge" onclick="openTradingViewModal('AXON')">
-                    <span>🇺🇸</span>
-                    <b>AXON</b> <span class="badge badge-purple" style="font-size:10px;padding:1px 6px;">SHORT</span>
-                </div>
-            </td>
-            <td><span class="bot-pill">Bot 7: Thep Trader</span></td>
-            <td><code>2026-12-07</code></td>
-            <td>380.47 $</td>
-            <td><b>380.47 $</b></td>
-            <td><b class="text-green">+0.00%</b></td>
-            <td><b class="text-green">+0.00R</b></td>
-            <td class="text-red">456.06 $</td>
-            <td class="text-gold">362.91 $</td>
-            <td class="text-green">267.09 $</td>
-            <td>2</td>
-            <td><span class="badge badge-blue">รันเทรนด์</span></td>
-            <td>
-                <button class="btn-action" onclick="openTradingViewModal('AXON')">📈 กราฟ</button>
-            </td>
-        </tr>
-        
-        <tr class="bot-row bot7 mkt-us">
-            <td>
                 <div class="ticker-badge" onclick="openTradingViewModal('ORCL')">
                     <span>🇺🇸</span>
                     <b>ORCL</b> <span class="badge badge-purple" style="font-size:10px;padding:1px 6px;">SHORT</span>
@@ -996,6 +973,29 @@
             <td><span class="badge badge-blue">รันเทรนด์</span></td>
             <td>
                 <button class="btn-action" onclick="openTradingViewModal('VRT')">📈 กราฟ</button>
+            </td>
+        </tr>
+        
+        <tr class="bot-row bot7 mkt-us">
+            <td>
+                <div class="ticker-badge" onclick="openTradingViewModal('HOOD')">
+                    <span>🇺🇸</span>
+                    <b>HOOD</b> <span class="badge badge-purple" style="font-size:10px;padding:1px 6px;">SHORT</span>
+                </div>
+            </td>
+            <td><span class="bot-pill">Bot 7: Thep Trader</span></td>
+            <td><code>2026-12-21</code></td>
+            <td>75.05 $</td>
+            <td><b>75.05 $</b></td>
+            <td><b class="text-green">+0.00%</b></td>
+            <td><b class="text-green">+0.00R</b></td>
+            <td class="text-red">90.21 $</td>
+            <td class="text-gold">69.83 $</td>
+            <td class="text-green">52.31 $</td>
+            <td>11</td>
+            <td><span class="badge badge-blue">รันเทรนด์</span></td>
+            <td>
+                <button class="btn-action" onclick="openTradingViewModal('HOOD')">📈 กราฟ</button>
             </td>
         </tr>
         
@@ -1128,9 +1128,9 @@
             </td>
             <td><span class="badge badge-blue">US</span></td>
             <td><b>5 ไม้</b></td>
-            <td>0 ไม้</td>
+            <td>1 ไม้</td>
             <td><b>0.0%</b></td>
-            <td><b class="text-green">+0.00R</b></td>
+            <td><b class="text-red">-1.00R</b></td>
             <td>
                 <a href="bot7.html" class="btn-action" target="_blank">เปิดหน้ารายละเอียด ↗</a>
             </td>
@@ -1161,7 +1161,19 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td colspan="9" style="text-align: center; color: var(--text-muted); padding: 25px;">ยังไม่มีรายการปิดออเดอร์ (ระบบกำลังรัน Forward Test ทุกออเดอร์)</td></tr>
+                            
+            <tr>
+                <td><b>🇺🇸 AXON</b> <span class="badge badge-purple" style="font-size:10px;padding:1px 6px;">SHORT</span></td>
+                <td><span class="bot-pill">Bot 7: Thep Trader</span></td>
+                <td><code>2026-12-07</code></td>
+                <td><code>2026-12-21</code></td>
+                <td>380.47 $</td>
+                <td>456.06 $</td>
+                <td><b class="text-red">-19.87%</b></td>
+                <td><b class="text-red">-1.00R</b></td>
+                <td><span class="badge badge-blue">Catastrophe Stop Loss</span></td>
+            </tr>
+            
                         </tbody>
                     </table>
                 </div>
@@ -1265,7 +1277,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-22 07:59:34</code> • Auto-refreshes on GitHub Actions schedule</p>
+            <p>7-Bot Forward Testing Engine • Data as of <code>2026-12-22 08:02:40</code> • Auto-refreshes on GitHub Actions schedule</p>
         </footer>
     </div>
 
