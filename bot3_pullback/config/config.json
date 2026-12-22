@@ -79,11 +79,12 @@
       "target_5r": 109.93,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "unrealized_pnl": 0.0,
-      "unrealized_pct": 0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0,
-      "current_price": 94.51
+      "unrealized_pnl": 9.23,
+      "unrealized_pct": 1.08,
+      "current_r": 0.2,
+      "total_pnl": 9.23,
+      "current_price": 95.54,
+      "dist_ema9_pct": 2.4
     },
     "AMZN": {
       "ticker": "AMZN",
@@ -98,14 +99,57 @@
       "target_5r": 307.34,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "unrealized_pnl": 0.0,
-      "unrealized_pct": 0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0,
-      "current_price": 264.38
+      "unrealized_pnl": 15.72,
+      "unrealized_pct": 1.98,
+      "current_r": 0.37,
+      "total_pnl": 15.72,
+      "current_price": 269.62,
+      "dist_ema9_pct": 4.2
+    },
+    "PRCT": {
+      "ticker": "PRCT",
+      "entry_price": 30.14,
+      "current_sl": 28.19,
+      "stop_loss": 28.19,
+      "risk_per_share": 1.95,
+      "shares": 25,
+      "current_shares": 25,
+      "initial_shares": 25,
+      "target_3r": 33.06,
+      "target_5r": 35.99,
+      "entry_date": "2026-12-21",
+      "auto_paper_trade": true
+    },
+    "ISRG": {
+      "ticker": "ISRG",
+      "entry_price": 429.9,
+      "current_sl": 403.23,
+      "stop_loss": 403.23,
+      "risk_per_share": 26.67,
+      "shares": 1,
+      "current_shares": 1,
+      "initial_shares": 1,
+      "target_3r": 469.9,
+      "target_5r": 509.91,
+      "entry_date": "2026-12-21",
+      "auto_paper_trade": true
+    },
+    "DASH": {
+      "ticker": "DASH",
+      "entry_price": 175.56,
+      "current_sl": 167.48,
+      "stop_loss": 167.48,
+      "risk_per_share": 8.08,
+      "shares": 6,
+      "current_shares": 6,
+      "initial_shares": 6,
+      "target_3r": 187.68,
+      "target_5r": 199.8,
+      "entry_date": "2026-12-21",
+      "auto_paper_trade": true
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-21",
+  "last_scan_date": "2026-12-22",
   "last_telegram_update_id": 876479913
 }
