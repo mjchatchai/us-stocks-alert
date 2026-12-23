@@ -120,11 +120,11 @@
       "target_5r": 18.9,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "current_price": 17.7,
-      "unrealized_pnl": 0.01,
-      "current_r": 0.0,
-      "total_pnl": 0.01,
-      "bars_held": 1
+      "current_price": 17.75,
+      "unrealized_pnl": 560.0,
+      "current_r": 0.12,
+      "total_pnl": 560.0,
+      "bars_held": 2
     },
     "TU": {
       "ticker": "TU",
@@ -139,11 +139,11 @@
       "target_5r": 15.5,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "current_price": 13.9,
-      "unrealized_pnl": -1000.0,
-      "current_r": -0.2,
-      "total_pnl": -1000.0,
-      "bars_held": 1
+      "current_price": 14.2,
+      "unrealized_pnl": 2000.0,
+      "current_r": 0.4,
+      "total_pnl": 2000.0,
+      "bars_held": 2
     },
     "TFG": {
       "ticker": "TFG",
@@ -157,9 +157,28 @@
       "target_3r": 10.2,
       "target_5r": 10.6,
       "entry_date": "2026-12-21",
+      "auto_paper_trade": true,
+      "current_price": 9.7,
+      "unrealized_pnl": -0.0,
+      "bars_held": 1,
+      "current_r": 0.0,
+      "total_pnl": 0.0
+    },
+    "CPALL": {
+      "ticker": "CPALL",
+      "entry_price": 51.0,
+      "current_sl": 50.0,
+      "stop_loss": 50.0,
+      "risk_per_share": 1.0,
+      "shares": 3900,
+      "current_shares": 3900,
+      "initial_shares": 3900,
+      "target_3r": 52.5,
+      "target_5r": 54.0,
+      "entry_date": "2026-12-22",
       "auto_paper_trade": true
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-22"
+  "last_scan_date": "2026-12-23"
 }
