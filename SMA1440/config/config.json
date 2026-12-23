@@ -79,23 +79,23 @@
   "last_alerts": [
     {
       "ticker": "SPY",
-      "bar_time": "2026-12-22 14:30:00-05:00",
-      "close": 727.04,
-      "sma20": 727.8357,
-      "sma55": 711.8046,
-      "sma200": 725.1779,
-      "sma720": 754.1568,
-      "sma1440": 734.9071,
-      "mtf_sma200": 736.18,
-      "mtf_sma720": 633.9121,
-      "mtf_sma1440": 529.9399,
+      "bar_time": "2026-12-22 15:30:00-05:00",
+      "close": 728.68,
+      "sma20": 728.2169,
+      "sma55": 712.2391,
+      "sma200": 725.077,
+      "sma720": 754.14,
+      "sma1440": 734.9387,
+      "mtf_sma200": 735.8845,
+      "mtf_sma720": 633.588,
+      "mtf_sma1440": 529.7068,
       "fib_ext_long_1618": 659.5267,
       "fib_ext_short_1618": 761.6783,
       "entry_direction": null,
       "entry_source": null,
-      "entry_price": 727.04,
+      "entry_price": 728.68,
       "stop_loss": 724.55,
-      "take_profit": 727.8357,
+      "take_profit": 728.2169,
       "risk_reward": 0.0,
       "alert_tags": [
         "NEAR_SMA200_MAJOR",
@@ -106,5 +106,5 @@
       "chart_path": null
     }
   ],
-  "last_scan_date": "2026-12-22 20:20"
+  "last_scan_date": "2026-12-23 01:14"
 }
