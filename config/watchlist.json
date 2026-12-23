@@ -34,7 +34,11 @@
       "buy_date": "2026-12-21",
       "entry_date": "2026-12-21",
       "buy_price": 721.57,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 721.57,
+      "unrealized_pnl": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     },
     "AMZN": {
       "ticker": "AMZN",
@@ -54,7 +58,11 @@
       "buy_date": "2026-12-21",
       "entry_date": "2026-12-21",
       "buy_price": 269.62,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 269.62,
+      "unrealized_pnl": -0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     }
   },
   "trade_history": [],
@@ -122,7 +130,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-22",
+  "last_daily_scan_date": "2026-12-23",
   "active_positions": {},
   "last_scan_date": "2026-12-19"
 }
