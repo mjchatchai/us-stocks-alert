@@ -83,12 +83,12 @@
       "target_5r": 15.5,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "unrealized_pnl": -1000.0,
-      "unrealized_pct": -0.71,
-      "current_r": -0.2,
-      "total_pnl": -1000.0,
-      "current_price": 13.9,
-      "dist_ema9_pct": 0.0
+      "unrealized_pnl": 2000.0,
+      "unrealized_pct": 1.43,
+      "current_r": 0.4,
+      "total_pnl": 2000.0,
+      "current_price": 14.2,
+      "dist_ema9_pct": 1.8
     },
     "TRUE": {
       "ticker": "TRUE",
@@ -103,14 +103,14 @@
       "target_5r": 14.2,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "unrealized_pnl": -625.0,
-      "unrealized_pct": -0.38,
-      "current_r": -0.12,
-      "total_pnl": -625.0,
-      "current_price": 12.95,
-      "dist_ema9_pct": 1.2
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 13.0,
+      "dist_ema9_pct": 1.3
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-22"
+  "last_scan_date": "2026-12-23"
 }
