@@ -88,7 +88,7 @@
       "current_r": 0.4,
       "total_pnl": 2000.0,
       "current_price": 14.2,
-      "dist_ema9_pct": 1.8
+      "dist_ema9_pct": 1.4
     },
     "TRUE": {
       "ticker": "TRUE",
@@ -108,9 +108,9 @@
       "current_r": 0.0,
       "total_pnl": 0.0,
       "current_price": 13.0,
-      "dist_ema9_pct": 1.3
+      "dist_ema9_pct": 1.1
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-23"
+  "last_scan_date": "2026-12-24"
 }
