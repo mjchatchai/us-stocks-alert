@@ -108,7 +108,7 @@
     "V": {
       "ticker": "V",
       "entry_price": 428.21,
-      "current_sl": 410.13,
+      "current_sl": 428.21,
       "stop_loss": 410.13,
       "risk_per_share": 18.08,
       "shares": 2,
@@ -118,16 +118,18 @@
       "target_5r": 482.45,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "current_price": 440.76,
-      "unrealized_pnl": 25.1,
-      "current_r": 0.69,
-      "total_pnl": 25.1,
-      "bars_held": 3
+      "current_price": 447.41,
+      "unrealized_pnl": 38.4,
+      "current_r": 1.06,
+      "total_pnl": 38.4,
+      "bars_held": 4,
+      "be_ratchet_hit": true,
+      "be_ratcheted": true
     },
     "MA": {
       "ticker": "MA",
       "entry_price": 658.99,
-      "current_sl": 638.44,
+      "current_sl": 658.99,
       "stop_loss": 638.44,
       "risk_per_share": 20.55,
       "shares": 2,
@@ -137,13 +139,15 @@
       "target_5r": 720.64,
       "entry_date": "2026-12-21",
       "auto_paper_trade": true,
-      "current_price": 673.37,
-      "unrealized_pnl": 28.76,
-      "current_r": 0.7,
-      "total_pnl": 28.76,
-      "bars_held": 1
+      "current_price": 685.49,
+      "unrealized_pnl": 53.0,
+      "current_r": 1.29,
+      "total_pnl": 53.0,
+      "bars_held": 2,
+      "be_ratchet_hit": true,
+      "be_ratcheted": true
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-24"
+  "last_scan_date": "2026-12-25"
 }
