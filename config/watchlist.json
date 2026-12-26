@@ -106,7 +106,11 @@
       "buy_date": "2026-12-24",
       "entry_date": "2026-12-24",
       "buy_price": 115.13,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 115.13,
+      "unrealized_pnl": -0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     },
     "ISRG": {
       "ticker": "ISRG",
@@ -126,7 +130,11 @@
       "buy_date": "2026-12-24",
       "entry_date": "2026-12-24",
       "buy_price": 438.28,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 438.28,
+      "unrealized_pnl": -0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     }
   },
   "trade_history": [],
@@ -194,7 +202,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-25",
+  "last_daily_scan_date": "2026-12-26",
   "active_positions": {},
   "last_scan_date": "2026-12-19"
 }
