@@ -122,7 +122,7 @@
       "unrealized_pnl": 38.4,
       "current_r": 1.06,
       "total_pnl": 38.4,
-      "bars_held": 4,
+      "bars_held": 5,
       "be_ratchet_hit": true,
       "be_ratcheted": true
     },
@@ -143,11 +143,11 @@
       "unrealized_pnl": 53.0,
       "current_r": 1.29,
       "total_pnl": 53.0,
-      "bars_held": 2,
+      "bars_held": 3,
       "be_ratchet_hit": true,
       "be_ratcheted": true
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-25"
+  "last_scan_date": "2026-12-26"
 }
