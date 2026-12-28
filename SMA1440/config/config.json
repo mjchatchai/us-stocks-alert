@@ -79,23 +79,23 @@
   "last_alerts": [
     {
       "ticker": "XLF",
-      "bar_time": "2026-12-24 11:30:00-05:00",
-      "close": 56.045,
-      "sma20": 55.3319,
-      "sma55": 54.432,
-      "sma200": 55.8941,
-      "sma720": 56.3623,
-      "sma1440": 54.3331,
-      "mtf_sma200": 54.4195,
-      "mtf_sma720": 50.0332,
-      "mtf_sma1440": 42.8134,
-      "fib_ext_long_1618": 50.2776,
-      "fib_ext_short_1618": 58.2824,
+      "bar_time": "2026-12-28 15:30:00-05:00",
+      "close": 56.0,
+      "sma20": 55.6883,
+      "sma55": 54.7722,
+      "sma200": 55.8098,
+      "sma720": 56.3553,
+      "sma1440": 54.3566,
+      "mtf_sma200": 54.4518,
+      "mtf_sma720": 50.0566,
+      "mtf_sma1440": 42.8284,
+      "fib_ext_long_1618": 50.9772,
+      "fib_ext_short_1618": 58.0427,
       "entry_direction": null,
       "entry_source": null,
-      "entry_price": 56.045,
-      "stop_loss": 55.295,
-      "take_profit": 55.3319,
+      "entry_price": 56.0,
+      "stop_loss": 55.66,
+      "take_profit": 55.6883,
       "risk_reward": 0.0,
       "alert_tags": [
         "NEAR_SMA200_MAJOR",
@@ -106,5 +106,5 @@
       "chart_path": null
     }
   ],
-  "last_scan_date": "2026-12-25 23:51"
+  "last_scan_date": "2026-12-28 23:45"
 }
