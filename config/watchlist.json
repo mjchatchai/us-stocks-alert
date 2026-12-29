@@ -35,10 +35,10 @@
       "entry_date": "2026-12-21",
       "buy_price": 721.57,
       "auto_paper_trade": true,
-      "current_price": 728.27,
-      "unrealized_pnl": 6.7,
-      "current_r": 0.12,
-      "total_pnl": 6.7
+      "current_price": 727.25,
+      "unrealized_pnl": 5.68,
+      "current_r": 0.1,
+      "total_pnl": 5.68
     },
     "AMZN": {
       "ticker": "AMZN",
@@ -59,10 +59,10 @@
       "entry_date": "2026-12-21",
       "buy_price": 269.62,
       "auto_paper_trade": true,
-      "current_price": 274.21,
-      "unrealized_pnl": 9.18,
-      "current_r": 0.21,
-      "total_pnl": 9.18
+      "current_price": 274.04,
+      "unrealized_pnl": 8.84,
+      "current_r": 0.2,
+      "total_pnl": 8.84
     },
     "TSLA": {
       "ticker": "TSLA",
@@ -83,10 +83,10 @@
       "entry_date": "2026-12-23",
       "buy_price": 394.02,
       "auto_paper_trade": true,
-      "current_price": 393.52,
-      "unrealized_pnl": -0.5,
-      "current_r": -0.02,
-      "total_pnl": -0.5
+      "current_price": 385.83,
+      "unrealized_pnl": -8.19,
+      "current_r": -0.26,
+      "total_pnl": -8.19
     },
     "UPS": {
       "ticker": "UPS",
@@ -107,10 +107,10 @@
       "entry_date": "2026-12-24",
       "buy_price": 115.13,
       "auto_paper_trade": true,
-      "current_price": 115.13,
-      "unrealized_pnl": -0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0
+      "current_price": 115.39,
+      "unrealized_pnl": 1.3,
+      "current_r": 0.03,
+      "total_pnl": 1.3
     },
     "ISRG": {
       "ticker": "ISRG",
@@ -131,10 +131,10 @@
       "entry_date": "2026-12-24",
       "buy_price": 438.28,
       "auto_paper_trade": true,
-      "current_price": 438.28,
-      "unrealized_pnl": -0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0
+      "current_price": 436.4,
+      "unrealized_pnl": -1.88,
+      "current_r": -0.05,
+      "total_pnl": -1.88
     }
   },
   "trade_history": [],
@@ -202,7 +202,7 @@
     "ISRG",
     "CAT"
   ],
-  "last_daily_scan_date": "2026-12-28",
+  "last_daily_scan_date": "2026-12-29",
   "active_positions": {},
   "last_scan_date": "2026-12-19"
 }
