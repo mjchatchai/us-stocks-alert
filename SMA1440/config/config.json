@@ -76,35 +76,6 @@
     }
   ],
   "last_signals": [],
-  "last_alerts": [
-    {
-      "ticker": "XLF",
-      "bar_time": "2026-12-29 15:30:00-05:00",
-      "close": 55.95,
-      "sma20": 55.9064,
-      "sma55": 55.1464,
-      "sma200": 55.7189,
-      "sma720": 56.3449,
-      "sma1440": 54.3782,
-      "mtf_sma200": 54.4876,
-      "mtf_sma720": 50.0806,
-      "mtf_sma1440": 42.8431,
-      "fib_ext_long_1618": 52.6356,
-      "fib_ext_short_1618": 57.4093,
-      "entry_direction": null,
-      "entry_source": null,
-      "entry_price": 55.95,
-      "stop_loss": 55.83,
-      "take_profit": 55.9064,
-      "risk_reward": 0.0,
-      "alert_tags": [
-        "NEAR_SMA200_MAJOR",
-        "ALERT_SMA_MAJOR"
-      ],
-      "lq_count": 4,
-      "ds_count": 2,
-      "chart_path": null
-    }
-  ],
-  "last_scan_date": "2026-12-29 21:09"
+  "last_alerts": [],
+  "last_scan_date": "2026-12-30 20:39"
 }
