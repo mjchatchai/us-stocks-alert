@@ -204,7 +204,7 @@
             <p>กลยุทธ์หุ้นผู้นำสหรัฐฯ + Macro Trend EMA 50/200 + ย่อทดสอบแนวรับแรก + ล็อคกำไร 3R/5R & Trailing EMA 9</p>
         </div>
         <div>
-            <span class="badge badge-blue">Last Scan: 2026-12-29</span>
+            <span class="badge badge-blue">Last Scan: 2026-12-30</span>
         </div>
     </div>
 
@@ -220,11 +220,11 @@
         </div>
         <div class="metric-card">
             <div class="label">🚀 สัญญาณซื้อวันนี้</div>
-            <div class="value text-green">0</div>
+            <div class="value text-green">1</div>
         </div>
         <div class="metric-card">
             <div class="label">📦 ออเดอร์ที่ถืออยู่ (Active)</div>
-            <div class="value">2</div>
+            <div class="value">3</div>
         </div>
         <div class="metric-card">
             <div class="label">💵 กำไรที่รับรู้แล้ว (Realized)</div>
@@ -238,10 +238,10 @@
 
     <!-- Tabs -->
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tab-signals')">🚀 สัญญาณซื้อวันนี้ (0)</button>
-        <button class="tab-btn" onclick="switchTab('tab-active')">💼 ออเดอร์ที่ถืออยู่ (2)</button>
-        <button class="tab-btn" onclick="switchTab('tab-pullback')">📍 หุ้นจ่อแนวรับ & Watchlist (0)</button>
-        <button class="tab-btn" onclick="switchTab('tab-screener')">⭐ หุ้นแกร่ง VCP [1/4] (0)</button>
+        <button class="tab-btn active" onclick="switchTab('tab-signals')">🚀 สัญญาณซื้อวันนี้ (1)</button>
+        <button class="tab-btn" onclick="switchTab('tab-active')">💼 ออเดอร์ที่ถืออยู่ (3)</button>
+        <button class="tab-btn" onclick="switchTab('tab-pullback')">📍 หุ้นจ่อแนวรับ & Watchlist (1)</button>
+        <button class="tab-btn" onclick="switchTab('tab-screener')">⭐ หุ้นแกร่ง VCP [1/4] (1)</button>
         <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการเทรด (0)</button>
     </div>
 
@@ -264,7 +264,20 @@
                     </tr>
                 </thead>
                 <tbody>
-<tr><td colspan="10" style="text-align: center; color: var(--text-muted); padding: 30px;">วันนี้ยังไม่มีสัญญาณเข้าซื้อใหม่ที่ตรงเงื่อนไขครบทุกข้อ (รอแท่งยืนยันแนวรับ)</td></tr>
+
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('REGN')">$REGN</a></td>
+                        <td><b>$1048.05</b></td>
+                        <td class="text-red"><b>$1018.02</b> (-2.9%)</td>
+                        <td>$30.03</td>
+                        <td class="text-gold"><b>$1093.10</b></td>
+                        <td class="text-green"><b>$1138.14</b></td>
+                        <td><b class="text-green">1 หุ้น</b></td>
+                        <td>$1,048.05</td>
+                        <td>10.5%</td>
+                        <td><button class="btn-action" onclick="openChartModal('REGN')">📊 ดูกราฟ</button></td>
+                    </tr>
+            
                 </tbody>
             </table>
         </div>
@@ -294,13 +307,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('V')">$V</a></td>
                         <td>$428.21</td>
-                        <td><b>$447.08</b></td>
+                        <td><b>$446.89</b></td>
                         <td><b>2</b> / 2</td>
                         <td class="text-red">$428.21</td>
                         <td class="text-gold">455.33</td>
                         <td class="text-green">$482.45</td>
-                        <td><b class="text-green">+1.04R</b></td>
-                        <td><b class="text-green">$+37.74</b></td>
+                        <td><b class="text-green">+1.03R</b></td>
+                        <td><b class="text-green">$+37.36</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('V')">📊 กราฟ</button></td>
                     </tr>
@@ -308,15 +321,29 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('MA')">$MA</a></td>
                         <td>$658.99</td>
-                        <td><b>$682.01</b></td>
+                        <td><b>$683.18</b></td>
                         <td><b>2</b> / 2</td>
                         <td class="text-red">$658.99</td>
                         <td class="text-gold">689.82</td>
                         <td class="text-green">$720.64</td>
-                        <td><b class="text-green">+1.12R</b></td>
-                        <td><b class="text-green">$+46.04</b></td>
+                        <td><b class="text-green">+1.18R</b></td>
+                        <td><b class="text-green">$+48.38</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('MA')">📊 กราฟ</button></td>
+                    </tr>
+            
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('REGN')">$REGN</a></td>
+                        <td>$1048.05</td>
+                        <td><b>$1048.05</b></td>
+                        <td><b>1</b> / 1</td>
+                        <td class="text-red">$1018.02</td>
+                        <td class="text-gold">1093.10</td>
+                        <td class="text-green">$1138.14</td>
+                        <td><b class="text-green">+0.00R</b></td>
+                        <td><b class="text-green">$+0.00</b></td>
+                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
+                        <td><button class="btn-action" onclick="openChartModal('REGN')">📊 กราฟ</button></td>
                     </tr>
             
                 </tbody>
@@ -343,7 +370,20 @@
                     </tr>
                 </thead>
                 <tbody>
-<tr><td colspan="10" style="text-align: center; color: var(--text-muted); padding: 30px;">ไม่มีหุ้นในโซนแนวรับขณะนี้</td></tr>
+
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('REGN')">$REGN</a></td>
+                        <td><b>$1048.05</b></td>
+                        <td><b>85%</b></td>
+                        <td class="text-green">$1010.80 - $1031.22</td>
+                        <td>$1048.05</td>
+                        <td>$1021.01</td>
+                        <td>$1021.01</td>
+                        <td><span class="badge badge-green">รอบแรก (First)</span></td>
+                        <td><b class="text-gold">$1048.05</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><button class="btn-action" onclick="openChartModal('REGN')">📊 กราฟ</button></td>
+                    </tr>
+            
                 </tbody>
             </table>
         </div>
@@ -369,6 +409,19 @@
                 </thead>
                 <tbody>
 
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('REGN')">$REGN</a></td>
+                        <td>$1048.05</td>
+                        <td><b>85%</b></td>
+                        <td class="text-green">+13.3%</td>
+                        <td class="text-green"><b>+39.8%</b></td>
+                        <td class="text-green"><b>+68.4%</b></td>
+                        <td>794,495</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (1.0x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
                 </tbody>
             </table>
         </div>
