@@ -118,11 +118,11 @@
       "target_5r": 482.45,
       "entry_date": "2026-12-18",
       "auto_paper_trade": true,
-      "current_price": 447.08,
-      "unrealized_pnl": 37.74,
-      "current_r": 1.04,
-      "total_pnl": 37.74,
-      "bars_held": 7,
+      "current_price": 446.89,
+      "unrealized_pnl": 37.36,
+      "current_r": 1.03,
+      "total_pnl": 37.36,
+      "bars_held": 8,
       "be_ratchet_hit": true,
       "be_ratcheted": true
     },
@@ -139,15 +139,29 @@
       "target_5r": 720.64,
       "entry_date": "2026-12-21",
       "auto_paper_trade": true,
-      "current_price": 682.01,
-      "unrealized_pnl": 46.04,
-      "current_r": 1.12,
-      "total_pnl": 46.04,
-      "bars_held": 5,
+      "current_price": 683.18,
+      "unrealized_pnl": 48.38,
+      "current_r": 1.18,
+      "total_pnl": 48.38,
+      "bars_held": 6,
       "be_ratchet_hit": true,
       "be_ratcheted": true
+    },
+    "REGN": {
+      "ticker": "REGN",
+      "entry_price": 1048.05,
+      "current_sl": 1018.02,
+      "stop_loss": 1018.02,
+      "risk_per_share": 30.03,
+      "shares": 1,
+      "current_shares": 1,
+      "initial_shares": 1,
+      "target_3r": 1093.1,
+      "target_5r": 1138.14,
+      "entry_date": "2026-12-29",
+      "auto_paper_trade": true
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-29"
+  "last_scan_date": "2026-12-30"
 }
