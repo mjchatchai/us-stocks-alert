@@ -204,7 +204,7 @@
             <p>กลยุทธ์คัดหุ้นผู้นำสร้างฐาน (VCP) + ย่อทดสอบแนวรับแรก (First Retest) + ล็อคกำไร 3R/5R & Trailing EMA 9</p>
         </div>
         <div>
-            <span class="badge badge-blue">Last Scan: 2026-12-30</span>
+            <span class="badge badge-blue">Last Scan: 2026-12-31</span>
         </div>
     </div>
 
@@ -220,7 +220,7 @@
         </div>
         <div class="metric-card">
             <div class="label">🚀 สัญญาณซื้อวันนี้</div>
-            <div class="value text-green">1</div>
+            <div class="value text-green">2</div>
         </div>
         <div class="metric-card">
             <div class="label">📦 ออเดอร์ที่ถืออยู่ (Active)</div>
@@ -228,7 +228,7 @@
         </div>
         <div class="metric-card">
             <div class="label">💵 กำไรที่รับรู้แล้ว (Realized)</div>
-            <div class="value text-green">$+0.00</div>
+            <div class="value text-red">$-23.13</div>
         </div>
         <div class="metric-card">
             <div class="label">🏆 Win Rate</div>
@@ -238,11 +238,11 @@
 
     <!-- Tabs -->
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tab-signals')">🚀 สัญญาณซื้อวันนี้ (1)</button>
+        <button class="tab-btn active" onclick="switchTab('tab-signals')">🚀 สัญญาณซื้อวันนี้ (2)</button>
         <button class="tab-btn" onclick="switchTab('tab-active')">💼 ออเดอร์ที่ถืออยู่ (5)</button>
-        <button class="tab-btn" onclick="switchTab('tab-pullback')">📍 หุ้นจ่อแนวรับ & Watchlist (8)</button>
+        <button class="tab-btn" onclick="switchTab('tab-pullback')">📍 หุ้นจ่อแนวรับ & Watchlist (7)</button>
         <button class="tab-btn" onclick="switchTab('tab-screener')">⭐ หุ้นแกร่ง VCP [1/4] (44)</button>
-        <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการเทรด (0)</button>
+        <button class="tab-btn" onclick="switchTab('tab-history')">📜 ประวัติการเทรด (1)</button>
     </div>
 
     <!-- Tab 1: Buy Signals Today -->
@@ -266,16 +266,29 @@
                 <tbody>
 
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('LLY')">$LLY</a></td>
-                        <td><b>$1350.39</b></td>
-                        <td class="text-red"><b>$1318.53</b> (-2.4%)</td>
-                        <td>$31.86</td>
-                        <td class="text-gold"><b>$1398.18</b></td>
-                        <td class="text-green"><b>$1445.97</b></td>
-                        <td><b class="text-green">1 หุ้น</b></td>
-                        <td>$1,350.39</td>
-                        <td>13.5%</td>
-                        <td><button class="btn-action" onclick="openChartModal('LLY')">📊 ดูกราฟ</button></td>
+                        <td><a class="ticker-link" onclick="openChartModal('MSFT')">$MSFT</a></td>
+                        <td><b>$462.17</b></td>
+                        <td class="text-red"><b>$450.90</b> (-2.4%)</td>
+                        <td>$11.27</td>
+                        <td class="text-gold"><b>$479.08</b></td>
+                        <td class="text-green"><b>$495.98</b></td>
+                        <td><b class="text-green">4 หุ้น</b></td>
+                        <td>$1,848.68</td>
+                        <td>18.5%</td>
+                        <td><button class="btn-action" onclick="openChartModal('MSFT')">📊 ดูกราฟ</button></td>
+                    </tr>
+            
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TSLA')">$TSLA</a></td>
+                        <td><b>$387.54</b></td>
+                        <td class="text-red"><b>$376.60</b> (-2.8%)</td>
+                        <td>$10.94</td>
+                        <td class="text-gold"><b>$403.95</b></td>
+                        <td class="text-green"><b>$420.36</b></td>
+                        <td><b class="text-green">4 หุ้น</b></td>
+                        <td>$1,550.16</td>
+                        <td>15.5%</td>
+                        <td><button class="btn-action" onclick="openChartModal('TSLA')">📊 ดูกราฟ</button></td>
                     </tr>
             
                 </tbody>
@@ -305,29 +318,15 @@
                 <tbody>
 
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TMDX')">$TMDX</a></td>
-                        <td>$94.51</td>
-                        <td><b>$97.11</b></td>
-                        <td><b>9</b> / 9</td>
-                        <td class="text-red">$94.51</td>
-                        <td class="text-gold">102.22</td>
-                        <td class="text-green">$109.93</td>
-                        <td><b class="text-green">+0.51R</b></td>
-                        <td><b class="text-green">$+23.40</b></td>
-                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
-                        <td><button class="btn-action" onclick="openChartModal('TMDX')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
                         <td><a class="ticker-link" onclick="openChartModal('AMZN')">$AMZN</a></td>
                         <td>$264.38</td>
-                        <td><b>$273.99</b></td>
+                        <td><b>$271.84</b></td>
                         <td><b>3</b> / 3</td>
                         <td class="text-red">$250.06</td>
                         <td class="text-gold">285.86</td>
                         <td class="text-green">$307.34</td>
-                        <td><b class="text-green">+0.67R</b></td>
-                        <td><b class="text-green">$+28.83</b></td>
+                        <td><b class="text-green">+0.52R</b></td>
+                        <td><b class="text-green">$+22.38</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('AMZN')">📊 กราฟ</button></td>
                     </tr>
@@ -335,13 +334,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('PRCT')">$PRCT</a></td>
                         <td>$30.14</td>
-                        <td><b>$30.08</b></td>
+                        <td><b>$29.72</b></td>
                         <td><b>25</b> / 25</td>
                         <td class="text-red">$28.19</td>
                         <td class="text-gold">33.06</td>
                         <td class="text-green">$35.99</td>
-                        <td><b class="text-red">-0.03R</b></td>
-                        <td><b class="text-red">$-1.50</b></td>
+                        <td><b class="text-red">-0.22R</b></td>
+                        <td><b class="text-red">$-10.50</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('PRCT')">📊 กราฟ</button></td>
                     </tr>
@@ -349,13 +348,13 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('ISRG')">$ISRG</a></td>
                         <td>$429.90</td>
-                        <td><b>$432.49</b></td>
+                        <td><b>$429.76</b></td>
                         <td><b>1</b> / 1</td>
                         <td class="text-red">$403.23</td>
                         <td class="text-gold">469.90</td>
                         <td class="text-green">$509.91</td>
-                        <td><b class="text-green">+0.10R</b></td>
-                        <td><b class="text-green">$+2.59</b></td>
+                        <td><b class="text-red">-0.01R</b></td>
+                        <td><b class="text-red">$-0.14</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('ISRG')">📊 กราฟ</button></td>
                     </tr>
@@ -363,15 +362,29 @@
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('DASH')">$DASH</a></td>
                         <td>$175.56</td>
-                        <td><b>$174.42</b></td>
+                        <td><b>$172.37</b></td>
                         <td><b>6</b> / 6</td>
                         <td class="text-red">$167.48</td>
                         <td class="text-gold">187.68</td>
                         <td class="text-green">$199.80</td>
-                        <td><b class="text-red">-0.14R</b></td>
-                        <td><b class="text-red">$-6.84</b></td>
+                        <td><b class="text-red">-0.39R</b></td>
+                        <td><b class="text-red">$-19.14</b></td>
                         <td><span class="badge badge-blue">รันเทรนด์</span></td>
                         <td><button class="btn-action" onclick="openChartModal('DASH')">📊 กราฟ</button></td>
+                    </tr>
+            
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('MSFT')">$MSFT</a></td>
+                        <td>$462.17</td>
+                        <td><b>$462.17</b></td>
+                        <td><b>4</b> / 4</td>
+                        <td class="text-red">$450.90</td>
+                        <td class="text-gold">479.08</td>
+                        <td class="text-green">$495.98</td>
+                        <td><b class="text-green">+0.00R</b></td>
+                        <td><b class="text-green">$+0.00</b></td>
+                        <td><span class="badge badge-blue">รันเทรนด์</span></td>
+                        <td><button class="btn-action" onclick="openChartModal('MSFT')">📊 กราฟ</button></td>
                     </tr>
             
                 </tbody>
@@ -400,107 +413,94 @@
                 <tbody>
 
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('ZETA')">$ZETA</a></td>
-                        <td><b>$36.76</b></td>
-                        <td><b>97.7%</b></td>
-                        <td class="text-green">$35.03 - $35.88</td>
-                        <td>$36.75</td>
-                        <td>$35.88</td>
-                        <td>$35.03</td>
-                        <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">$37.21</b> (ทะลุ High แท่งก่อน)</td>
-                        <td><button class="btn-action" onclick="openChartModal('ZETA')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
                         <td><a class="ticker-link" onclick="openChartModal('PRCT')">$PRCT</a></td>
-                        <td><b>$30.08</b></td>
-                        <td><b>95.5%</b></td>
-                        <td class="text-green">$23.16 - $29.85</td>
-                        <td>$29.85</td>
-                        <td>$28.36</td>
-                        <td>$23.16</td>
+                        <td><b>$29.72</b></td>
+                        <td><b>97.7%</b></td>
+                        <td class="text-green">$23.28 - $29.83</td>
+                        <td>$29.83</td>
+                        <td>$28.48</td>
+                        <td>$23.28</td>
                         <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">$31.21</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><b class="text-gold">$30.61</b> (ทะลุ High แท่งก่อน)</td>
                         <td><button class="btn-action" onclick="openChartModal('PRCT')">📊 กราฟ</button></td>
                     </tr>
             
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TMDX')">$TMDX</a></td>
-                        <td><b>$97.11</b></td>
-                        <td><b>88.6%</b></td>
-                        <td class="text-green">$88.33 - $96.34</td>
-                        <td>$96.34</td>
-                        <td>$94.34</td>
-                        <td>$88.33</td>
+                        <td><a class="ticker-link" onclick="openChartModal('ZETA')">$ZETA</a></td>
+                        <td><b>$36.41</b></td>
+                        <td><b>90.9%</b></td>
+                        <td class="text-green">$35.08 - $35.93</td>
+                        <td>$36.68</td>
+                        <td>$35.93</td>
+                        <td>$35.08</td>
                         <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">$99.85</b> (ทะลุ High แท่งก่อน)</td>
-                        <td><button class="btn-action" onclick="openChartModal('TMDX')">📊 กราฟ</button></td>
+                        <td><b class="text-gold">$36.99</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><button class="btn-action" onclick="openChartModal('ZETA')">📊 กราฟ</button></td>
                     </tr>
             
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('AMZN')">$AMZN</a></td>
-                        <td><b>$273.99</b></td>
-                        <td><b>81.8%</b></td>
-                        <td class="text-green">$258.39 - $268.98</td>
-                        <td>$268.98</td>
-                        <td>$263.64</td>
-                        <td>$258.39</td>
+                        <td><b>$271.84</b></td>
+                        <td><b>84.1%</b></td>
+                        <td class="text-green">$258.57 - $269.55</td>
+                        <td>$269.55</td>
+                        <td>$264.38</td>
+                        <td>$258.57</td>
                         <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">$274.95</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><b class="text-gold">$274.63</b> (ทะลุ High แท่งก่อน)</td>
                         <td><button class="btn-action" onclick="openChartModal('AMZN')">📊 กราฟ</button></td>
                     </tr>
             
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('ISRG')">$ISRG</a></td>
-                        <td><b>$432.49</b></td>
-                        <td><b>77.3%</b></td>
-                        <td class="text-green">$416.97 - $424.32</td>
-                        <td>$428.43</td>
-                        <td>$424.32</td>
-                        <td>$430.12</td>
+                        <td><b>$429.76</b></td>
+                        <td><b>79.5%</b></td>
+                        <td class="text-green">$416.92 - $424.81</td>
+                        <td>$428.70</td>
+                        <td>$424.81</td>
+                        <td>$416.92</td>
                         <td><span class="badge badge-green">รอบแรก (First)</span></td>
-                        <td><b class="text-gold">$440.20</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><b class="text-gold">$438.00</b> (ทะลุ High แท่งก่อน)</td>
                         <td><button class="btn-action" onclick="openChartModal('ISRG')">📊 กราฟ</button></td>
                     </tr>
             
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('MSFT')">$MSFT</a></td>
-                        <td><b>$461.84</b></td>
-                        <td><b>75.0%</b></td>
-                        <td class="text-green">$448.32 - $461.94</td>
-                        <td>$457.44</td>
-                        <td>$461.94</td>
-                        <td>$448.32</td>
-                        <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">$467.08</b> (ทะลุ High แท่งก่อน)</td>
-                        <td><button class="btn-action" onclick="openChartModal('MSFT')">📊 กราฟ</button></td>
-                    </tr>
-            
-                    <tr>
                         <td><a class="ticker-link" onclick="openChartModal('COST')">$COST</a></td>
-                        <td><b>$1056.83</b></td>
-                        <td><b>72.7%</b></td>
-                        <td class="text-green">$1025.40 - $1050.54</td>
-                        <td>$1048.25</td>
-                        <td>$1050.54</td>
-                        <td>$1025.40</td>
+                        <td><b>$1053.83</b></td>
+                        <td><b>77.3%</b></td>
+                        <td class="text-green">$1027.51 - $1050.84</td>
+                        <td>$1049.36</td>
+                        <td>$1050.84</td>
+                        <td>$1027.51</td>
                         <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">$1059.75</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><b class="text-gold">$1057.49</b> (ทะลุ High แท่งก่อน)</td>
                         <td><button class="btn-action" onclick="openChartModal('COST')">📊 กราฟ</button></td>
                     </tr>
             
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('LLY')">$LLY</a></td>
-                        <td><b>$1350.39</b></td>
-                        <td><b>70.5%</b></td>
-                        <td class="text-green">$1354.14 - $1354.80</td>
-                        <td>$1343.28</td>
-                        <td>$1354.80</td>
-                        <td>$1354.14</td>
+                        <td><a class="ticker-link" onclick="openChartModal('MSFT')">$MSFT</a></td>
+                        <td><b>$462.17</b></td>
+                        <td><b>75.0%</b></td>
+                        <td class="text-green">$449.24 - $461.96</td>
+                        <td>$458.39</td>
+                        <td>$461.96</td>
+                        <td>$449.24</td>
                         <td><span class="badge badge-blue">ทั่วไป</span></td>
-                        <td><b class="text-gold">$1353.25</b> (ทะลุ High แท่งก่อน)</td>
-                        <td><button class="btn-action" onclick="openChartModal('LLY')">📊 กราฟ</button></td>
+                        <td><b class="text-gold">$465.30</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><button class="btn-action" onclick="openChartModal('MSFT')">📊 กราฟ</button></td>
+                    </tr>
+            
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TSLA')">$TSLA</a></td>
+                        <td><b>$387.54</b></td>
+                        <td><b>72.7%</b></td>
+                        <td class="text-green">$379.02 - $385.65</td>
+                        <td>$385.65</td>
+                        <td>$383.42</td>
+                        <td>$379.02</td>
+                        <td><span class="badge badge-blue">ทั่วไป</span></td>
+                        <td><b class="text-gold">$389.60</b> (ทะลุ High แท่งก่อน)</td>
+                        <td><button class="btn-action" onclick="openChartModal('TSLA')">📊 กราฟ</button></td>
                     </tr>
             
                 </tbody>
@@ -530,391 +530,391 @@
 
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('RBRK')">$RBRK</a></td>
-                        <td>$149.42</td>
+                        <td>$164.62</td>
                         <td><b>100.0%</b></td>
-                        <td class="text-green">+32.4%</td>
-                        <td class="text-green"><b>+30.2%</b></td>
-                        <td class="text-green"><b>+86.1%</b></td>
-                        <td>4,675,960</td>
+                        <td class="text-green">+41.0%</td>
+                        <td class="text-green"><b>+43.8%</b></td>
+                        <td class="text-green"><b>+100.7%</b></td>
+                        <td>4,294,900</td>
                         <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.54x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('ZETA')">$ZETA</a></td>
-                        <td>$36.76</td>
-                        <td><b>97.7%</b></td>
-                        <td class="text-green">+10.0%</td>
-                        <td class="text-green"><b>+26.9%</b></td>
-                        <td class="text-green"><b>+86.8%</b></td>
-                        <td>4,203,300</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.75x)</td>
+                        <td>🟢 บีบแคบ (0.84x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('PRCT')">$PRCT</a></td>
-                        <td>$30.08</td>
-                        <td><b>95.5%</b></td>
-                        <td class="text-green">+18.6%</td>
-                        <td class="text-green"><b>+65.1%</b></td>
-                        <td class="text-green"><b>+33.2%</b></td>
-                        <td>1,058,260</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.63x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('PLTR')">$PLTR</a></td>
-                        <td>$208.53</td>
-                        <td><b>93.2%</b></td>
-                        <td class="text-green">+21.1%</td>
-                        <td class="text-green"><b>+11.5%</b></td>
-                        <td class="text-green"><b>+78.7%</b></td>
-                        <td>18,044,410</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.57x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('PANW')">$PANW</a></td>
-                        <td>$507.71</td>
-                        <td><b>90.9%</b></td>
-                        <td class="text-green">+38.4%</td>
-                        <td class="text-green"><b>+30.7%</b></td>
-                        <td class="text-green"><b>+48.9%</b></td>
-                        <td>7,787,480</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.52x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TMDX')">$TMDX</a></td>
-                        <td>$97.11</td>
-                        <td><b>88.6%</b></td>
-                        <td class="text-green">+1.0%</td>
-                        <td class="text-green"><b>+15.5%</b></td>
-                        <td class="text-green"><b>+46.2%</b></td>
-                        <td>638,045</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.66x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('META')">$META</a></td>
-                        <td>$722.07</td>
-                        <td><b>86.4%</b></td>
-                        <td class="text-green">+14.9%</td>
-                        <td class="text-red"><b>-2.2%</b></td>
-                        <td class="text-green"><b>+28.4%</b></td>
-                        <td>13,386,660</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.6x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('AVGO')">$AVGO</a></td>
-                        <td>$397.98</td>
-                        <td><b>84.1%</b></td>
-                        <td class="text-green">+27.6%</td>
-                        <td class="text-green"><b>+12.3%</b></td>
-                        <td class="text-green"><b>+5.7%</b></td>
-                        <td>32,603,080</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.75x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('AMZN')">$AMZN</a></td>
-                        <td>$273.99</td>
-                        <td><b>81.8%</b></td>
-                        <td class="text-green">+7.8%</td>
-                        <td class="text-green"><b>+11.1%</b></td>
-                        <td class="text-green"><b>+15.0%</b></td>
-                        <td>38,475,055</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.47x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('CRWD')">$CRWD</a></td>
-                        <td>$263.13</td>
-                        <td><b>79.5%</b></td>
-                        <td class="text-green">+21.1%</td>
-                        <td class="text-green"><b>+0.1%</b></td>
-                        <td class="text-green"><b>+37.9%</b></td>
-                        <td>10,457,170</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.51x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('ISRG')">$ISRG</a></td>
-                        <td>$432.49</td>
-                        <td><b>77.3%</b></td>
-                        <td class="text-green">+0.5%</td>
-                        <td class="text-green"><b>+4.9%</b></td>
-                        <td class="text-green"><b>+8.8%</b></td>
-                        <td>2,126,005</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.5x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('MSFT')">$MSFT</a></td>
-                        <td>$461.84</td>
-                        <td><b>75.0%</b></td>
-                        <td class="text-red">-6.3%</td>
-                        <td class="text-red"><b>-9.1%</b></td>
-                        <td class="text-green"><b>+24.3%</b></td>
-                        <td>25,602,625</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.48x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('COST')">$COST</a></td>
-                        <td>$1056.83</td>
-                        <td><b>72.7%</b></td>
-                        <td class="text-red">-3.7%</td>
-                        <td class="text-green"><b>+17.7%</b></td>
-                        <td class="text-green"><b>+16.5%</b></td>
-                        <td>2,131,970</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.57x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('LLY')">$LLY</a></td>
-                        <td>$1350.39</td>
-                        <td><b>70.5%</b></td>
-                        <td class="text-red">-3.0%</td>
-                        <td class="text-green"><b>+14.1%</b></td>
-                        <td class="text-green"><b>+12.9%</b></td>
-                        <td>2,759,050</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.65x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('AAPL')">$AAPL</a></td>
-                        <td>$343.40</td>
-                        <td><b>68.2%</b></td>
-                        <td class="text-red">-4.2%</td>
-                        <td class="text-green"><b>+4.3%</b></td>
-                        <td class="text-green"><b>+18.9%</b></td>
-                        <td>41,106,330</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.66x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('DASH')">$DASH</a></td>
-                        <td>$174.42</td>
-                        <td><b>65.9%</b></td>
-                        <td class="text-green">+3.9%</td>
-                        <td class="text-red"><b>-6.8%</b></td>
-                        <td class="text-red"><b>-5.5%</b></td>
-                        <td>3,649,845</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.51x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TTD')">$TTD</a></td>
-                        <td>$14.79</td>
-                        <td><b>63.6%</b></td>
-                        <td class="text-green">+2.4%</td>
-                        <td class="text-green"><b>+22.7%</b></td>
-                        <td class="text-red"><b>-18.2%</b></td>
-                        <td>14,624,865</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.73x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('NFLX')">$NFLX</a></td>
-                        <td>$63.03</td>
-                        <td><b>61.4%</b></td>
-                        <td class="text-green">+3.5%</td>
-                        <td class="text-red"><b>-10.3%</b></td>
-                        <td class="text-red"><b>-11.7%</b></td>
-                        <td>39,843,520</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.81x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TEM')">$TEM</a></td>
-                        <td>$64.84</td>
-                        <td><b>59.1%</b></td>
-                        <td class="text-green">+16.0%</td>
-                        <td class="text-red"><b>-21.5%</b></td>
-                        <td class="text-green"><b>+11.9%</b></td>
-                        <td>4,339,260</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.67x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('TSLA')">$TSLA</a></td>
-                        <td>$384.24</td>
-                        <td><b>56.8%</b></td>
-                        <td class="text-red">-3.9%</td>
-                        <td class="text-green"><b>+8.9%</b></td>
-                        <td class="text-red"><b>-8.6%</b></td>
-                        <td>31,988,830</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.6x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('GS')">$GS</a></td>
-                        <td>$813.62</td>
-                        <td><b>54.5%</b></td>
-                        <td class="text-green">+0.7%</td>
-                        <td class="text-red"><b>-10.7%</b></td>
-                        <td class="text-red"><b>-18.7%</b></td>
-                        <td>1,983,555</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.56x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('ORCL')">$ORCL</a></td>
-                        <td>$115.26</td>
-                        <td><b>52.3%</b></td>
-                        <td class="text-green">+7.6%</td>
-                        <td class="text-red"><b>-16.0%</b></td>
-                        <td class="text-red"><b>-20.8%</b></td>
-                        <td>36,465,770</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.68x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('GOOGL')">$GOOGL</a></td>
-                        <td>$285.55</td>
-                        <td><b>50.0%</b></td>
-                        <td class="text-green">+3.9%</td>
-                        <td class="text-red"><b>-16.2%</b></td>
-                        <td class="text-red"><b>-20.0%</b></td>
-                        <td>31,552,665</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.58x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('NVO')">$NVO</a></td>
-                        <td>$40.31</td>
-                        <td><b>47.7%</b></td>
-                        <td class="text-red">-1.9%</td>
-                        <td class="text-green"><b>+5.2%</b></td>
-                        <td class="text-red"><b>-14.8%</b></td>
-                        <td>10,261,985</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.82x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('JPM')">$JPM</a></td>
-                        <td>$311.19</td>
-                        <td><b>45.5%</b></td>
-                        <td class="text-red">-3.6%</td>
-                        <td class="text-red"><b>-6.6%</b></td>
-                        <td class="text-red"><b>-4.0%</b></td>
-                        <td>8,304,150</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.46x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('ASML')">$ASML</a></td>
-                        <td>$1375.28</td>
-                        <td><b>43.2%</b></td>
-                        <td class="text-green">+3.7%</td>
-                        <td class="text-red"><b>-24.9%</b></td>
-                        <td class="text-red"><b>-30.7%</b></td>
-                        <td>1,623,680</td>
-                        <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.92x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('DDOG')">$DDOG</a></td>
-                        <td>$195.04</td>
-                        <td><b>40.9%</b></td>
-                        <td class="text-green">+17.7%</td>
-                        <td class="text-red"><b>-27.4%</b></td>
-                        <td class="text-red"><b>-25.1%</b></td>
-                        <td>5,598,285</td>
-                        <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.47x)</td>
-                        <td>🟢 ชี้ขึ้น</td>
-                    </tr>
-        
-                    <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('CAT')">$CAT</a></td>
-                        <td>$584.00</td>
-                        <td><b>38.6%</b></td>
-                        <td class="text-green">+4.0%</td>
-                        <td class="text-red"><b>-29.2%</b></td>
-                        <td class="text-red"><b>-44.9%</b></td>
-                        <td>2,891,725</td>
+                        <td>$29.72</td>
+                        <td><b>97.7%</b></td>
+                        <td class="text-green">+17.1%</td>
+                        <td class="text-green"><b>+63.1%</b></td>
+                        <td class="text-green"><b>+26.6%</b></td>
+                        <td>1,041,515</td>
                         <td>🟢 ยก Low</td>
                         <td>🟢 บีบแคบ (0.61x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
-                        <td><a class="ticker-link" onclick="openChartModal('IONQ')">$IONQ</a></td>
-                        <td>$32.05</td>
-                        <td><b>36.4%</b></td>
-                        <td class="text-green">+28.4%</td>
-                        <td class="text-red"><b>-27.0%</b></td>
-                        <td class="text-red"><b>-39.8%</b></td>
-                        <td>33,854,135</td>
+                        <td><a class="ticker-link" onclick="openChartModal('PLTR')">$PLTR</a></td>
+                        <td>$212.92</td>
+                        <td><b>95.5%</b></td>
+                        <td class="text-green">+26.4%</td>
+                        <td class="text-green"><b>+13.8%</b></td>
+                        <td class="text-green"><b>+69.3%</b></td>
+                        <td>17,766,960</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.68x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('PANW')">$PANW</a></td>
+                        <td>$522.92</td>
+                        <td><b>93.2%</b></td>
+                        <td class="text-green">+29.4%</td>
+                        <td class="text-green"><b>+31.6%</b></td>
+                        <td class="text-green"><b>+48.5%</b></td>
+                        <td>7,805,960</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.64x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('ZETA')">$ZETA</a></td>
+                        <td>$36.41</td>
+                        <td><b>90.9%</b></td>
+                        <td class="text-green">+6.0%</td>
+                        <td class="text-green"><b>+15.3%</b></td>
+                        <td class="text-green"><b>+74.7%</b></td>
+                        <td>4,125,715</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.86x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('AVGO')">$AVGO</a></td>
+                        <td>$393.69</td>
+                        <td><b>88.6%</b></td>
+                        <td class="text-green">+21.6%</td>
+                        <td class="text-green"><b>+12.3%</b></td>
+                        <td class="text-green"><b>+7.0%</b></td>
+                        <td>32,104,340</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.65x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('CRWD')">$CRWD</a></td>
+                        <td>$272.10</td>
+                        <td><b>86.4%</b></td>
+                        <td class="text-green">+15.7%</td>
+                        <td class="text-green"><b>+2.8%</b></td>
+                        <td class="text-green"><b>+40.9%</b></td>
+                        <td>10,473,180</td>
                         <td>⚪</td>
-                        <td>🟢 บีบแคบ (0.93x)</td>
+                        <td>🟢 บีบแคบ (0.64x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('AMZN')">$AMZN</a></td>
+                        <td>$271.84</td>
+                        <td><b>84.1%</b></td>
+                        <td class="text-green">+5.1%</td>
+                        <td class="text-green"><b>+9.1%</b></td>
+                        <td class="text-green"><b>+12.5%</b></td>
+                        <td>36,901,010</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.57x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TMDX')">$TMDX</a></td>
+                        <td>$92.49</td>
+                        <td><b>81.8%</b></td>
+                        <td class="text-red">-3.6%</td>
+                        <td class="text-green"><b>+10.8%</b></td>
+                        <td class="text-green"><b>+36.3%</b></td>
+                        <td>634,315</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.78x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('ISRG')">$ISRG</a></td>
+                        <td>$429.76</td>
+                        <td><b>79.5%</b></td>
+                        <td class="text-green">+0.2%</td>
+                        <td class="text-green"><b>+5.7%</b></td>
+                        <td class="text-green"><b>+6.8%</b></td>
+                        <td>2,091,610</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.56x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('COST')">$COST</a></td>
+                        <td>$1053.83</td>
+                        <td><b>77.3%</b></td>
+                        <td class="text-red">-2.4%</td>
+                        <td class="text-green"><b>+19.2%</b></td>
+                        <td class="text-green"><b>+17.5%</b></td>
+                        <td>2,058,270</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (0.44x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('MSFT')">$MSFT</a></td>
+                        <td>$462.17</td>
+                        <td><b>75.0%</b></td>
+                        <td class="text-red">-5.1%</td>
+                        <td class="text-red"><b>-9.7%</b></td>
+                        <td class="text-green"><b>+20.7%</b></td>
+                        <td>24,651,110</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.53x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TSLA')">$TSLA</a></td>
+                        <td>$387.54</td>
+                        <td><b>72.7%</b></td>
+                        <td class="text-red">-6.3%</td>
+                        <td class="text-green"><b>+9.2%</b></td>
+                        <td class="text-red"><b>-8.9%</b></td>
+                        <td>31,223,815</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.58x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('META')">$META</a></td>
+                        <td>$705.19</td>
+                        <td><b>70.5%</b></td>
+                        <td class="text-green">+11.4%</td>
+                        <td class="text-red"><b>-2.7%</b></td>
+                        <td class="text-green"><b>+15.2%</b></td>
+                        <td>13,222,950</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.68x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('AAPL')">$AAPL</a></td>
+                        <td>$339.98</td>
+                        <td><b>68.2%</b></td>
+                        <td class="text-red">-4.0%</td>
+                        <td class="text-green"><b>+2.2%</b></td>
+                        <td class="text-green"><b>+15.7%</b></td>
+                        <td>40,571,995</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (0.67x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('DASH')">$DASH</a></td>
+                        <td>$172.37</td>
+                        <td><b>65.9%</b></td>
+                        <td class="text-green">+2.5%</td>
+                        <td class="text-red"><b>-6.1%</b></td>
+                        <td class="text-red"><b>-8.7%</b></td>
+                        <td>3,549,055</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.55x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('LLY')">$LLY</a></td>
+                        <td>$1339.25</td>
+                        <td><b>63.6%</b></td>
+                        <td class="text-red">-4.0%</td>
+                        <td class="text-green"><b>+15.9%</b></td>
+                        <td class="text-green"><b>+12.7%</b></td>
+                        <td>2,622,565</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (0.6x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('NFLX')">$NFLX</a></td>
+                        <td>$62.28</td>
+                        <td><b>61.4%</b></td>
+                        <td class="text-green">+1.1%</td>
+                        <td class="text-red"><b>-10.5%</b></td>
+                        <td class="text-red"><b>-16.1%</b></td>
+                        <td>39,598,875</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.76x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TTD')">$TTD</a></td>
+                        <td>$14.23</td>
+                        <td><b>59.1%</b></td>
+                        <td class="text-red">-2.5%</td>
+                        <td class="text-green"><b>+16.9%</b></td>
+                        <td class="text-red"><b>-25.7%</b></td>
+                        <td>14,372,525</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.77x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('TEM')">$TEM</a></td>
+                        <td>$64.75</td>
+                        <td><b>56.8%</b></td>
+                        <td class="text-green">+8.2%</td>
+                        <td class="text-red"><b>-20.9%</b></td>
+                        <td class="text-green"><b>+5.1%</b></td>
+                        <td>3,914,615</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (0.69x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('NVO')">$NVO</a></td>
+                        <td>$39.83</td>
+                        <td><b>54.5%</b></td>
+                        <td class="text-red">-3.2%</td>
+                        <td class="text-green"><b>+5.1%</b></td>
+                        <td class="text-red"><b>-17.3%</b></td>
+                        <td>10,136,430</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (0.78x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('DDOG')">$DDOG</a></td>
+                        <td>$202.44</td>
+                        <td><b>52.3%</b></td>
+                        <td class="text-green">+18.5%</td>
+                        <td class="text-red"><b>-26.1%</b></td>
+                        <td class="text-red"><b>-23.5%</b></td>
+                        <td>5,442,685</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.57x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('JPM')">$JPM</a></td>
+                        <td>$308.22</td>
+                        <td><b>50.0%</b></td>
+                        <td class="text-red">-4.4%</td>
+                        <td class="text-red"><b>-6.4%</b></td>
+                        <td class="text-red"><b>-6.9%</b></td>
+                        <td>8,344,735</td>
+                        <td>⚪</td>
+                        <td>🟢 บีบแคบ (0.47x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('IONQ')">$IONQ</a></td>
+                        <td>$33.92</td>
+                        <td><b>47.7%</b></td>
+                        <td class="text-green">+29.2%</td>
+                        <td class="text-red"><b>-22.7%</b></td>
+                        <td class="text-red"><b>-34.0%</b></td>
+                        <td>35,909,980</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.87x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('ORCL')">$ORCL</a></td>
+                        <td>$113.42</td>
+                        <td><b>45.5%</b></td>
+                        <td class="text-green">+2.7%</td>
+                        <td class="text-red"><b>-17.1%</b></td>
+                        <td class="text-red"><b>-19.8%</b></td>
+                        <td>36,304,110</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.69x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('GOOGL')">$GOOGL</a></td>
+                        <td>$282.05</td>
+                        <td><b>43.2%</b></td>
+                        <td class="text-red">-4.4%</td>
+                        <td class="text-red"><b>-18.0%</b></td>
+                        <td class="text-red"><b>-21.8%</b></td>
+                        <td>30,522,565</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.64x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('ASML')">$ASML</a></td>
+                        <td>$1367.67</td>
+                        <td><b>40.9%</b></td>
+                        <td class="text-green">+3.9%</td>
+                        <td class="text-red"><b>-24.4%</b></td>
+                        <td class="text-red"><b>-25.6%</b></td>
+                        <td>1,544,670</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.73x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('GS')">$GS</a></td>
+                        <td>$803.22</td>
+                        <td><b>38.6%</b></td>
+                        <td class="text-red">-2.7%</td>
+                        <td class="text-red"><b>-10.3%</b></td>
+                        <td class="text-red"><b>-20.4%</b></td>
+                        <td>1,907,745</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.57x)</td>
+                        <td>🟢 ชี้ขึ้น</td>
+                    </tr>
+        
+                    <tr>
+                        <td><a class="ticker-link" onclick="openChartModal('CAT')">$CAT</a></td>
+                        <td>$574.12</td>
+                        <td><b>36.4%</b></td>
+                        <td class="text-green">+0.3%</td>
+                        <td class="text-red"><b>-29.0%</b></td>
+                        <td class="text-red"><b>-41.9%</b></td>
+                        <td>2,810,825</td>
+                        <td>🟢 ยก Low</td>
+                        <td>🟢 บีบแคบ (0.57x)</td>
                         <td>🟢 ชี้ขึ้น</td>
                     </tr>
         
                     <tr>
                         <td><a class="ticker-link" onclick="openChartModal('CRM')">$CRM</a></td>
-                        <td>$156.29</td>
+                        <td>$152.95</td>
                         <td><b>34.1%</b></td>
-                        <td class="text-red">-20.9%</td>
-                        <td class="text-red"><b>-30.4%</b></td>
-                        <td class="text-green"><b>+0.2%</b></td>
-                        <td>10,150,355</td>
+                        <td class="text-red">-20.8%</td>
+                        <td class="text-red"><b>-33.2%</b></td>
+                        <td class="text-red"><b>-5.9%</b></td>
+                        <td>10,174,790</td>
                         <td>🟢 ยก Low</td>
-                        <td>🟢 บีบแคบ (0.47x)</td>
+                        <td>🟢 บีบแคบ (0.53x)</td>
                         <td>🔴 ชี้ลง</td>
                     </tr>
         
@@ -940,7 +940,18 @@
                     </tr>
                 </thead>
                 <tbody>
-<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 30px;">ยังไม่มีประวัติการปิดออเดอร์</td></tr>
+
+                    <tr>
+                        <td><b>$TMDX</b></td>
+                        <td>2026-12-18</td>
+                        <td>2026-12-30</td>
+                        <td>$94.51</td>
+                        <td>$91.94</td>
+                        <td>Breakeven Stop Loss Hit</td>
+                        <td class="text-red"><b>$-23.13</b></td>
+                        <td class="text-red"><b>-0.50R</b></td>
+                    </tr>
+            
                 </tbody>
             </table>
         </div>
