@@ -124,7 +124,12 @@
       "target_3r": 15.2,
       "target_5r": 16.9,
       "entry_date": "2026-12-30",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 13.6
     },
     "CBG": {
       "ticker": "CBG",
@@ -138,7 +143,12 @@
       "target_3r": 72.5,
       "target_5r": 77.5,
       "entry_date": "2026-12-30",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 67.75
     },
     "KBANK": {
       "ticker": "KBANK",
@@ -152,9 +162,14 @@
       "target_3r": 262.0,
       "target_5r": 270.0,
       "entry_date": "2026-12-30",
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "unrealized_pnl": 0.0,
+      "unrealized_pct": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0,
+      "current_price": 255.0
     }
   },
   "trade_history": [],
-  "last_scan_date": "2026-12-31"
+  "last_scan_date": "2027-01-01"
 }
